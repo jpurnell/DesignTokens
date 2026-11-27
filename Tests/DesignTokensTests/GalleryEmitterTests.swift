@@ -330,4 +330,62 @@ struct GalleryEmitterTests {
         #expect(try cell("button/disabled").contains("dt-force-disabled") && cell("button/disabled").contains("aria-disabled=\"true\""))
         #expect(try !cell("button/rest").contains("dt-force-"))
     }
+
+    // MARK: Backdrops
+
+    @Test("the backdrop control offers the skin's own desktop, nine flat greys, a gradient and a generated pattern, in that order")
+    func backdropOptions() throws {
+        let html = try file(Self.page, in: try GalleryEmitter.emit())
+        let ids = values(of: "data-backdrop", in: html)
+        #expect(ids == ["own"] + (0..<9).map { "grey\($0)" } + ["gradient", "pattern"])
+        let line = try #require(html.split(whereSeparator: \.isNewline).first { $0.contains("data-backdrop=\"own\"") })
+        #expect(line.contains("aria-pressed=\"true\""), "the skin's own desktop is the default")
+    }
+
+    @Test("every backdrop but the skin's own has one rule on the stage, and nothing else in the stylesheet names a backdrop")
+    func backdropRules() throws {
+        let files = try GalleryEmitter.emit()
+        let css = try file("gallery/gallery.css", in: files)
+        let ids = (0..<9).map { "grey\($0)" } + ["gradient", "pattern"]
+        for id in ids {
+            #expect(css.components(separatedBy: ".stage[data-backdrop=\"\(id)\"]").count - 1 == 1, "\(id) has exactly one rule")
+        }
+        #expect(!css.contains(".stage[data-backdrop=\"own\"]"), "the skin's own desktop is the theme's, so the page adds no rule for it")
+        #expect(css.components(separatedBy: "[data-backdrop=").count - 1 == ids.count)
+    }
+
+    @Test("the nine greys run from black to white in equal steps, so a fit against them has an even ramp")
+    func greyRamp() throws {
+        let css = try file("gallery/gallery.css", in: try GalleryEmitter.emit())
+        var hexes: [Int] = []
+        for index in 0..<9 {
+            let line = try #require(css.split(whereSeparator: \.isNewline).first { $0.contains(".stage[data-backdrop=\"grey\(index)\"]") }, "grey\(index)")
+            let hash = try #require(line.firstIndex(of: "#"), "grey\(index) has a colour")
+            hexes.append(try #require(Int(line[line.index(after: hash)...].prefix(6), radix: 16), "grey\(index) is a hex colour"))
+        }
+        #expect(hexes.first == 0x000000 && hexes.last == 0xFFFFFF)
+        let steps = zip(hexes.dropFirst(), hexes).map { $0 - $1 }
+        let largest = try #require(steps.max(), "eight steps")
+        let smallest = try #require(steps.min(), "eight steps")
+        #expect(steps.count == 8)
+        #expect(largest - smallest <= 0x010101, "steps \(steps): equal but for the last, which is one grey level short because 255 does not divide by 8")
+        #expect(hexes == hexes.sorted())
+    }
+
+    @Test("a backdrop is a gradient or a CSS pattern the page draws: nothing is fetched and no image is bundled")
+    func backdropsAreGenerated() throws {
+        let css = try file("gallery/gallery.css", in: try GalleryEmitter.emit())
+        #expect(!css.contains("url("), "no image and no network")
+        for id in ["gradient", "pattern"] {
+            let line = try #require(css.split(whereSeparator: \.isNewline).first { $0.contains("[data-backdrop=\"\(id)\"]") })
+            #expect(line.contains("-gradient("), "\(id)")
+        }
+    }
+
+    @Test("the script reads and writes the backdrop in the URL hash and sets it on the stage")
+    func backdropScript() throws {
+        let script = try file("gallery/gallery.js", in: try GalleryEmitter.emit())
+        #expect(script.contains("backdrop="))
+        #expect(script.contains("data-backdrop"))
+    }
 }

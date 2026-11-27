@@ -60,6 +60,13 @@ public enum GalleryEmitter {
         let buttons = themes.map { theme in
             "<button type=\"button\" class=\"switch__option\" data-theme=\"\(theme.id)\" aria-pressed=\"false\">\(escape(ThemeIdentity.displayText(theme.name)))</button>"
         }.joined(separator: "\n      ")
+        let greys = (0..<9).map { index -> String in
+            let hex = greyHex(index)
+            return "<button type=\"button\" class=\"switch__option switch__swatch\" data-backdrop=\"grey\(index)\" aria-pressed=\"false\" title=\"Grey \(index + 1) of 9: #\(hex)\(hex)\(hex)\" style=\"--swatch: #\(hex)\(hex)\(hex)\"><span class=\"visually-hidden\">Grey \(index + 1)</span></button>"
+        }.joined(separator: "\n      ")
+        let backdrops = "<button type=\"button\" class=\"switch__option\" data-backdrop=\"own\" aria-pressed=\"true\">Own desktop</button>\n      \(greys)\n      "
+            + "<button type=\"button\" class=\"switch__option\" data-backdrop=\"gradient\" aria-pressed=\"false\">Gradient</button>\n      "
+            + "<button type=\"button\" class=\"switch__option\" data-backdrop=\"pattern\" aria-pressed=\"false\">Pattern</button>"
         return """
         <!doctype html>
         <html lang="en">
@@ -81,6 +88,9 @@ public enum GalleryEmitter {
           </nav>
           <nav class="switch" aria-label="Hold every control in a state">
               \(states)
+          </nav>
+          <nav class="switch" aria-label="Backdrop behind the stage">
+              \(backdrops)
           </nav>
         </header>
         <main>
@@ -107,7 +117,8 @@ public enum GalleryEmitter {
           var stateOptions = Array.prototype.slice.call(document.querySelectorAll('[data-state]'));
           var FORCED = { hover: 'dt-force-hover', active: 'dt-force-active', focus: 'dt-force-focus', disabled: 'dt-force-disabled' };
           var CONTROLS = 'button, input, select, textarea, a, summary, th';
-          var current = { theme: '', state: 'rest' };
+          var backdropOptions = Array.prototype.slice.call(document.querySelectorAll('[data-backdrop]'));
+          var current = { theme: '', state: 'rest', backdrop: 'own' };
           function known(options, attribute, value) {
             return options.some(function (option) { return option.getAttribute(attribute) === value; });
           }
@@ -134,20 +145,32 @@ public enum GalleryEmitter {
             });
             mark(stateOptions, 'data-state', state);
           }
+          function selectBackdrop(backdrop) {
+            if (!known(backdropOptions, 'data-backdrop', backdrop)) { backdrop = 'own'; }
+            current.backdrop = backdrop;
+            if (backdrop === 'own') { stage.removeAttribute('data-backdrop'); } else { stage.setAttribute('data-backdrop', backdrop); }
+            mark(backdropOptions, 'data-backdrop', backdrop);
+          }
           function fromHash() {
             var theme = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
             var state = /(?:^|[#&])state=([a-z]+)/.exec(location.hash);
             selectTheme(theme ? theme[1] : stage.getAttribute('data-theme-name'));
+            var backdrop = /(?:^|[#&])backdrop=([a-z0-9]+)/.exec(location.hash);
             selectState(state ? state[1] : 'rest');
+            selectBackdrop(backdrop ? backdrop[1] : 'own');
           }
           function toHash() {
-            location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state);
+            location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state)
+              + (current.backdrop === 'own' ? '' : '&backdrop=' + current.backdrop);
           }
           themeOptions.forEach(function (option) {
             option.addEventListener('click', function () { selectTheme(option.getAttribute('data-theme')); toHash(); });
           });
           stateOptions.forEach(function (option) {
             option.addEventListener('click', function () { selectState(option.getAttribute('data-state')); toHash(); });
+          });
+          backdropOptions.forEach(function (option) {
+            option.addEventListener('click', function () { selectBackdrop(option.getAttribute('data-backdrop')); toHash(); });
           });
           window.addEventListener('hashchange', fromHash);
           fromHash();
@@ -169,6 +192,20 @@ public enum GalleryEmitter {
         main { padding: 16px; }
         .stage { padding: 16px; border: 1px solid var(--g-rule); border-radius: 8px; overflow: auto; }
         .stage .dt-table + .dt-cards { margin-block-start: var(--card-gap, 16px); }
+        .switch__swatch { inline-size: 26px; block-size: 26px; padding: 0; background: var(--swatch); }
+        .switch__swatch[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: 2px; }
+        .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .stage[data-backdrop="grey0"] { background: #000000; }
+        .stage[data-backdrop="grey1"] { background: #202020; }
+        .stage[data-backdrop="grey2"] { background: #404040; }
+        .stage[data-backdrop="grey3"] { background: #606060; }
+        .stage[data-backdrop="grey4"] { background: #808080; }
+        .stage[data-backdrop="grey5"] { background: #A0A0A0; }
+        .stage[data-backdrop="grey6"] { background: #C0C0C0; }
+        .stage[data-backdrop="grey7"] { background: #E0E0E0; }
+        .stage[data-backdrop="grey8"] { background: #FFFFFF; }
+        .stage[data-backdrop="gradient"] { background: linear-gradient(135deg, #ff5f6d 0%, #ffc371 30%, #47c1bf 65%, #3a6ea5 100%); }
+        .stage[data-backdrop="pattern"] { background: radial-gradient(circle at 18% 28%, #f6d365 0, transparent 38%), radial-gradient(circle at 78% 22%, #84fab0 0, transparent 42%), radial-gradient(circle at 58% 82%, #fa709a 0, transparent 46%), repeating-conic-gradient(#2b2b33 0 25%, #3c3c47 0 50%) 0 0 / 28px 28px; }
         .skin-scene { margin-block-start: 24px; display: grid; gap: 24px; }
         .skin-scene__row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
         .skin-scene__caption { display: inline-block; margin: 0 0 6px; padding: 2px 6px; border-radius: 4px; font: 12px/1.3 system-ui, sans-serif; background: Canvas; color: CanvasText; }
@@ -194,6 +231,14 @@ public enum GalleryEmitter {
         .matrix .dt-menubar, .matrix .dt-menu { inline-size: 110px; }
 
         """
+
+    /// Grey `index` of nine, as two hex digits: 00, 20, 40, 60, 80, A0, C0, E0, then FF (the last step is 31 where the others are 32,
+    /// because 255 does not divide by 8).
+    private static func greyHex(_ index: Int) -> String {
+        let value = index == 8 ? 255 : index * 32
+        let digits = Array("0123456789ABCDEF")
+        return String([digits[value / 16], digits[value % 16]])
+    }
 
     private static func escape(_ text: String) -> String {
         text.replacingAll("&", with: "&amp;").replacingAll("<", with: "&lt;")
