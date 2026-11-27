@@ -6,7 +6,8 @@
   var stateOptions = Array.prototype.slice.call(document.querySelectorAll('[data-state]'));
   var FORCED = { hover: 'dt-force-hover', active: 'dt-force-active', focus: 'dt-force-focus', disabled: 'dt-force-disabled' };
   var CONTROLS = 'button, input, select, textarea, a, summary, th';
-  var current = { theme: '', state: 'rest' };
+  var backdropOptions = Array.prototype.slice.call(document.querySelectorAll('[data-backdrop]'));
+  var current = { theme: '', state: 'rest', backdrop: 'own' };
   function known(options, attribute, value) {
     return options.some(function (option) { return option.getAttribute(attribute) === value; });
   }
@@ -33,20 +34,32 @@
     });
     mark(stateOptions, 'data-state', state);
   }
+  function selectBackdrop(backdrop) {
+    if (!known(backdropOptions, 'data-backdrop', backdrop)) { backdrop = 'own'; }
+    current.backdrop = backdrop;
+    if (backdrop === 'own') { stage.removeAttribute('data-backdrop'); } else { stage.setAttribute('data-backdrop', backdrop); }
+    mark(backdropOptions, 'data-backdrop', backdrop);
+  }
   function fromHash() {
     var theme = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
     var state = /(?:^|[#&])state=([a-z]+)/.exec(location.hash);
     selectTheme(theme ? theme[1] : stage.getAttribute('data-theme-name'));
+    var backdrop = /(?:^|[#&])backdrop=([a-z0-9]+)/.exec(location.hash);
     selectState(state ? state[1] : 'rest');
+    selectBackdrop(backdrop ? backdrop[1] : 'own');
   }
   function toHash() {
-    location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state);
+    location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state)
+      + (current.backdrop === 'own' ? '' : '&backdrop=' + current.backdrop);
   }
   themeOptions.forEach(function (option) {
     option.addEventListener('click', function () { selectTheme(option.getAttribute('data-theme')); toHash(); });
   });
   stateOptions.forEach(function (option) {
     option.addEventListener('click', function () { selectState(option.getAttribute('data-state')); toHash(); });
+  });
+  backdropOptions.forEach(function (option) {
+    option.addEventListener('click', function () { selectBackdrop(option.getAttribute('data-backdrop')); toHash(); });
   });
   window.addEventListener('hashchange', fromHash);
   fromHash();

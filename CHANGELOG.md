@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Added
+- **Backdrops in the gallery**: a control behind the stage with the skin's own desktop (the default, from the theme), nine flat greys from `#000000` to `#FFFFFF` in steps of 32 (the last of 31), a colour gradient and a generated pattern (layered radial and conic gradients), all drawn by the page's CSS: no image is bundled and nothing is fetched. The choice joins the URL hash (`#theme=platinum&backdrop=grey4`). The own desktop adds no rule, so it is exactly the theme's; the others replace the stage's background. This is the place to judge a translucent skin against varied content; Aqua and Liquid Glass are not built yet. Scale and appearance controls are still to come.
+
+### Added
 - **Per-skin provenance in the gallery** (`SkinProvenance`): under each skin's scenes, a list of what it was built from (the capture set or live system and its date), what was measured, what is assumed or only chosen, what is general knowledge (the typefaces) and what is not measured, so the page says how well each skin's claim is grounded. **Every statement is anchored to a phrase in `project/docs/technical/SkinMeasurements.md`, and a test fails if the document no longer contains it**, so the page cannot keep saying what the document dropped (it caught a wrong phrase of mine on first run). OPENSTEP says 4.2 standing in for 4.0 with no live oracle; Platinum says Mac OS 8.0 re-baselined to a live system; System 7 says 1-bit, with an 8-bit oracle.
 
 ### Added
