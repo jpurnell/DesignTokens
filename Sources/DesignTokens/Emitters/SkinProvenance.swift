@@ -1,0 +1,101 @@
+/// What each skin was built from, for the gallery to print under the skin.
+///
+/// A skin is a claim about an operating system, and the page should say how well the claim is grounded: what was read from a capture
+/// or a running system, what was chosen, assumed or left unmeasured, and what is only general knowledge (the typefaces). The figures live
+/// in `docs/SkinMeasurements.md`; this is the short form of them. **Each item carries an `anchor`, a phrase that must
+/// appear in that document**, and a test checks it, so the page cannot keep saying something the document no longer does. When a
+/// measurement is made, update the document first, then the item.
+enum SkinProvenance {
+    /// How a claim is grounded.
+    enum Kind: String, Sendable, Hashable {
+        /// What the skin was built from.
+        case reference
+        /// Read from a capture or a running system.
+        case measured
+        /// Inferred from something that was measured.
+        case assumed
+        /// Picked by us; nothing was measured.
+        case chosen
+        /// Remembered, not read from anything (the typefaces).
+        case generalKnowledge
+        /// Known not to be measured.
+        case notMeasured
+    }
+
+    /// One statement about a skin.
+    struct Item: Sendable, Hashable {
+        /// How it is grounded.
+        let kind: Kind
+        /// What is claimed.
+        let text: String
+        /// A phrase from `SkinMeasurements.md` that backs it.
+        let anchor: String
+    }
+
+    /// The statements for a skin, or `nil` for a theme that is not a skin.
+    static func items(for id: String) -> [Item]? {
+        switch id {
+        case "system7": system7
+        case "platinum": platinum
+        case "openstep": openstep
+        default: nil
+        }
+    }
+
+    /// The label the gallery prints for a kind.
+    static func label(_ kind: Kind) -> String {
+        switch kind {
+        case .reference: "Built from"
+        case .measured: "Measured"
+        case .assumed: "Assumed"
+        case .chosen: "Chosen, not measured"
+        case .generalKnowledge: "General knowledge"
+        case .notMeasured: "Not measured"
+        }
+    }
+
+    private static let system7: [Item] = [
+        Item(kind: .reference, text: "System 7.0 in 1-bit: GUIdebook screenshots, then pixels read from System 7.0 running in Infinite Mac. That session was 8-bit colour, so a colour System 7 would be its own theme.",
+             anchor: "This machine runs 8-bit colour, not 1-bit."),
+        Item(kind: .measured, text: "A 78 by 20 button with a 1 px black outline, no bevel, corners stepping in 2 px (radius 3); the default button's 3 px ring outside a 1 px white gap; the 2 by 2 checkerboard desktop; a pressed button solid black inside its outline with a white label.",
+             anchor: "**Default button (Open):**"),
+        Item(kind: .measured, text: "The menu bar: 19 white rows and a black one. A disabled label is #808080 with the outline kept black.",
+             anchor: "System 7.0: 19 white rows and a black one"),
+        Item(kind: .chosen, text: "Focus rings (two pixels outside the control, black), the disabled field and default button, and the inactive window.",
+             anchor: "Chosen, not measured: focus rings"),
+        Item(kind: .generalKnowledge, text: "Chicago for the system face, Geneva for lists, Monaco for fixed-pitch text.",
+             anchor: "Chicago for the system face"),
+        Item(kind: .notMeasured, text: "Scroll bars and the title bar of a 1-bit window, so the gallery shows this skin's menu bar and no windows.",
+             anchor: "the title bar of a 1-bit window"),
+    ]
+
+    private static let platinum: [Item] = [
+        Item(kind: .reference, text: "Mac OS 8.0: GUIdebook screenshots first, then re-baselined to values read from a live Mac OS 8.0 in Infinite Mac, because the screenshots were a 256-colour palette's nearest greys.",
+             anchor: "Platinum was re-baselined to these live values"),
+        Item(kind: .measured, text: "The button at rest and pressed, the title bar rows, the inactive window and its title bar, the window frame, the scroll bar parts at rest and pressed, the lavender thumb and grip, and an open File menu with its highlighted row and title, all read live.",
+             anchor: "Pressed scroll bar parts, Platinum"),
+        Item(kind: .assumed, text: "Platinum's vertical scroll bar is its horizontal bar turned about its diagonal.",
+             anchor: "Assumed: Platinum's vertical bar is the horizontal one"),
+        Item(kind: .chosen, text: "Focus rings (two pixels outside, in the accent), and the disabled field and default button.",
+             anchor: "Chosen, not measured: focus rings"),
+        Item(kind: .generalKnowledge, text: "Charcoal for the system face in 8.x, Geneva for lists, Monaco for fixed-pitch text.",
+             anchor: "Charcoal for the system face in 8.x"),
+        Item(kind: .notMeasured, text: "Not re-measured live: the inactive scroll bar's greys, the disabled button (tone-mapped by the same grey ramp), the chart colour ramp and the text colours.",
+             anchor: "Not re-measured live"),
+    ]
+
+    private static let openstep: [Item] = [
+        Item(kind: .reference, text: "OPENSTEP 4.2 standing in for NeXTSTEP 4.0 (the owner decided 4.2 is fine; 4.0 was not captured and has not been compared). From GUIdebook screenshots only: there is no live oracle for this skin.",
+             anchor: "OPENSTEP 4.2 (standing in for NeXTSTEP 4.0)"),
+        Item(kind: .measured, text: "A 72 by 27 button with a 1 px light edge and a 2 px dark one; the title bar and its miniaturize button; the desktop #555577; the vertical scroll bar; the menus (93 px wide, white on the left, the raised bevel's dark edge on the right); the 64 by 64 dock tile and its label strip; a disabled control keeping its bevel with #555555 text.",
+             anchor: "A dock tile is"),
+        Item(kind: .assumed, text: "OPENSTEP's horizontal scroll bar is its vertical bar turned about its diagonal.",
+             anchor: "OPENSTEP's horizontal bar the vertical one turned"),
+        Item(kind: .chosen, text: "The pressed states (a still frame cannot show them), focus rings (two pixels outside, black) and the inactive window. The text field is drawn at the control height, 27 px, where the capture's field is 21.",
+             anchor: "so the field's height is **not** yet authentic"),
+        Item(kind: .generalKnowledge, text: "Helvetica for the interface face; Ohlfs, then Courier, for fixed-pitch text.",
+             anchor: "Font **(general knowledge)**: Helvetica."),
+        Item(kind: .notMeasured, text: "The dock's icons: they are original drawings in the dock's look, not traced from NeXT's.",
+             anchor: "Icons are not measured"),
+    ]
+}

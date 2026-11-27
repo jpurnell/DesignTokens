@@ -108,6 +108,7 @@ static let sharedScene = """
         if theme.menus != nil, styled.has("dt-menubar") || styled.hasBlock("dt-menu") { parts.append(menus(styled)) }
         if theme.dock != nil, styled.has("dt-dock__tile") { parts.append(dock(styled)) }
         if parts.isEmpty { parts.append("<p class=\"skin-scene__caption\">This theme defines no window, menu or dock parts to show.</p>") }
+        if let provenance = provenance(for: theme) { parts.append(provenance) }
         if let matrix = matrix(for: theme, styled: styled) { parts.append(matrix) }
         return parts.joined(separator: "\n")
     }
@@ -198,6 +199,25 @@ static let sharedScene = """
         <div><p class="skin-scene__caption">Dock</p>
           <div class="skin-dock">\(tile("Files"))\(tile("Mail"))\(tile("Notes"))</div>
         </div>
+        """
+    }
+
+    // MARK: Provenance
+
+    /// What the skin was built from, as a list: the page says how well the skin's claim is grounded.
+    private static func provenance(for theme: Theme) -> String? {
+        guard let items = SkinProvenance.items(for: theme.id) else { return nil }
+        func escape(_ text: String) -> String {
+            text.replacingAll("&", with: "&amp;").replacingAll("<", with: "&lt;").replacingAll(">", with: "&gt;")
+        }
+        let rows = items.map {
+            "<li data-kind=\"\($0.kind.rawValue)\"><strong>\(SkinProvenance.label($0.kind)).</strong> \(escape($0.text))</li>"
+        }.joined(separator: "\n")
+        return """
+        <div class="provenance__wrap"><p class="skin-scene__caption">What this skin is built from, and what it is not</p>
+        <ul class="provenance">
+        \(rows)
+        </ul></div>
         """
     }
 
