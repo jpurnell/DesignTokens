@@ -28,11 +28,15 @@ public enum GalleryEmitter {
     public static func emit(themes: [Theme] = Theme.all) throws -> [GeneratedFile] {
         for theme in themes { try ThemeIdentity.requireValidID(of: theme) }
         let ordered = themes.filter { $0.surfaces != nil } + themes.filter { $0.surfaces == nil }
-        return [
+        var files = [
             GeneratedFile(path: "gallery/index.html", contents: try page(ordered)),
             GeneratedFile(path: "gallery/gallery.css", contents: stylesheet),
             GeneratedFile(path: "gallery/gallery.js", contents: script),
         ]
+        for theme in ordered where theme.surfaces != nil {
+            files.append(GeneratedFile(path: "gallery/states/\(theme.id).css", contents: try ThemeCSSEmitter.emitForcingStates(theme)))
+        }
+        return files
     }
 
     // MARK: The page
@@ -43,7 +47,15 @@ public enum GalleryEmitter {
             guard let scene = try GalleryScenes.skinScene(for: theme) else { return nil }
             return "<section class=\"skin-scene\" data-skin-scene=\"\(theme.id)\"\(theme.id == first ? "" : " hidden")>\n\(scene)\n</section>"
         }.joined(separator: "\n")
-        let links = themes.map { "<link rel=\"stylesheet\" href=\"../themes/\($0.id).css\">" }.joined(separator: "\n")
+        let links = themes.map { theme in
+            var link = "<link rel=\"stylesheet\" href=\"../themes/\(theme.id).css\">"
+            // the forced copy loads after the theme's own, so it wins ties at equal specificity
+            if theme.surfaces != nil { link += "\n<link rel=\"stylesheet\" href=\"states/\(theme.id).css\">" }
+            return link
+        }.joined(separator: "\n")
+        let states = [("rest", "Rest"), ("hover", "Hover"), ("active", "Pressed"), ("focus", "Focus"), ("disabled", "Disabled")].map {
+            "<button type=\"button\" class=\"switch__option\" data-state=\"\($0.0)\" aria-pressed=\"\($0.0 == "rest" ? "true" : "false")\">\($0.1)</button>"
+        }.joined(separator: "\n      ")
         let buttons = themes.map { theme in
             "<button type=\"button\" class=\"switch__option\" data-theme=\"\(theme.id)\" aria-pressed=\"false\">\(escape(ThemeIdentity.displayText(theme.name)))</button>"
         }.joined(separator: "\n      ")
@@ -64,6 +76,9 @@ public enum GalleryEmitter {
           <h1 class="frame__title">Skins gallery</h1>
           <nav class="switch" aria-label="Theme">
               \(buttons)
+          </nav>
+          <nav class="switch" aria-label="Hold every control in a state">
+              \(states)
           </nav>
         </header>
         <main>
@@ -86,29 +101,51 @@ public enum GalleryEmitter {
         (function () {
           'use strict';
           var stage = document.querySelector('.stage');
-          var options = Array.prototype.slice.call(document.querySelectorAll('.switch__option'));
-          function known(id) {
-            return options.some(function (option) { return option.getAttribute('data-theme') === id; });
+          var themeOptions = Array.prototype.slice.call(document.querySelectorAll('[data-theme]'));
+          var stateOptions = Array.prototype.slice.call(document.querySelectorAll('[data-state]'));
+          var FORCED = { hover: 'dt-force-hover', active: 'dt-force-active', focus: 'dt-force-focus', disabled: 'dt-force-disabled' };
+          var CONTROLS = 'button, input, select, textarea';
+          var current = { theme: '', state: 'rest' };
+          function known(options, attribute, value) {
+            return options.some(function (option) { return option.getAttribute(attribute) === value; });
           }
-          function select(id) {
-            if (!known(id)) { id = options.length ? options[0].getAttribute('data-theme') : ''; }
+          function mark(options, attribute, value) {
+            options.forEach(function (option) {
+              option.setAttribute('aria-pressed', option.getAttribute(attribute) === value ? 'true' : 'false');
+            });
+          }
+          function selectTheme(id) {
+            if (!known(themeOptions, 'data-theme', id)) { id = themeOptions.length ? themeOptions[0].getAttribute('data-theme') : ''; }
+            current.theme = id;
             stage.setAttribute('data-theme-name', id);
             Array.prototype.forEach.call(document.querySelectorAll('[data-skin-scene]'), function (scene) {
               scene.hidden = scene.getAttribute('data-skin-scene') !== id;
             });
-            options.forEach(function (option) {
-              option.setAttribute('aria-pressed', option.getAttribute('data-theme') === id ? 'true' : 'false');
+            mark(themeOptions, 'data-theme', id);
+          }
+          function selectState(state) {
+            if (!known(stateOptions, 'data-state', state)) { state = 'rest'; }
+            current.state = state;
+            Array.prototype.forEach.call(stage.querySelectorAll(CONTROLS), function (control) {
+              Object.keys(FORCED).forEach(function (name) { control.classList.remove(FORCED[name]); });
+              if (FORCED[state]) { control.classList.add(FORCED[state]); }
             });
-            return id;
+            mark(stateOptions, 'data-state', state);
           }
           function fromHash() {
-            var match = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
-            select(match ? match[1] : stage.getAttribute('data-theme-name'));
+            var theme = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
+            var state = /(?:^|[#&])state=([a-z]+)/.exec(location.hash);
+            selectTheme(theme ? theme[1] : stage.getAttribute('data-theme-name'));
+            selectState(state ? state[1] : 'rest');
           }
-          options.forEach(function (option) {
-            option.addEventListener('click', function () {
-              location.hash = 'theme=' + select(option.getAttribute('data-theme'));
-            });
+          function toHash() {
+            location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state);
+          }
+          themeOptions.forEach(function (option) {
+            option.addEventListener('click', function () { selectTheme(option.getAttribute('data-theme')); toHash(); });
+          });
+          stateOptions.forEach(function (option) {
+            option.addEventListener('click', function () { selectState(option.getAttribute('data-state')); toHash(); });
           });
           window.addEventListener('hashchange', fromHash);
           fromHash();

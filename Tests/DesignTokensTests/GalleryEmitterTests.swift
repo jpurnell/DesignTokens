@@ -30,16 +30,19 @@ struct GalleryEmitterTests {
 
     // MARK: The file set
 
-    @Test("the gallery is exactly three files: the page, its stylesheet and its script")
+    private static let galleryPaths: [String] = ["gallery/index.html", "gallery/gallery.css", "gallery/gallery.js"]
+        + Theme.all.filter { $0.surfaces != nil }.map { "gallery/states/\($0.id).css" }
+
+    @Test("the gallery is the page, its stylesheet, its script and one forced-state file per skin")
     func fileSet() throws {
         let files = try GalleryEmitter.emit()
-        #expect(files.map(\.path) == ["gallery/index.html", "gallery/gallery.css", "gallery/gallery.js"])
+        #expect(files.map(\.path) == Self.galleryPaths)
     }
 
     @Test("--format gallery keeps only the gallery files, and the default set includes them")
     func generatorIntegration() throws {
         let only = try Generator.files(formats: [.gallery]).map(\.path)
-        #expect(only == ["gallery/index.html", "gallery/gallery.css", "gallery/gallery.js"])
+        #expect(only == Self.galleryPaths)
         let everything = try Generator.files().map(\.path)
         #expect(Set(only).isSubset(of: Set(everything)))
         #expect(GeneratedFormat(rawValue: "gallery") == .gallery)
