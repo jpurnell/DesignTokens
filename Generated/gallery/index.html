@@ -29,19 +29,19 @@
 <header class="frame">
   <h1 class="frame__title">Skins gallery</h1>
   <nav class="switch" aria-label="Theme">
-      <button type="button" class="switch__option" data-theme="system7" aria-pressed="false">System 7 (1-bit)</button>
-      <button type="button" class="switch__option" data-theme="platinum" aria-pressed="false">Platinum (Mac OS 8)</button>
-      <button type="button" class="switch__option" data-theme="openstep" aria-pressed="false">OPENSTEP 4.2</button>
-      <button type="button" class="switch__option" data-theme="swiss" aria-pressed="false">Swiss</button>
-      <button type="button" class="switch__option" data-theme="house" aria-pressed="false">House</button>
-      <button type="button" class="switch__option" data-theme="princeton" aria-pressed="false">Princeton</button>
-      <button type="button" class="switch__option" data-theme="ft" aria-pressed="false">Financial Times</button>
-      <button type="button" class="switch__option" data-theme="economist" aria-pressed="false">Economist</button>
-      <button type="button" class="switch__option" data-theme="legacy-default" aria-pressed="false">Legacy Default</button>
-      <button type="button" class="switch__option" data-theme="legacy-dark" aria-pressed="false">Legacy Dark</button>
-      <button type="button" class="switch__option" data-theme="legacy-financial" aria-pressed="false">Legacy Financial</button>
-      <button type="button" class="switch__option" data-theme="legacy-accessible" aria-pressed="false">Legacy Accessible</button>
-      <button type="button" class="switch__option" data-theme="console" aria-pressed="false">Console</button>
+      <button type="button" class="switch__option" data-theme="system7" data-appearances="lightOnly" aria-pressed="false">System 7 (1-bit)</button>
+      <button type="button" class="switch__option" data-theme="platinum" data-appearances="lightOnly" aria-pressed="false">Platinum (Mac OS 8)</button>
+      <button type="button" class="switch__option" data-theme="openstep" data-appearances="lightOnly" aria-pressed="false">OPENSTEP 4.2</button>
+      <button type="button" class="switch__option" data-theme="swiss" data-appearances="both" aria-pressed="false">Swiss</button>
+      <button type="button" class="switch__option" data-theme="house" data-appearances="lightOnly" aria-pressed="false">House</button>
+      <button type="button" class="switch__option" data-theme="princeton" data-appearances="lightOnly" aria-pressed="false">Princeton</button>
+      <button type="button" class="switch__option" data-theme="ft" data-appearances="both" aria-pressed="false">Financial Times</button>
+      <button type="button" class="switch__option" data-theme="economist" data-appearances="both" aria-pressed="false">Economist</button>
+      <button type="button" class="switch__option" data-theme="legacy-default" data-appearances="both" aria-pressed="false">Legacy Default</button>
+      <button type="button" class="switch__option" data-theme="legacy-dark" data-appearances="fixedDark" aria-pressed="false">Legacy Dark</button>
+      <button type="button" class="switch__option" data-theme="legacy-financial" data-appearances="lightOnly" aria-pressed="false">Legacy Financial</button>
+      <button type="button" class="switch__option" data-theme="legacy-accessible" data-appearances="lightOnly" aria-pressed="false">Legacy Accessible</button>
+      <button type="button" class="switch__option" data-theme="console" data-appearances="fixedDark" aria-pressed="false">Console</button>
   </nav>
   <nav class="switch" aria-label="Hold every control in a state">
       <button type="button" class="switch__option" data-state="rest" aria-pressed="true">Rest</button>
@@ -64,6 +64,19 @@
       <button type="button" class="switch__option" data-backdrop="gradient" aria-pressed="false">Gradient</button>
       <button type="button" class="switch__option" data-backdrop="pattern" aria-pressed="false">Pattern</button>
   </nav>
+  <nav class="switch" aria-label="Scale">
+      <button type="button" class="switch__option" data-scale="1" aria-pressed="true">1x</button>
+      <button type="button" class="switch__option" data-scale="1.5" aria-pressed="false" title="A fractional scale: a one-pixel edge lands between device pixels and blurs. This is why the skins are drawn for whole scales.">1.5x</button>
+      <button type="button" class="switch__option" data-scale="2" aria-pressed="false">2x</button>
+      <button type="button" class="switch__option" data-scale="3" aria-pressed="false">3x</button>
+  </nav>
+  <nav class="switch" aria-label="Appearance of the stage">
+      <button type="button" class="switch__option" data-appearance="system" aria-pressed="true">System</button>
+      <button type="button" class="switch__option" data-appearance="light" aria-pressed="false">Light</button>
+      <button type="button" class="switch__option" data-appearance="dark" aria-pressed="false">Dark</button>
+  </nav>
+  <p class="frame__note" data-scale-note aria-live="polite"></p>
+  <p class="frame__note" data-appearance-note aria-live="polite"></p>
 </header>
 <main>
   <div class="stage" data-theme-name="system7">

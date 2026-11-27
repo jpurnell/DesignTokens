@@ -388,4 +388,71 @@ struct GalleryEmitterTests {
         #expect(script.contains("backdrop="))
         #expect(script.contains("data-backdrop"))
     }
+
+    // MARK: Scale
+
+    @Test("the scale control offers 1x, 1.5x, 2x and 3x, defaults to 1x, and labels 1.5x as the view that shows why scales are whole")
+    func scaleOptions() throws {
+        let html = try file(Self.page, in: try GalleryEmitter.emit())
+        #expect(values(of: "data-scale", in: html) == ["1", "1.5", "2", "3"])
+        let one = try #require(html.split(whereSeparator: \.isNewline).first { $0.contains("data-scale=\"1\"") })
+        #expect(one.contains("aria-pressed=\"true\""))
+        let fractional = try #require(html.split(whereSeparator: \.isNewline).first { $0.contains("data-scale=\"1.5\"") })
+        #expect(fractional.contains("title=") && fractional.contains("whole"), "1.5x says what it is for")
+        #expect(html.contains("data-scale-note"), "a readout says how many device pixels a skin pixel covers")
+    }
+
+    @Test("each scale above 1x is one zoom rule on the stage, and 1x adds none")
+    func scaleRules() throws {
+        let css = try file("gallery/gallery.css", in: try GalleryEmitter.emit())
+        for scale in ["1.5", "2", "3"] {
+            let rules = css.split(whereSeparator: \.isNewline).filter { $0.contains(".stage[data-scale=\"\(scale)\"]") }
+            #expect(rules.count == 1, "\(scale)")
+            #expect(rules.first?.contains("zoom: \(scale)") == true, "\(scale)")
+        }
+        #expect(!css.contains(".stage[data-scale=\"1\"]"))
+    }
+
+    @Test("the script sets the scale, keeps it in the hash, reads the device pixel ratio for the readout, and says so where zoom is missing")
+    func scaleScript() throws {
+        let script = try file("gallery/gallery.js", in: try GalleryEmitter.emit())
+        #expect(script.contains("scale="))
+        #expect(script.contains("data-scale"))
+        #expect(script.contains("devicePixelRatio"))
+        #expect(script.contains("zoom"))
+    }
+
+    // MARK: Appearance
+
+    @Test("the appearance control offers system, light and dark, defaults to system, and each theme says which appearances it has")
+    func appearanceOptions() throws {
+        let html = try file(Self.page, in: try GalleryEmitter.emit())
+        #expect(values(of: "data-appearance", in: html) == ["system", "light", "dark"])
+        let system = try #require(html.split(whereSeparator: \.isNewline).first { $0.contains("data-appearance=\"system\"") })
+        #expect(system.contains("aria-pressed=\"true\""))
+        for theme in Theme.all {
+            let line = try #require(html.split(whereSeparator: \.isNewline).first { $0.contains("data-theme=\"\(theme.id)\"") }, "\(theme.id)")
+            #expect(line.contains("data-appearances=\"\(theme.appearances.rawValue)\""), "\(theme.id) declares \(theme.appearances.rawValue)")
+        }
+    }
+
+    @Test("the contract the appearance control relies on: a theme with both appearances can be pinned to light or dark by data-theme on its own element")
+    func pinningContract() throws {
+        for theme in Theme.all where theme.appearances == .both {
+            let css = try ThemeCSSEmitter.emit(theme)
+            let scope = "[data-theme-name=\"\(theme.id)\"]"
+            #expect(css.contains("\(scope)[data-theme=\"dark\"]"), "\(theme.id): data-theme=dark on the element pins dark")
+            #expect(css.contains("\(scope):not([data-theme=\"light\"])"), "\(theme.id): data-theme=light keeps the media query from applying dark")
+        }
+        #expect(Theme.all.contains { $0.appearances == .both }, "at least one theme has both, or this checks nothing")
+    }
+
+    @Test("the script pins the stage with data-theme, clears it for system, keeps it in the hash, and tells the viewer when a theme has only one appearance")
+    func appearanceScript() throws {
+        let script = try file("gallery/gallery.js", in: try GalleryEmitter.emit())
+        #expect(script.contains("appearance="))
+        #expect(script.contains("setAttribute('data-theme'"))
+        #expect(script.contains("removeAttribute('data-theme')"))
+        #expect(script.contains("data-appearances"))
+    }
 }

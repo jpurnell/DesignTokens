@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Added
+- **Scale and appearance controls in the gallery.** *Scale*: 1x, 1.5x, 2x, 3x on the stage with CSS `zoom`, and a readout of how many device pixels one skin pixel covers (the zoom times `devicePixelRatio`), saying whether that is a whole number; 1.5x is labelled as the view that shows why the skins are drawn for whole scales. A browser without CSS `zoom` (Firefox before 126) is told so instead of silently doing nothing. *Appearance*: System, Light, Dark, which pin the stage with `data-theme="light"` or `"dark"`, **the attribute every theme's stylesheet already honours** (`[data-theme-name="x"][data-theme="dark"]` and the `:not([data-theme="light"])` guard on the media query), so no stylesheet rewriting is needed; a test holds every theme with both appearances to that contract. A theme with one appearance says so when Light or Dark is picked. Both join the URL hash (`&scale=2&appearance=dark`). The page's own chrome keeps following the OS; only the stage is pinned.
+
+### Added
 - **Backdrops in the gallery**: a control behind the stage with the skin's own desktop (the default, from the theme), nine flat greys from `#000000` to `#FFFFFF` in steps of 32 (the last of 31), a colour gradient and a generated pattern (layered radial and conic gradients), all drawn by the page's CSS: no image is bundled and nothing is fetched. The choice joins the URL hash (`#theme=platinum&backdrop=grey4`). The own desktop adds no rule, so it is exactly the theme's; the others replace the stage's background. This is the place to judge a translucent skin against varied content; Aqua and Liquid Glass are not built yet. Scale and appearance controls are still to come.
 
 ### Added

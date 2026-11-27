@@ -7,7 +7,12 @@
   var FORCED = { hover: 'dt-force-hover', active: 'dt-force-active', focus: 'dt-force-focus', disabled: 'dt-force-disabled' };
   var CONTROLS = 'button, input, select, textarea, a, summary, th';
   var backdropOptions = Array.prototype.slice.call(document.querySelectorAll('[data-backdrop]'));
-  var current = { theme: '', state: 'rest', backdrop: 'own' };
+  var scaleOptions = Array.prototype.slice.call(document.querySelectorAll('[data-scale]'));
+  var appearanceOptions = Array.prototype.slice.call(document.querySelectorAll('[data-appearance]'));
+  var scaleNote = document.querySelector('[data-scale-note]');
+  var appearanceNote = document.querySelector('[data-appearance-note]');
+  var zoomSupported = 'zoom' in document.documentElement.style;
+  var current = { theme: '', state: 'rest', backdrop: 'own', scale: '1', appearance: 'system' };
   function known(options, attribute, value) {
     return options.some(function (option) { return option.getAttribute(attribute) === value; });
   }
@@ -24,6 +29,7 @@
       scene.hidden = scene.getAttribute('data-skin-scene') !== id;
     });
     mark(themeOptions, 'data-theme', id);
+    if (typeof describeAppearance === 'function') { describeAppearance(); }
   }
   function selectState(state) {
     if (!known(stateOptions, 'data-state', state)) { state = 'rest'; }
@@ -40,6 +46,38 @@
     if (backdrop === 'own') { stage.removeAttribute('data-backdrop'); } else { stage.setAttribute('data-backdrop', backdrop); }
     mark(backdropOptions, 'data-backdrop', backdrop);
   }
+  function describeScale() {
+    var factor = parseFloat(current.scale) * (window.devicePixelRatio || 1);
+    var whole = Math.abs(factor - Math.round(factor)) < 0.001;
+    if (!zoomSupported && current.scale !== '1') {
+      scaleNote.textContent = 'This browser has no CSS zoom, so the scale control does nothing here.';
+      return;
+    }
+    scaleNote.textContent = current.scale === '1' && whole && (window.devicePixelRatio || 1) === 1 ? '' :
+      'One skin pixel covers ' + (Math.round(factor * 100) / 100) + ' device pixels' +
+      (whole ? ': a whole number, so edges stay sharp.' : ': not a whole number, so one-pixel edges blur.');
+  }
+  function selectScale(scale) {
+    if (!known(scaleOptions, 'data-scale', scale)) { scale = '1'; }
+    current.scale = scale;
+    if (scale === '1') { stage.removeAttribute('data-scale'); } else { stage.setAttribute('data-scale', scale); }
+    mark(scaleOptions, 'data-scale', scale);
+    describeScale();
+  }
+  function describeAppearance() {
+    var button = document.querySelector('[data-theme="' + current.theme + '"]');
+    var has = button ? button.getAttribute('data-appearances') : 'both';
+    appearanceNote.textContent = has === 'both' || current.appearance === 'system' ? '' :
+      (has === 'lightOnly' ? 'This theme has only a light appearance, so Light and Dark look the same.' :
+        'This theme has only a dark appearance, so Light and Dark look the same.');
+  }
+  function selectAppearance(appearance) {
+    if (!known(appearanceOptions, 'data-appearance', appearance)) { appearance = 'system'; }
+    current.appearance = appearance;
+    if (appearance === 'system') { stage.removeAttribute('data-theme'); } else { stage.setAttribute('data-theme', appearance); }
+    mark(appearanceOptions, 'data-appearance', appearance);
+    describeAppearance();
+  }
   function fromHash() {
     var theme = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
     var state = /(?:^|[#&])state=([a-z]+)/.exec(location.hash);
@@ -47,10 +85,16 @@
     var backdrop = /(?:^|[#&])backdrop=([a-z0-9]+)/.exec(location.hash);
     selectState(state ? state[1] : 'rest');
     selectBackdrop(backdrop ? backdrop[1] : 'own');
+    var scale = /(?:^|[#&])scale=([0-9.]+)/.exec(location.hash);
+    var appearance = /(?:^|[#&])appearance=([a-z]+)/.exec(location.hash);
+    selectScale(scale ? scale[1] : '1');
+    selectAppearance(appearance ? appearance[1] : 'system');
   }
   function toHash() {
     location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state)
-      + (current.backdrop === 'own' ? '' : '&backdrop=' + current.backdrop);
+      + (current.backdrop === 'own' ? '' : '&backdrop=' + current.backdrop)
+      + (current.scale === '1' ? '' : '&scale=' + current.scale)
+      + (current.appearance === 'system' ? '' : '&appearance=' + current.appearance);
   }
   themeOptions.forEach(function (option) {
     option.addEventListener('click', function () { selectTheme(option.getAttribute('data-theme')); toHash(); });
@@ -60,6 +104,12 @@
   });
   backdropOptions.forEach(function (option) {
     option.addEventListener('click', function () { selectBackdrop(option.getAttribute('data-backdrop')); toHash(); });
+  });
+  scaleOptions.forEach(function (option) {
+    option.addEventListener('click', function () { selectScale(option.getAttribute('data-scale')); toHash(); });
+  });
+  appearanceOptions.forEach(function (option) {
+    option.addEventListener('click', function () { selectAppearance(option.getAttribute('data-appearance')); toHash(); });
   });
   window.addEventListener('hashchange', fromHash);
   fromHash();
