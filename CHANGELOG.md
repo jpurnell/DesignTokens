@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Added
+- **Per-skin provenance in the gallery** (`SkinProvenance`): under each skin's scenes, a list of what it was built from (the capture set or live system and its date), what was measured, what is assumed or only chosen, what is general knowledge (the typefaces) and what is not measured, so the page says how well each skin's claim is grounded. **Every statement is anchored to a phrase in `project/docs/technical/SkinMeasurements.md`, and a test fails if the document no longer contains it**, so the page cannot keep saying what the document dropped (it caught a wrong phrase of mine on first run). OPENSTEP says 4.2 standing in for 4.0 with no live oracle; Platinum says Mac OS 8.0 re-baselined to a live system; System 7 says 1-bit, with an 8-bit oracle.
+
+### Added
 - **The gallery's role-by-state matrix** (`GalleryScenes.matrix`): under each skin's scenes, a table of every surface role the theme defines against every state it defines for any role. Each pair the recipes define is one live cell (`data-cell="role/state"`) holding a real element with the class the stylesheet writes for the role, held in the state by the forced classes (or by the attribute the stylesheet really tests: `aria-disabled`, `aria-invalid`, and `aria-selected` for a menu row's highlight). A pair the theme does not define is a visible dash (`data-gap`), so a missing recipe shows (Platinum has no button hover, for one). A state the model has but the emitter writes no CSS for (`activeHover`, `focusHover`, `loading`, `open`, `closed`) is a live cell that says so (`data-written="false"`), not a picture. A role with no web element (`selection`, `menuArrow`) says "no web element". Tests: every (role, state) in the recipes appears exactly once, and no cell exists for a pair the theme does not define.
 
 ### Added
