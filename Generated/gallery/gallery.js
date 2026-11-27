@@ -5,7 +5,7 @@
   var themeOptions = Array.prototype.slice.call(document.querySelectorAll('[data-theme]'));
   var stateOptions = Array.prototype.slice.call(document.querySelectorAll('[data-state]'));
   var FORCED = { hover: 'dt-force-hover', active: 'dt-force-active', focus: 'dt-force-focus', disabled: 'dt-force-disabled' };
-  var CONTROLS = 'button, input, select, textarea';
+  var CONTROLS = 'button, input, select, textarea, a, summary, th';
   var current = { theme: '', state: 'rest' };
   function known(options, attribute, value) {
     return options.some(function (option) { return option.getAttribute(attribute) === value; });
