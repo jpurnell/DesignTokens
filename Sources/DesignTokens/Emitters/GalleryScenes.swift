@@ -108,11 +108,12 @@ static let sharedScene = """
         if theme.menus != nil, styled.has("dt-menubar") || styled.hasBlock("dt-menu") { parts.append(menus(styled)) }
         if theme.dock != nil, styled.has("dt-dock__tile") { parts.append(dock(styled)) }
         if parts.isEmpty { parts.append("<p class=\"skin-scene__caption\">This theme defines no window, menu or dock parts to show.</p>") }
+        if let matrix = matrix(for: theme, styled: styled) { parts.append(matrix) }
         return parts.joined(separator: "\n")
     }
 
     /// What a theme's stylesheet styles.
-    private struct Styled {
+    struct Styled {
         let css: String
         func has(_ name: String) -> Bool { css.contains(".\(name)") }
         /// The block itself (`.dt-menu {`), not just a part inside it (`.dt-menu__item`).
@@ -198,5 +199,119 @@ static let sharedScene = """
           <div class="skin-dock">\(tile("Files"))\(tile("Mail"))\(tile("Notes"))</div>
         </div>
         """
+    }
+
+    // MARK: The role x state matrix
+
+    /// The states the stylesheet emitter writes CSS for (the others are in the model and not yet drawn on the web).
+    private static let writtenStates: Set<ComponentState> = [.rest, .hover, .active, .focus, .disabled, .invalid]
+
+    /// A table of every surface role the theme defines against every state it defines for any role.
+    ///
+    /// A cell for a pair the theme's recipes define is one live cell (`data-cell="role/state"`) holding a real element with the class the
+    /// stylesheet writes for the role, held in the state by the forced class (or the attribute the stylesheet tests, for disabled, invalid
+    /// and a menu's highlight). A pair it does not define is a visible gap (`data-gap`), so a missing recipe shows. A state in the model
+    /// that the emitter writes no CSS for (`data-written="false"`) is a live cell saying so, not a picture of something that is not drawn.
+    static func matrix(for theme: Theme, styled: Styled) -> String? {
+        guard let recipes = theme.surfaces?.recipes else { return nil }
+        let roles = SurfaceRole.allCases.filter { !(recipes[$0]?.isEmpty ?? true) }
+        guard !roles.isEmpty else { return nil }
+        let states = ComponentState.allCases.filter { state in recipes.values.contains { $0[state] != nil } }
+        var rows: [String] = []
+        for role in roles {
+            var cells = ["<th scope=\"row\">\(role.rawValue)</th>"]
+            for state in states {
+                let id = "\(role.rawValue)/\(state.rawValue)"
+                guard recipes[role]?[state] != nil else {
+                    cells.append("<td class=\"matrix__gap\" data-gap=\"\(id)\">&mdash;</td>")
+                    continue
+                }
+                let written = writtenStates.contains(state)
+                let body = written ? (sample(role: role, state: state, theme: theme, styled: styled) ?? "<span class=\"matrix__note\">no web element</span>")
+                                   : "<span class=\"matrix__note\">recipe defined, no CSS written</span>"
+                cells.append("<td data-cell=\"\(id)\" data-written=\"\(written)\">\(body)</td>")
+            }
+            rows.append("<tr>\n\(cells.joined(separator: "\n"))\n</tr>")
+        }
+        let header = "<tr>\n<th scope=\"col\">role</th>\n" + states.map { "<th scope=\"col\">\($0.rawValue)</th>" }.joined(separator: "\n") + "\n</tr>"
+        return """
+        <div class="matrix__wrap"><p class="skin-scene__caption">Roles by states: a dash is a state this skin does not define for that role</p>
+        <table class="matrix" aria-label="Surface roles by component states">
+        <thead>\(header)</thead>
+        <tbody>
+        \(rows.joined(separator: "\n"))
+        </tbody>
+        </table></div>
+        """
+    }
+
+    /// The class and attribute that hold an element in a state. Hover on a menu row is its selection, as the menu stylesheet draws it.
+    private static func held(_ state: ComponentState, menu: Bool) -> (cls: String, attrs: String) {
+        switch state {
+        case .hover: (" dt-force-hover", menu ? " aria-selected=\"true\"" : "")
+        case .active: (" dt-force-active", "")
+        case .focus: (" dt-force-focus", "")
+        case .disabled: (" dt-force-disabled", " aria-disabled=\"true\"")
+        case .invalid: ("", " aria-invalid=\"true\"")
+        default: ("", "")
+        }
+    }
+
+    /// A real element for a role held in a state, or `nil` where the web has no element for the role or the theme does not style it.
+    private static func sample(role: SurfaceRole, state: ComponentState, theme: Theme, styled: Styled) -> String? {
+        let menu = [SurfaceRole.menuBarItem, .menuItem].contains(role)
+        let h = held(state, menu: menu)
+        func ok(_ name: String) -> Bool { styled.has(name) }
+        let barAttrs = state == .disabled ? " aria-disabled=\"true\"" : ""
+        // a title-bar part is held disabled through its bar, which the stylesheet marks, not through the part
+        func bar(_ part: String, _ extra: String) -> String? {
+            guard ok("dt-titlebar"), part.split(separator: " ").allSatisfy({ ok(String($0)) }) else { return nil }
+            let own = state == .disabled ? "" : h.cls
+            return "<div class=\"dt-titlebar\"\(barAttrs)><span class=\"\(part)\(own)\"\(extra)></span></div>"
+        }
+        func scroll(_ inner: (_ cls: String) -> String) -> String? {
+            guard ok("dt-scrollbar") else { return nil }
+            let own = state == .disabled ? "" : h.cls
+            return "<div class=\"dt-scrollbar\" data-orientation=\"horizontal\"\(barAttrs)>\(inner(own))</div>"
+        }
+        switch role {
+        case .desktop:
+            guard state == .rest else { return "<span class=\"matrix__note\">same as rest: the stage itself</span>" }
+            return "<div class=\"matrix__desktop\" data-theme-name=\"\(theme.id)\"><span>desktop</span></div>"
+        case .window: return ok("dt-page") ? "<div class=\"dt-page\(h.cls)\"\(h.attrs)>Window</div>" : nil
+        case .panel: return ok("dt-card") ? "<div class=\"dt-card\(h.cls)\"\(h.attrs)>Panel</div>" : nil
+        case .button: return ok("dt-button") ? "<button type=\"button\" class=\"dt-button\(h.cls)\"\(h.attrs)>Button</button>" : nil
+        case .buttonDefault:
+            return ok("dt-button--primary") ? "<button type=\"button\" class=\"dt-button dt-button--primary\(h.cls)\"\(h.attrs)>Default</button>" : nil
+        case .field: return ok("dt-input") ? "<input class=\"dt-input\(h.cls)\" value=\"Field\"\(h.attrs)>" : nil
+        case .titleBar:
+            return ok("dt-titlebar") ? "<div class=\"dt-titlebar\(h.cls)\"\(h.attrs)><span class=\"dt-titlebar__stripes\"></span><span class=\"dt-titlebar__title\">Title</span><span class=\"dt-titlebar__stripes\"></span></div>" : nil
+        case .titleStripes: return bar("dt-titlebar__stripes", "")
+        case .windowBox: return bar("dt-titlebar__box dt-titlebar__box--close", "")
+        case .windowBoxZoom: return bar("dt-titlebar__box dt-titlebar__box--zoom", "")
+        case .windowBoxMinimize: return bar("dt-titlebar__box dt-titlebar__box--minimize", "")
+        case .selection: return nil
+        case .menuBar: return ok("dt-menubar") ? "<div class=\"dt-menubar\(h.cls)\"\(h.attrs)><span class=\"dt-menubar__item\">File</span></div>" : nil
+        case .menuBarItem: return ok("dt-menubar") ? "<div class=\"dt-menubar\"><span class=\"dt-menubar__item\(h.cls)\"\(h.attrs)>File</span></div>" : nil
+        case .menu: return styled.hasBlock("dt-menu") ? "<div class=\"dt-menu\(h.cls)\"\(h.attrs)><div class=\"dt-menu__item\">Item</div></div>" : nil
+        case .menuItem: return styled.hasBlock("dt-menu") ? "<div class=\"dt-menu\"><div class=\"dt-menu__item\(h.cls)\"\(h.attrs)>Item</div></div>" : nil
+        case .menuTitle: return ok("dt-menu__title") ? "<div class=\"dt-menu\"><div class=\"dt-menu__title\(h.cls)\"\(h.attrs)>Title</div></div>" : nil
+        case .menuSeparator: return ok("dt-menu__separator") ? "<div class=\"dt-menu\"><div class=\"dt-menu__separator\(h.cls)\"\(h.attrs)></div></div>" : nil
+        case .menuArrow: return nil
+        case .scrollBar:
+            guard ok("dt-scrollbar") else { return nil }
+            return "<div class=\"dt-scrollbar\(h.cls)\" data-orientation=\"horizontal\"\(h.attrs)><div class=\"dt-scrollbar__track\"><div class=\"dt-scrollbar__thumb\" style=\"inline-size: 40%\"></div></div></div>"
+        case .scrollTrack: return scroll { "<div class=\"dt-scrollbar__track\($0)\"><div class=\"dt-scrollbar__thumb\" style=\"inline-size: 40%\"></div></div>" }
+        case .scrollThumb: return scroll { "<div class=\"dt-scrollbar__track\"><div class=\"dt-scrollbar__thumb\($0)\" style=\"inline-size: 40%\"></div></div>" }
+        case .scrollGrip:
+            return ok("dt-scrollbar__grip") ? scroll { "<div class=\"dt-scrollbar__track\"><div class=\"dt-scrollbar__thumb\" style=\"inline-size: 40%\"><span class=\"dt-scrollbar__grip\($0)\"></span></div></div>" } : nil
+        case .scrollArrowStart:
+            return ok("dt-scrollbar__arrow--start") ? scroll { "<button type=\"button\" class=\"dt-scrollbar__arrow dt-scrollbar__arrow--start\($0)\" aria-label=\"Back\"></button><div class=\"dt-scrollbar__track\"></div>" } : nil
+        case .scrollArrowEnd:
+            return ok("dt-scrollbar__arrow--end") ? scroll { "<div class=\"dt-scrollbar__track\"></div><button type=\"button\" class=\"dt-scrollbar__arrow dt-scrollbar__arrow--end\($0)\" aria-label=\"Forward\"></button>" } : nil
+        case .dockTile: return ok("dt-dock__tile") ? "<button type=\"button\" class=\"dt-dock__tile\(h.cls)\"\(h.attrs)></button>" : nil
+        case .dockLabel:
+            return ok("dt-dock__label") ? "<button type=\"button\" class=\"dt-dock__tile\"><span class=\"dt-dock__label\(h.cls)\"\(h.attrs)>Label</span></button>" : nil
+        }
     }
 }

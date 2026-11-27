@@ -94,12 +94,14 @@ struct GalleryEmitterTests {
         #expect(listed == skins + others)
     }
 
-    @Test("the stage starts on the first theme in the switcher, and is the only element carrying data-theme-name")
+    @Test("the stage starts on the first theme in the switcher and carries data-theme-name; only a matrix desktop sample carries it besides")
     func stage() throws {
         let html = try file(Self.page, in: try GalleryEmitter.emit())
         let scoped = values(of: "data-theme-name", in: html)
         let first = try #require((Theme.all.filter { $0.surfaces != nil } + Theme.all.filter { $0.surfaces == nil }).first)
-        #expect(scoped == [first.id])
+        // the stage first, then one desktop sample per skin's matrix (the desktop recipe paints the themed element itself)
+        let desktopSamples = Theme.all.filter { $0.surfaces?.recipes[.desktop] != nil }.map(\.id)
+        #expect(scoped == [first.id] + desktopSamples)
     }
 
     @Test("a theme name is escaped where the page writes it")
@@ -158,7 +160,8 @@ struct GalleryEmitterTests {
     func skinSceneClassesWritten() throws {
         for theme in Theme.all where theme.surfaces != nil {
             let scene = try #require(try GalleryScenes.skinScene(for: theme), "\(theme.id)")
-            let css = try ThemeCSSEmitter.emit(theme) + ComponentsCSSEmitter.emit()
+            // the held-state classes are written by the gallery-only forced files, which are linked beside the theme
+            let css = try ThemeCSSEmitter.emit(theme) + ComponentsCSSEmitter.emit() + ThemeCSSEmitter.emitForcingStates(theme) + ComponentsCSSEmitter.emitForcingStates()
             let used = classes(in: scene)
             #expect(!used.isEmpty, "\(theme.id)")
             for name in used.sorted() {
@@ -187,7 +190,9 @@ struct GalleryEmitterTests {
     func titleBarControls() throws {
         for theme in Theme.all {
             guard let controls = theme.windowControls, controls.titleBar != nil, theme.surfaces?.recipes[.titleBar] != nil else { continue }
-            let scene = try #require(try GalleryScenes.skinScene(for: theme), "\(theme.id)")
+            let full = try #require(try GalleryScenes.skinScene(for: theme), "\(theme.id)")
+            // the windows, not the matrix after them (which holds one bar per state)
+            let scene = full.firstRange(of: "<table class=\"matrix\"", in: full.startIndex..<full.endIndex).map { String(full[..<$0.lowerBound]) } ?? full
             let css = try ThemeCSSEmitter.emit(theme)
             for control in controls.leading + controls.trailing {
                 // a control appears when the stylesheet styles it, and only then
@@ -258,5 +263,71 @@ struct GalleryEmitterTests {
         let script = try file("gallery/gallery.js", in: try GalleryEmitter.emit())
         #expect(script.contains("location.hash"))
         #expect(script.contains("data-theme-name"))
+    }
+
+    // MARK: The role x state matrix
+
+    private func matrixHTML(_ theme: Theme) throws -> String {
+        let scene = try #require(try GalleryScenes.skinScene(for: theme), "\(theme.id)")
+        let start = try #require(scene.firstRange(of: "<table class=\"matrix\"", in: scene.startIndex..<scene.endIndex), "\(theme.id) has a matrix")
+        return String(scene[start.lowerBound...])
+    }
+
+    @Test("every (role, state) a skin's recipes define is one live cell, exactly once, and no cell exists for a pair it does not define")
+    func matrixCoverage() throws {
+        for theme in Theme.all {
+            guard let recipes = theme.surfaces?.recipes else { continue }
+            let html = try matrixHTML(theme)
+            let defined = Set(recipes.flatMap { role, states in states.keys.map { "\(role.rawValue)/\($0.rawValue)" } })
+            let cells = values(of: "data-cell", in: html)
+            #expect(cells.count == defined.count, "\(theme.id): \(cells.count) cells for \(defined.count) recipes")
+            #expect(Set(cells) == defined, "\(theme.id)")
+            #expect(Set(cells).count == cells.count, "\(theme.id): a pair appears more than once")
+        }
+    }
+
+    @Test("a state the theme does not define for a role is shown as a visible gap, never a live cell")
+    func matrixGaps() throws {
+        for theme in Theme.all {
+            guard let recipes = theme.surfaces?.recipes else { continue }
+            let html = try matrixHTML(theme)
+            let roles = recipes.filter { !$0.value.isEmpty }.keys
+            let states = Set(recipes.values.flatMap(\.keys))
+            let gaps = Set(values(of: "data-gap", in: html))
+            var expected = Set<String>()
+            for role in roles { for state in states where recipes[role]?[state] == nil { expected.insert("\(role.rawValue)/\(state.rawValue)") } }
+            #expect(gaps == expected, "\(theme.id)")
+            #expect(gaps.isDisjoint(with: Set(values(of: "data-cell", in: html))), "\(theme.id)")
+        }
+    }
+
+    @Test("a cell says whether the emitter writes CSS for its state; only rest, hover, pressed, focus, disabled and invalid are written")
+    func matrixWrittenFlag() throws {
+        let written: Set<String> = ["rest", "hover", "active", "focus", "disabled", "invalid"]
+        for theme in Theme.all {
+            guard let recipes = theme.surfaces?.recipes else { continue }
+            let html = try matrixHTML(theme)
+            for (role, states) in recipes {
+                for state in states.keys {
+                    let cell = "data-cell=\"\(role.rawValue)/\(state.rawValue)\""
+                    let marker = written.contains(state.rawValue) ? "data-written=\"true\"" : "data-written=\"false\""
+                    let line = try #require(html.split(whereSeparator: \.isNewline).first { $0.contains(cell) }, "\(theme.id) \(cell)")
+                    #expect(line.contains(marker), "\(theme.id) \(role.rawValue)/\(state.rawValue)")
+                }
+            }
+        }
+    }
+
+    @Test("held states use the forced classes, and a disabled or invalid cell carries the attribute the stylesheet really tests")
+    func matrixStatesHeld() throws {
+        let platinum = try matrixHTML(Theme.platinum)
+        let rows = platinum.split(whereSeparator: \.isNewline)
+        func cell(_ id: String) throws -> String { String(try #require(rows.first { $0.contains("data-cell=\"\(id)\"") }, "\(id)")) }
+        // Platinum defines no button hover recipe (the model has a gap there, which the gaps test covers); a skin that does shows it held
+        #expect(try cell("menuItem/hover").contains("aria-selected=\"true\""))
+        #expect(try cell("button/active").contains("dt-force-active"))
+        #expect(try cell("button/focus").contains("dt-force-focus"))
+        #expect(try cell("button/disabled").contains("dt-force-disabled") && cell("button/disabled").contains("aria-disabled=\"true\""))
+        #expect(try !cell("button/rest").contains("dt-force-"))
     }
 }
