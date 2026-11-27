@@ -80,8 +80,9 @@ struct ThemeEmitterTests {
             slotCount += slots.count + (theme.appearances == .both ? 2 : 1)
         }
         expected += ["gallery/index.html", "gallery/gallery.css", "gallery/gallery.js"]
+        expected += Theme.all.filter { $0.surfaces != nil }.map { "gallery/states/\($0.id).css" }
         #expect(paths == expected)
-        #expect(paths.count == 3 + 13 * 5 + 2 + 3 + slotCount + Theme.all.filter { $0.windowControls != nil }.count
+        #expect(paths.count == 3 + 13 * 5 + 2 + 3 + Theme.all.filter { $0.surfaces != nil }.count + slotCount + Theme.all.filter { $0.windowControls != nil }.count
                 + Theme.all.reduce(0) { $0 + ($1.icons?.icons.count ?? 0) })
     }
 

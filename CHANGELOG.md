@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Forced states for the gallery** (`ThemeCSSEmitter.emitForcingStates(_:)`, `Generated/gallery/states/<id>.css` for the three skins): copies of a skin's state rules with `.dt-force-hover`, `.dt-force-active`, `.dt-force-focus` and `.dt-force-disabled` in place of the pseudo-classes, so a pressed or disabled control can be held on screen beside a resting one. A class and a pseudo-class have equal specificity, so a forced rule wins where the real state would; the gallery links the file after the theme's own. The production `ThemeCSSEmitter.emit` is unchanged (no `dt-force-` in any shipped stylesheet). The gallery gains a state control (Rest, Hover, Pressed, Focus, Disabled) that holds every control in the stage in that state, kept in the URL hash (`#theme=platinum&state=active`). Tested: each forced rule is an original rule with the pseudo swapped back, scoped to its theme. Only the skins' own rules are forced; `components.css` states (non-skin themes) are not yet.
+
 ## [0.17.0] - 2026-11-27
 
 The skins gallery's first slices, and the four legacy themes lose their card drop shadow. `Generated/` differs from 0.16.2 in the `0.17.0` stamp, the new `gallery/` files, and the legacy themes (below). Minor bump because the legacy look changed.

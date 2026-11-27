@@ -2,29 +2,51 @@
 (function () {
   'use strict';
   var stage = document.querySelector('.stage');
-  var options = Array.prototype.slice.call(document.querySelectorAll('.switch__option'));
-  function known(id) {
-    return options.some(function (option) { return option.getAttribute('data-theme') === id; });
+  var themeOptions = Array.prototype.slice.call(document.querySelectorAll('[data-theme]'));
+  var stateOptions = Array.prototype.slice.call(document.querySelectorAll('[data-state]'));
+  var FORCED = { hover: 'dt-force-hover', active: 'dt-force-active', focus: 'dt-force-focus', disabled: 'dt-force-disabled' };
+  var CONTROLS = 'button, input, select, textarea';
+  var current = { theme: '', state: 'rest' };
+  function known(options, attribute, value) {
+    return options.some(function (option) { return option.getAttribute(attribute) === value; });
   }
-  function select(id) {
-    if (!known(id)) { id = options.length ? options[0].getAttribute('data-theme') : ''; }
+  function mark(options, attribute, value) {
+    options.forEach(function (option) {
+      option.setAttribute('aria-pressed', option.getAttribute(attribute) === value ? 'true' : 'false');
+    });
+  }
+  function selectTheme(id) {
+    if (!known(themeOptions, 'data-theme', id)) { id = themeOptions.length ? themeOptions[0].getAttribute('data-theme') : ''; }
+    current.theme = id;
     stage.setAttribute('data-theme-name', id);
     Array.prototype.forEach.call(document.querySelectorAll('[data-skin-scene]'), function (scene) {
       scene.hidden = scene.getAttribute('data-skin-scene') !== id;
     });
-    options.forEach(function (option) {
-      option.setAttribute('aria-pressed', option.getAttribute('data-theme') === id ? 'true' : 'false');
+    mark(themeOptions, 'data-theme', id);
+  }
+  function selectState(state) {
+    if (!known(stateOptions, 'data-state', state)) { state = 'rest'; }
+    current.state = state;
+    Array.prototype.forEach.call(stage.querySelectorAll(CONTROLS), function (control) {
+      Object.keys(FORCED).forEach(function (name) { control.classList.remove(FORCED[name]); });
+      if (FORCED[state]) { control.classList.add(FORCED[state]); }
     });
-    return id;
+    mark(stateOptions, 'data-state', state);
   }
   function fromHash() {
-    var match = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
-    select(match ? match[1] : stage.getAttribute('data-theme-name'));
+    var theme = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
+    var state = /(?:^|[#&])state=([a-z]+)/.exec(location.hash);
+    selectTheme(theme ? theme[1] : stage.getAttribute('data-theme-name'));
+    selectState(state ? state[1] : 'rest');
   }
-  options.forEach(function (option) {
-    option.addEventListener('click', function () {
-      location.hash = 'theme=' + select(option.getAttribute('data-theme'));
-    });
+  function toHash() {
+    location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state);
+  }
+  themeOptions.forEach(function (option) {
+    option.addEventListener('click', function () { selectTheme(option.getAttribute('data-theme')); toHash(); });
+  });
+  stateOptions.forEach(function (option) {
+    option.addEventListener('click', function () { selectState(option.getAttribute('data-state')); toHash(); });
   });
   window.addEventListener('hashchange', fromHash);
   fromHash();
