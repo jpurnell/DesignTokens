@@ -292,4 +292,20 @@ Section 3.5 is built except the "skin's own desktop from the theme" being a sepa
 
 ### Progress, 2026-11-27 (later still): the screenshot script (slice 7) and what it found
 
-`scripts/gallery-shot.sh` is test 7 of section 11: pictures per theme and appearance, compared with the previous accepted run on the same machine, never committed. **Two findings from running it for real.** (1) Two runs of the same page differed by up to 4% of pixels: the page applies the theme and appearance by script after load and the components' CSS transitions ran, so the screenshot caught buttons half-way through a colour change. The stage now disables transitions and animations (test added); the gallery therefore does not show the components' motion, and a human reviewer sees states switch instantly. (2) Headless Chrome 158 writes the picture and then crashes in teardown, so the script trusts the file, not the exit code. After both, 17 pictures were identical across reruns and a deliberate CSS break was caught. **Remaining from the proposal:** the manual cross-browser matrix (Chrome, Safari, Firefox at 1x and 2x, light and dark, forced and system), to be recorded in a checklist and not claimed; Safari has been opened once on the page by the owner's request, not recorded.
+`scripts/gallery-shot.sh` is test 7 of section 11: pictures per theme and appearance, compared with the previous accepted run on the same machine, never committed. **Two findings from running it for real.** (1) Two runs of the same page differed by up to 4% of pixels: the page applies the theme and appearance by script after load and the components' CSS transitions ran, so the screenshot caught buttons half-way through a colour change. The stage now disables transitions and animations (test added); the gallery therefore does not show the components' motion, and a human reviewer sees states switch instantly. (2) Headless Chrome 158 writes the picture and then crashes in teardown, so the script trusts the file, not the exit code. After both, 17 pictures were identical across reruns and a deliberate CSS break was caught. **Remaining from the proposal:** the manual cross-browser matrix (Chrome, Safari, Firefox at 1x and 2x, light and dark, forced and system), to be recorded in a checklist and not claimed; Safari Technology Preview 27.0 is recorded at the end of this file (2026-11-28); Firefox and the other columns are not.
+
+### Cross-browser matrix: Safari Technology Preview 27.0 (recorded 2026-11-28)
+
+Driven over WebDriver (`safaridriver` from the Preview, macOS 27.2.1, `file://` page, Retina display), not by eye: the script clicked the real controls and read computed styles; two screenshots were looked at. **Pass** means the measured value changed as the control says it should.
+
+| Check | Result |
+|---|---|
+| 1. Load, Platinum | Pass. 16 windows, 48 menu parts, 10 dock parts. Resolved font stack starts `Charcoal, Geneva`; whether Charcoal itself rendered was not measured (the screenshot shows a sans face, not the skin face, so treat the installed-font question as **open**). |
+| 2. Themes | Pass for System 7, Platinum, OPENSTEP, Swiss, Legacy Dark: `data-theme-name` and the button colour change each time. |
+| 3. States (Platinum) | Pressed: pass (button fill 231 to 135). Disabled: pass (inset edge greys out). Focus: pass (adds a 2px blue ring in `box-shadow`). **Hover: no measured change** on either button; Platinum's hover recipe may be genuinely empty, which the matrix would show as a gap. Not yet confirmed against Chrome. |
+| 4. Backdrops | Pass: own desktop, grey 1 and 9, gradient and pattern each set the expected background. |
+| 5. Scale | Pass: 1x and 2x set `zoom` 1 and 2; the page note reads "One skin pixel covers 2 device pixels". |
+| 6. Appearance (Swiss) | Pass: Light and Dark set `data-theme` on the stage, the surface goes `#FFFFFF` to `#17181A` and the text inverts; System removes the attribute. |
+| 7. Hash | Pass: the URL carried `theme`, `state`, `backdrop` and `scale`, and a reload restored all four. |
+
+**Not covered:** Safari 26 and earlier, iOS Safari, Firefox (any scale), Chrome at 2x by hand, the real `:hover` and `:active` (the script held the forced classes; it did not press with a pointer), dark-OS "system" appearance.
