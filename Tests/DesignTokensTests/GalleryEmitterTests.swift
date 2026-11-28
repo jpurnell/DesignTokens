@@ -455,4 +455,11 @@ struct GalleryEmitterTests {
         #expect(script.contains("removeAttribute('data-theme')"))
         #expect(script.contains("data-appearances"))
     }
+
+    @Test("the stage has no transitions or animations, so a picture taken at load is not a half-finished colour change")
+    func noMotionOnTheStage() throws {
+        let css = try file("gallery/gallery.css", in: try GalleryEmitter.emit())
+        let rule = try #require(css.split(whereSeparator: \.isNewline).first { $0.contains(".stage, .stage *") }, "a rule for the stage and everything in it")
+        #expect(rule.contains("transition: none !important") && rule.contains("animation: none !important"))
+    }
 }
