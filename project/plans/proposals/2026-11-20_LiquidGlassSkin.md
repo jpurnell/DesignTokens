@@ -236,4 +236,6 @@ The owner released Aqua (now **Water**) and Liquid Glass after reviewing the gal
 | 5 | SwiftUI `GlassEmitter` (`glassEffect` plus `ultraThinMaterial`) | none (see item 7) |
 | 6 | docs and release | |
 
-**Open after the owner's decisions:** none new. One to confirm: the generated (not photographic) detailed backdrops in item 1.
+**Owner, 2026-11-28: measure on the real thing.** This machine runs macOS 27.2, so the real Liquid Glass is the oracle and Phase 0 measures it directly with the throwaway SwiftUI window (not in this repo), over flat greys, colours **and photographs**. Photographs are for measurement only: they are not committed or bundled, and the numbers taken over them go in `SkinMeasurements.md`. What the owner can then see is split in two: the **gallery** (offline, original-only) judges our CSS approximation over generated detailed backdrops (item 1), and the **SwiftUI gallery app** (after this skin) shows the real material beside ours over real photographs. Phase 0 asks the owner for no more than a go-ahead to run the probe and, if a screenshot needs it, Screen Recording permission for the tool that captures it.
+
+**Open after the owner's decisions:** none.
