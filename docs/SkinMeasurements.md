@@ -220,3 +220,21 @@ The "fine dither" the 256-colour screenshots suggested is **not on the live syst
 - **Cancel button:** 78 x 20 px at x 493 to 570, y 235 to 254. 1 px black outline, white fill, no bevel, no shadow. The top line runs x 495 to 568; row 2 has two black pixels at each end and row 3 one: the corner steps in two pixels, **radius 3**.
 - **Default button (Open):** the same 78 x 20 button with a **3 px ring** outside it, **1 px of white**, then the 1 px black outline. In this 8-bit session the ring reads `#888888`; the 1-bit shots have it black. Its outer corner steps in about 6 px (radius about 7). The ring is **outside** the 78 x 20 box, so on the web a default button needs 4 px more room on each side or the ring overlaps its neighbours.
 - **Not measured:** the pressed state (needs a held mouse), the disabled state, scroll bars, the title bar of a 1-bit window.
+
+## Water (live Mac OS X 10.3, Infinite Mac, 2026-11-28)
+
+Read from a running Mac OS X 10.3 on infinitemac.org, driven from Safari Technology Preview over WebDriver. Numbers only; no screenshots or pixels are kept in the repository. The emulator ignores WebDriver pointer events, so input went by keyboard: Cmd+K opened Connect To Server, Ctrl+F7 turned on Full Keyboard Access, Tab moved focus, and holding Space (key down, no key up) held a push button pressed. **That is the way to hold a state on 10.3: keyboard, not mouse.** Values are sRGB from a 2x screenshot, sampled down a column or along a row, so they are a gradient read at roughly 2-px steps rather than a fit.
+
+**Push button (Browse, 10.3).** Rest, top to bottom inside the outline: #f0f0f0 outer, #f3f3f3 to #ececec across the upper half (about 0.55 of the height), a step down to #dadada, then rising through #e6e6e6, #eaeaea, #f3f3f3 to #ffffff at the lower edge, then #ececec. Outline #6d6d6d. So the 10.3 push button is a flat light grey upper half over a slightly darker lower half that lightens to white at the bottom, not the glossy blue-white 10.0 pill. Disabled (Connect): the same shape with the whole gradient pulled toward the background (upper #ebebeb to #ededed, step to #e4e4e4, lower rise to #f7f7f7) and the outline lightened to #acacac; the label is grey.
+
+**Focus ring (button).** A blue glow outside the outline, about 3 px wide at 1x, fading outward from #849cb5 at the outline; the fill is unchanged from rest. On the text field the ring is the same blue, tight to the outline, with the caret visible.
+
+**Pressed (held Space on Browse).** The fill becomes blue: outline #758dc3 to #8098b1; upper half #8fa1d0, #bdcce6, #b3c7e5, #a9c3e3, #a6c1e3, #a1bee2, #9dbde4; a step to #76a5e3, then rising #80aeeb, #8bb7f1, #93c0fa, #9bc8fa, #a2d0fb, #a8d8fb to #b2e2fc at the lower edge. Sideways at mid-height the fill is #85b3ef. The same two-band structure as rest (a step near 55% of the height), recoloured blue, with the glow of the focus ring still on.
+
+**Window title bar (Connect To Server).** Brushed-metal-free 10.3 document-window grey: #f9f9f9 top highlight, #e8e8e8 at the top edge of the fill, falling steadily to #cacaca at the bottom, then a #8c8c8c hairline. Body #f0f0f0 with a faint #ececec line pattern. Traffic lights: close fill runs #b86861, #c6675b, #e99288, #eeaba2, #d5a199 top to bottom; minimise #d8a95d, #ebb455, #f7da7b, #fefa94, #e5e48d; zoom (inactive here, no zoom available) is grey #d4d4d4 to #efefef. Each has a dark outline (#131313 to #646464) and a #cacaca line under the row.
+
+**Menu bar (10.3).** #fafafa at the top easing to #eaeaea by two-thirds down and #e8e8e8 near the bottom, a #acacac bottom line. **Text field.** Outline #7c7c7c, inner edge #c3c3c3, fill #ffffff, bottom edge #dddddd.
+
+**Dock (10.3).** A flat translucent blue-grey slab over the desktop: #7582a3 through its height (no gradient), a darker #1b3068 at the very top edge where it meets the desktop. The dock is a full-width rectangle in this build, not the rounded glass shelf of 10.5.
+
+**Chosen, not measured:** disabled and focus values for controls other than the push button and text field; label colours; dock magnification. Still to read on 10.3: scroll bar (vertical, with arrows), the Aqua stripe pattern and its pulse, menu dropdown, selection colour, sheet. Same method: open the window by keyboard, hold the state with a key.
