@@ -1,6 +1,6 @@
 # Design Proposal: the skins gallery
 
-**Status:** Proposed, 2026-11-25. **Slice 2 built 2026-11-27 (the shell: page, switcher, one components scene; see Progress at the end).** Slice 5's skin scenes built 2026-11-27 (windows, menus, scroll bars, dock); slices 3 (forced states), 4 (the matrix) and the backdrops of 6 built; scale and appearance (rest of 6) built; 7 (the screenshot script) built; only the manual cross-browser matrix remains. Owner asked to see this before any Aqua ("Water") or Liquid Glass work starts.
+**Status:** Proposed, 2026-11-25. **Slice 2 built 2026-11-27 (the shell: page, switcher, one components scene; see Progress at the end).** Slice 5's skin scenes built 2026-11-27 (windows, menus, scroll bars, dock); slices 3 (forced states), 4 (the matrix) and the backdrops of 6 built; scale and appearance (rest of 6) built; 7 (the screenshot script) built; the manual cross-browser matrix is recorded for Safari Technology Preview 27.0 and Firefox 161 (2026-11-28), with the gaps listed at the end. Owner asked to see this before any Aqua ("Water") or Liquid Glass work starts.
 **Branch:** new, from `main` at `0.15.0` (`feature/skins-gallery`).
 **Master Plan Reference:** Skins theme the whole OS; Roadmap row "Skins" (open: Aqua, Liquid Glass, GTK/SwiftUI). Replaces the old backlog line "demo apps" for the skins.
 **Companions:** `2026-11-20_AquaSkin.md`, `2026-11-20_LiquidGlassSkin.md`. Both skins need a backdrop and a forced-state view to be judged at all, which is half of this proposal.
@@ -292,7 +292,7 @@ Section 3.5 is built except the "skin's own desktop from the theme" being a sepa
 
 ### Progress, 2026-11-27 (later still): the screenshot script (slice 7) and what it found
 
-`scripts/gallery-shot.sh` is test 7 of section 11: pictures per theme and appearance, compared with the previous accepted run on the same machine, never committed. **Two findings from running it for real.** (1) Two runs of the same page differed by up to 4% of pixels: the page applies the theme and appearance by script after load and the components' CSS transitions ran, so the screenshot caught buttons half-way through a colour change. The stage now disables transitions and animations (test added); the gallery therefore does not show the components' motion, and a human reviewer sees states switch instantly. (2) Headless Chrome 158 writes the picture and then crashes in teardown, so the script trusts the file, not the exit code. After both, 17 pictures were identical across reruns and a deliberate CSS break was caught. **Remaining from the proposal:** the manual cross-browser matrix (Chrome, Safari, Firefox at 1x and 2x, light and dark, forced and system), to be recorded in a checklist and not claimed; Safari Technology Preview 27.0 is recorded at the end of this file (2026-11-28); Firefox and the other columns are not.
+`scripts/gallery-shot.sh` is test 7 of section 11: pictures per theme and appearance, compared with the previous accepted run on the same machine, never committed. **Two findings from running it for real.** (1) Two runs of the same page differed by up to 4% of pixels: the page applies the theme and appearance by script after load and the components' CSS transitions ran, so the screenshot caught buttons half-way through a colour change. The stage now disables transitions and animations (test added); the gallery therefore does not show the components' motion, and a human reviewer sees states switch instantly. (2) Headless Chrome 158 writes the picture and then crashes in teardown, so the script trusts the file, not the exit code. After both, 17 pictures were identical across reruns and a deliberate CSS break was caught. **Remaining from the proposal:** the manual cross-browser matrix (Chrome, Safari, Firefox at 1x and 2x, light and dark, forced and system), to be recorded in a checklist and not claimed; Safari Technology Preview 27.0 and Firefox 161 are recorded at the end of this file (2026-11-28); the other columns are not.
 
 ### Cross-browser matrix: Safari Technology Preview 27.0 (recorded 2026-11-28)
 
@@ -302,10 +302,26 @@ Driven over WebDriver (`safaridriver` from the Preview, macOS 27.2.1, `file://` 
 |---|---|
 | 1. Load, Platinum | Pass. 16 windows, 48 menu parts, 10 dock parts. Resolved font stack starts `Charcoal, Geneva`; whether Charcoal itself rendered was not measured (the screenshot shows a sans face, not the skin face, so treat the installed-font question as **open**). |
 | 2. Themes | Pass for System 7, Platinum, OPENSTEP, Swiss, Legacy Dark: `data-theme-name` and the button colour change each time. |
-| 3. States (Platinum) | Pressed: pass (button fill 231 to 135). Disabled: pass (inset edge greys out). Focus: pass (adds a 2px blue ring in `box-shadow`). **Hover: no measured change** on either button; Platinum's hover recipe may be genuinely empty, which the matrix would show as a gap. Not yet confirmed against Chrome. |
+| 3. States (Platinum) | Pressed: pass (button fill 231 to 135). Disabled: pass (inset edge greys out). Focus: pass (adds a 2px blue ring in `box-shadow`). **Hover: no measured change**, identical in Firefox. Checked in `gallery/states/platinum.css`: Platinum's hover rule only sets `outline: 0` (no hover look, as in Mac OS 8), so this is the recipe, not a browser bug. |
 | 4. Backdrops | Pass: own desktop, grey 1 and 9, gradient and pattern each set the expected background. |
 | 5. Scale | Pass: 1x and 2x set `zoom` 1 and 2; the page note reads "One skin pixel covers 2 device pixels". |
 | 6. Appearance (Swiss) | Pass: Light and Dark set `data-theme` on the stage, the surface goes `#FFFFFF` to `#17181A` and the text inverts; System removes the attribute. |
 | 7. Hash | Pass: the URL carried `theme`, `state`, `backdrop` and `scale`, and a reload restored all four. |
 
-**Not covered:** Safari 26 and earlier, iOS Safari, Firefox (any scale), Chrome at 2x by hand, the real `:hover` and `:active` (the script held the forced classes; it did not press with a pointer), dark-OS "system" appearance.
+**Not covered:** Safari 26 and earlier, iOS Safari, Chrome at 2x by hand, the real `:hover` and `:active` (the script held the forced classes; it did not press with a pointer), dark-OS "system" appearance.
+
+### Cross-browser matrix: Firefox 161.0 (recorded 2026-11-28)
+
+Same method: geckodriver 0.37.1, headless Firefox on macOS 27.2, `file://` page, real control clicks, computed styles read back, one 2x screenshot looked at.
+
+| Check | Result |
+|---|---|
+| 1. Load, Platinum | Pass. 16 windows, 48 menu parts, 10 dock parts. The screenshot shows a heavy skin face, unlike Safari's plain fallback, so **Firefox does show the user-installed font that Safari did not**. |
+| 2. Themes | Pass (same five as Safari). |
+| 3. States (Platinum) | Pressed (fill 231 to 135), Focus (extra 2px blue ring) and Disabled (edge greys) pass; hover unchanged by recipe, as above. |
+| 4. Backdrops | Pass: own, grey 1 and 9, gradient, pattern. |
+| 5. Scale | Pass at 1x, 1.5x, 2x and 3x: `zoom` follows, `CSS.supports('zoom')` is true on 161, and the notes read as intended (1.5x warns about blurred edges). |
+| 6. Appearance (Swiss) | Pass: Light and Dark pin the stage (text `rgb(17,18,20)` to `rgb(242,242,239)`), System releases it. |
+| 7. Hash | Pass: all four values restored after a reload. |
+
+**Not covered (still):** Firefox below 126 (where `zoom` is missing and the page says so, not exercised), a real pointer press, a dark OS, Chrome at 2x by hand, iOS Safari. The matrix is therefore recorded for Safari Technology Preview 27.0 and Firefox 161 at 1x to 3x, plus headless Chrome 158 through the screenshot script, not for every column the proposal listed.
