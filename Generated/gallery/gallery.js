@@ -30,6 +30,7 @@
     });
     mark(themeOptions, 'data-theme', id);
     if (typeof describeAppearance === 'function') { describeAppearance(); }
+    if (typeof describeScale === 'function') { describeScale(); }
   }
   function selectState(state) {
     if (!known(stateOptions, 'data-state', state)) { state = 'rest'; }
@@ -51,6 +52,11 @@
     var whole = Math.abs(factor - Math.round(factor)) < 0.001;
     if (!zoomSupported && current.scale !== '1') {
       scaleNote.textContent = 'This browser has no CSS zoom, so the scale control does nothing here.';
+      return;
+    }
+    var themeButton = document.querySelector('[data-theme="' + current.theme + '"]');
+    if (themeButton && themeButton.getAttribute('data-scale-policy') === 'free' && !whole) {
+      scaleNote.textContent = 'This skin scales freely: its stripes and edges are filtered, so a fractional scale is a smooth zoom, not a blur.';
       return;
     }
     scaleNote.textContent = current.scale === '1' && whole && (window.devicePixelRatio || 1) === 1 ? '' :

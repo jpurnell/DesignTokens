@@ -1,0 +1,1673 @@
+{
+  "appearances" : "lightOnly",
+  "conformance" : {
+    "entries" : [
+
+    ],
+    "kind" : "strict"
+  },
+  "id" : "water",
+  "name" : "Water (Mac OS X 10.0)",
+  "palette" : {
+    "accent" : {
+      "light" : "#4873D0"
+    },
+    "background" : {
+      "light" : "#F1F1F1"
+    },
+    "colourOverrides" : {
+
+    },
+    "diverging" : {
+      "light" : [
+        "#3F72C8",
+        "#F1F1F1",
+        "#B3261E"
+      ]
+    },
+    "extraRamps" : {
+
+    },
+    "extras" : {
+      "close0" : {
+        "light" : "#B86860"
+      },
+      "close1" : {
+        "light" : "#C7675B"
+      },
+      "close2" : {
+        "light" : "#E99288"
+      },
+      "close3" : {
+        "light" : "#EFB9AE"
+      },
+      "close4" : {
+        "light" : "#D9A69C"
+      },
+      "closeRim" : {
+        "light" : "#795048"
+      },
+      "desktop" : {
+        "light" : "#5B87B8"
+      },
+      "dim0" : {
+        "light" : "#CCCCCC"
+      },
+      "dim1" : {
+        "light" : "#BEBEBE"
+      },
+      "dim2" : {
+        "light" : "#CFCFCF"
+      },
+      "dim3" : {
+        "light" : "#DEDEDE"
+      },
+      "dim4" : {
+        "light" : "#CCCCCC"
+      },
+      "lightRimDim" : {
+        "light" : "#989898"
+      },
+      "lightRimTop" : {
+        "light" : "#1A1A1A"
+      },
+      "lightRimTopDim" : {
+        "light" : "#494949"
+      },
+      "minimize0" : {
+        "light" : "#D8A95D"
+      },
+      "minimize1" : {
+        "light" : "#ECB556"
+      },
+      "minimize2" : {
+        "light" : "#F7DB7C"
+      },
+      "minimize3" : {
+        "light" : "#FDFC9F"
+      },
+      "minimize4" : {
+        "light" : "#E6E38E"
+      },
+      "minimizeRim" : {
+        "light" : "#848241"
+      },
+      "pinstripeDark" : {
+        "light" : "#EAEAEA"
+      },
+      "pinstripeLight" : {
+        "light" : "#F1F1F1"
+      },
+      "pinstripeWhite" : {
+        "light" : "#FFFFFF"
+      },
+      "selection" : {
+        "light" : "#4873D0"
+      },
+      "zoom0" : {
+        "light" : "#90B55F"
+      },
+      "zoom1" : {
+        "light" : "#95C156"
+      },
+      "zoom2" : {
+        "light" : "#C0E980"
+      },
+      "zoom3" : {
+        "light" : "#E1FCA2"
+      },
+      "zoom4" : {
+        "light" : "#CCE391"
+      },
+      "zoomRim" : {
+        "light" : "#6D8243"
+      }
+    },
+    "ink" : {
+      "light" : "#000000"
+    },
+    "link" : {
+      "light" : "#2F5FB8"
+    },
+    "muted" : {
+      "light" : "#6B6B6B"
+    },
+    "negative" : {
+      "light" : "#B3261E"
+    },
+    "onAccent" : {
+      "light" : "#FFFFFF"
+    },
+    "positive" : {
+      "light" : "#2E7D32"
+    },
+    "rampOverrides" : {
+
+    },
+    "rule" : {
+      "light" : "#7E7E7E"
+    },
+    "secondaryInk" : {
+      "light" : "#4D4D4D"
+    },
+    "sequential" : {
+      "light" : [
+        "#86A9E0",
+        "#5F8DD6",
+        "#3F72C8",
+        "#2652B0",
+        "#0F3A8A"
+      ]
+    },
+    "series" : [
+      {
+        "color" : {
+          "light" : "#3F7FD6"
+        },
+        "name" : "gel blue"
+      },
+      {
+        "color" : {
+          "light" : "#B5472E"
+        },
+        "name" : "light red"
+      }
+    ],
+    "surface" : {
+      "light" : "#FFFFFF"
+    },
+    "warning" : {
+      "light" : "#8A5A00"
+    }
+  },
+  "structure" : {
+    "labels" : {
+      "axisLabelPlacement" : "besideAxis",
+      "axisSide" : "leading",
+      "series" : "direct",
+      "sourceLine" : true,
+      "valueHalo" : 0,
+      "values" : "aboveOrEnd"
+    },
+    "layout" : {
+      "annotationRadius" : 0,
+      "baseUnit" : 4,
+      "cardBorder" : 1,
+      "cardChrome" : "bordered",
+      "cardPadding" : 16,
+      "columns" : 12,
+      "containerRadius" : 0,
+      "controlHeight" : 22,
+      "controlRadius" : 4,
+      "gaps" : {
+        "plot" : 8,
+        "referenceLabel" : 5,
+        "source" : 10,
+        "subtitle" : 12,
+        "title" : 4
+      },
+      "gridlines" : "baselineOnly",
+      "gutter" : 16,
+      "margins" : {
+        "bottom" : 12,
+        "leading" : 8,
+        "top" : 6,
+        "trailing" : 8
+      }
+    },
+    "marks" : {
+      "areaOpacity" : 0.22,
+      "bandOpacity" : 0,
+      "barCornerRadius" : 0,
+      "barFill" : "flat",
+      "barWidthRatio" : 0.7,
+      "defaultEmphasis" : "latest",
+      "defaultFill" : "muted",
+      "detailLineWidth" : 1.5,
+      "emphasisFill" : "accent",
+      "fillOpacity" : 0.35,
+      "lineEnd" : "none",
+      "lineWidth" : 1,
+      "pointSize" : 16,
+      "selectedLineWidth" : 2
+    },
+    "monospace" : {
+      "family" : {
+        "fallback" : {
+          "fallback" : {
+            "kind" : "mono"
+          },
+          "kind" : "named",
+          "name" : "Menlo"
+        },
+        "kind" : "named",
+        "name" : "Monaco"
+      },
+      "italic" : false,
+      "lineHeight" : 1.25,
+      "size" : 9,
+      "tracking" : 0,
+      "uppercase" : false,
+      "weight" : 400
+    },
+    "numbers" : {
+      "count" : {
+        "abbreviate" : true,
+        "decimals" : 0,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : ""
+      },
+      "currency" : {
+        "abbreviate" : true,
+        "percentScales" : true,
+        "prefix" : "$",
+        "style" : "currency",
+        "suffix" : ""
+      },
+      "index" : {
+        "abbreviate" : false,
+        "decimals" : 1,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : ""
+      },
+      "percent" : {
+        "abbreviate" : false,
+        "decimals" : 1,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "percent",
+        "suffix" : ""
+      },
+      "plain" : {
+        "abbreviate" : false,
+        "decimals" : 2,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : ""
+      },
+      "ratio" : {
+        "abbreviate" : false,
+        "decimals" : 2,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : "×"
+      },
+      "temperature" : {
+        "abbreviate" : false,
+        "decimals" : 1,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : "°"
+      }
+    },
+    "rules" : {
+      "baseline" : 1,
+      "baselineColour" : "rule",
+      "gridline" : 1,
+      "hairline" : 1,
+      "page" : 8,
+      "plotBorder" : 0,
+      "reference" : {
+        "dash" : [
+
+        ],
+        "weight" : 1
+      },
+      "referenceColour" : "secondaryInk",
+      "referenceLabelColour" : "secondaryInk",
+      "section" : 3,
+      "title" : {
+        "colour" : "ink",
+        "inset" : 0,
+        "position" : "none",
+        "weight" : 0
+      }
+    },
+    "type" : {
+      "annotation" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "axisLabel" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "axisTitle" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "body" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.25,
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "caption" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.25,
+        "size" : 10,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "display" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.25,
+        "size" : 24,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "heading" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.25,
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "label" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.25,
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "note" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "seriesLabel" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "source" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "subtitle" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 13,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "tag" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "title" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "size" : 17,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 700
+      },
+      "uiTitle" : {
+        "family" : {
+          "fallback" : {
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Lucida Sans Unicode"
+          },
+          "kind" : "named",
+          "name" : "Lucida Grande"
+        },
+        "italic" : false,
+        "lineHeight" : 1.25,
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      }
+    }
+  },
+  "surfaces" : {
+    "recipes" : {
+      "desktop" : {
+        "rest" : {
+          "ink" : {
+            "opacity" : 1,
+            "source" : "surface"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "desktop"
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "panel" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "surface"
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "titleBar" : {
+        "disabled" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+
+            ],
+            "top" : [
+
+            ],
+            "trailing" : [
+
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "muted"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "pinstripeLight"
+                }
+              }
+            },
+            {
+              "pattern" : {
+                "_0" : {
+                  "cells" : [
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeLight"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeWhite"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeLight"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeDark"
+                    }
+                  ],
+                  "height" : 4,
+                  "smooth" : true,
+                  "width" : 1
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        },
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+
+            ],
+            "top" : [
+
+            ],
+            "trailing" : [
+
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "pinstripeLight"
+                }
+              }
+            },
+            {
+              "pattern" : {
+                "_0" : {
+                  "cells" : [
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeLight"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeWhite"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeLight"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeDark"
+                    }
+                  ],
+                  "height" : 4,
+                  "smooth" : true,
+                  "width" : 1
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "window" : {
+        "disabled" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "muted"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "pinstripeLight"
+                }
+              }
+            },
+            {
+              "pattern" : {
+                "_0" : {
+                  "cells" : [
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeLight"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeWhite"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeLight"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeDark"
+                    }
+                  ],
+                  "height" : 4,
+                  "smooth" : true,
+                  "width" : 1
+                }
+              }
+            },
+            {
+              "shadow" : {
+                "_0" : {
+                  "inset" : false,
+                  "shadow" : {
+                    "colour" : {
+                      "opacity" : 0.4,
+                      "source" : "ink"
+                    },
+                    "radius" : 20,
+                    "x" : 0,
+                    "y" : 8
+                  },
+                  "spread" : 0
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        },
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "rule"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "pinstripeLight"
+                }
+              }
+            },
+            {
+              "pattern" : {
+                "_0" : {
+                  "cells" : [
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeLight"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeWhite"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeLight"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "pinstripeDark"
+                    }
+                  ],
+                  "height" : 4,
+                  "smooth" : true,
+                  "width" : 1
+                }
+              }
+            },
+            {
+              "shadow" : {
+                "_0" : {
+                  "inset" : false,
+                  "shadow" : {
+                    "colour" : {
+                      "opacity" : 0.4,
+                      "source" : "ink"
+                    },
+                    "radius" : 20,
+                    "x" : 0,
+                    "y" : 8
+                  },
+                  "spread" : 0
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "windowBox" : {
+        "disabled" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimTopDim"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim1"
+                      },
+                      "position" : 0.25
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim2"
+                      },
+                      "position" : 0.5
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim3"
+                      },
+                      "position" : 0.75
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim4"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        },
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "closeRim"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "closeRim"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimTop"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "closeRim"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "close0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "close1"
+                      },
+                      "position" : 0.25
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "close2"
+                      },
+                      "position" : 0.5
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "close3"
+                      },
+                      "position" : 0.75
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "close4"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "windowBoxMinimize" : {
+        "disabled" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimTopDim"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim1"
+                      },
+                      "position" : 0.25
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim2"
+                      },
+                      "position" : 0.5
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim3"
+                      },
+                      "position" : 0.75
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim4"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        },
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "minimizeRim"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "minimizeRim"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimTop"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "minimizeRim"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "minimize0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "minimize1"
+                      },
+                      "position" : 0.25
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "minimize2"
+                      },
+                      "position" : 0.5
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "minimize3"
+                      },
+                      "position" : 0.75
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "minimize4"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "windowBoxZoom" : {
+        "disabled" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimTopDim"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimDim"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim1"
+                      },
+                      "position" : 0.25
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim2"
+                      },
+                      "position" : 0.5
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim3"
+                      },
+                      "position" : 0.75
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "dim4"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        },
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "zoomRim"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "zoomRim"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "lightRimTop"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "zoomRim"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "zoom0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "zoom1"
+                      },
+                      "position" : 0.25
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "zoom2"
+                      },
+                      "position" : 0.5
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "zoom3"
+                      },
+                      "position" : 0.75
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "zoom4"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        }
+      }
+    }
+  },
+  "windowControls" : {
+    "leading" : [
+      "close",
+      "minimize",
+      "zoom"
+    ],
+    "titleBar" : {
+      "boxGap" : 6,
+      "boxSize" : 14,
+      "controlShape" : "circle",
+      "gap" : 6,
+      "height" : 22,
+      "inset" : {
+        "bottom" : 4,
+        "leading" : 8,
+        "top" : 4,
+        "trailing" : 8
+      },
+      "stripeHeight" : 0
+    },
+    "trailing" : [
+
+    ]
+  }
+}

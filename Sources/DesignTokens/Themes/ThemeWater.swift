@@ -1,0 +1,113 @@
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
+
+public extension Theme {
+    /// Water, the look of Mac OS X 10.0 (2001), as a theme (unreleased): a pinstriped window, round "lights" for close, minimize and zoom, and
+    /// grey and blue gel controls. Light only; the era has no dark appearance. Nothing later than Tiger is built (owner, 2026-11-28), and the
+    /// registered name is "Water", not the era's own, which is Apple's.
+    ///
+    /// **This is the window layer** (slice 2 of the plan in `project/plans/proposals/2026-11-20_AquaSkin.md`): the pinstripe, the window frame,
+    /// the title bar, the three lights, the palette and the face. Buttons, fields, selection, menus, scroll bars and the dock follow in their
+    /// own slices; until then a control is drawn by the shared components stylesheet.
+    ///
+    /// **Source of record, geometry and ground:** the Mac OS X 10.0 captures (GUIdebook, 2026-11-17): the pinstripe's four rows
+    /// (`#F1F1F1 #FFFFFF #F1F1F1 #EAEAEA`, a 4 px period, flat across), the title bar's pinstripe and its `#7E7E7E` bottom line.
+    /// **Source of record, the lights and the states:** a live Mac OS X 10.3 (Infinite Mac, 2026-11-28, read by keyboard; the owner chose 10.3
+    /// for states and refinement): each light is a 14 px disc whose fill runs five stops top to bottom, with a dark rim that is near black on
+    /// top and a dark tint of the fill at the sides and foot; an inactive window's lights are one grey disc.
+    ///
+    /// **Not measured, chosen here:** the window shadow, the desktop colour (the stock wallpaper is Apple's artwork and is not reproduced),
+    /// the window's corners (square here; 10.0 rounds the top two), the lights' hover glyphs, the chart status colours and series, and the
+    /// light rims' exact tints. The face is Lucida Grande, named first with Lucida Sans Unicode and then the system sans as the fallbacks
+    /// (nothing is bundled); the sizes are the classic Macintosh skins' 12 point, which is 1 point under the system's 13.
+    static var water: Theme {
+        Theme(id: "water", name: "Water (Mac OS X 10.0)", structure: classicMacStructure(family: waterFamily, controlHeight: 22, monospace: macMonospace),
+              palette: waterPalette, appearances: .lightOnly, conformance: .strict, surfaces: waterSurfaces,
+              windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar))
+    }
+
+    /// The title bar of a 10.0 or 10.3 window: 22 px high, the lights 14 px across and 6 px apart, the first 8 px in (read from a live 10.3
+    /// dialog at twice the pixel density: centres 20.6 px apart, the first 14.4 px from the left edge). There are no stripes between the lights
+    /// and the title, so the stripes' height is zero.
+    private static var waterTitleBar: TitleBarMetrics {
+        TitleBarMetrics(height: 22, inset: Insets(top: 4, leading: 8, bottom: 4, trailing: 8), boxSize: 14, gap: 6, stripeHeight: 0, boxGap: 6,
+                        controlShape: .circle)
+    }
+
+    private static var waterFamily: FontFamilyRef { .named("Lucida Grande", fallback: .named("Lucida Sans Unicode", fallback: .sans)) }
+
+    private static var waterPalette: ThemePalette {
+        typealias B = ThemeBuilders
+        // The light discs' five stops, top to bottom, from a live Mac OS X 10.3 (2x screenshot, sampled down each disc's centre line). The close
+        // and minimize lights are from the Connect To Server dialog and an active Finder window, the zoom light from the Finder window, and the grey
+        // from the same windows made inactive.
+        var extras: [String: Adaptive] = [
+            "pinstripeLight": B.adaptive(0xF1F1F1), "pinstripeWhite": B.adaptive(0xFFFFFF), "pinstripeDark": B.adaptive(0xEAEAEA),
+            "desktop": B.adaptive(0x5B87B8), "selection": B.adaptive(0x4873D0),
+            "lightRimTop": B.adaptive(0x1A1A1A), "lightRimDim": B.adaptive(0x989898), "lightRimTopDim": B.adaptive(0x494949),
+            "closeRim": B.adaptive(0x795048), "minimizeRim": B.adaptive(0x848241), "zoomRim": B.adaptive(0x6D8243),
+        ]
+        let discs: [(String, [UInt32])] = [
+            ("close", [0xB86860, 0xC7675B, 0xE99288, 0xEFB9AE, 0xD9A69C]),
+            ("minimize", [0xD8A95D, 0xECB556, 0xF7DB7C, 0xFDFC9F, 0xE6E38E]),
+            ("zoom", [0x90B55F, 0x95C156, 0xC0E980, 0xE1FCA2, 0xCCE391]),
+            ("dim", [0xCCCCCC, 0xBEBEBE, 0xCFCFCF, 0xDEDEDE, 0xCCCCCC]),
+        ]
+        for (name, stops) in discs {
+            for (index, value) in stops.enumerated() { extras["\(name)\(index)"] = B.adaptive(value) }
+        }
+        return ThemePalette(
+            ink: B.adaptive(0x000000), secondaryInk: B.adaptive(0x4D4D4D), background: B.adaptive(0xF1F1F1), surface: B.adaptive(0xFFFFFF),
+            rule: B.adaptive(0x7E7E7E), accent: B.adaptive(0x4873D0), onAccent: B.adaptive(0xFFFFFF), link: B.adaptive(0x2F5FB8),
+            positive: B.adaptive(0x2E7D32), negative: B.adaptive(0xB3261E), warning: B.adaptive(0x8A5A00), muted: B.adaptive(0x6B6B6B),
+            series: [B.series("gel blue", 0x3F7FD6), B.series("light red", 0xB5472E)],
+            sequential: B.ramp([0x86A9E0, 0x5F8DD6, 0x3F72C8, 0x2652B0, 0x0F3A8A]),
+            diverging: B.ramp([0x3F72C8, 0xF1F1F1, 0xB3261E]),
+            extras: extras)
+    }
+
+    /// The surfaces of the window layer, in logical pixels, drawn at any scale (`ScalePolicy.free`).
+    private static var waterSurfaces: SurfaceSet {
+        func ref(_ name: String) -> ColourReference { ColourReference(source: name) }
+        func step(_ name: String, _ width: Double = 1) -> EdgeStep { EdgeStep(literal: ref(name), width) }
+        func gradient(_ names: [String]) -> GradientSpec {
+            // a gradient has at least two stops; one name is a flat colour, and the guard keeps the division safe
+            guard names.count > 1 else { return GradientSpec(literalAngle: 180, names.map { GradientStop(colour: ref($0), position: 0) } + names.map { GradientStop(colour: ref($0), position: 1) }) }
+            let last = Double(names.count - 1)
+            return GradientSpec(literalAngle: 180, names.enumerated().map { GradientStop(colour: ref($0.element), position: Double($0.offset) / last) })
+        }
+        // the pinstripe: four rows, top to bottom, smooth so a zoom filters it instead of doubling pixels
+        let stripe = PatternSpec(literal: 1, 4, [ref("pinstripeLight"), ref("pinstripeWhite"), ref("pinstripeLight"), ref("pinstripeDark")], smooth: true)
+        func ground(_ edges: Edges?, ink: String = "ink", shadow: ShadowLayer? = nil) -> SurfaceRecipe {
+            var layers: [SurfaceLayer] = [.fill(ref("pinstripeLight")), .pattern(stripe)]
+            if let shadow { layers.append(.shadow(shadow)) }
+            return SurfaceRecipe(layers: layers, edges: edges, radius: .uniform(0), backdropBlur: nil, ink: ref(ink), scale: .free)
+        }
+        let outline = Edges(top: [step("rule")], leading: [step("rule")], bottom: [step("rule")], trailing: [step("rule")])
+        // chosen: a soft drop shadow under the window
+        let windowShadow = ShadowLayer(shadow: ShadowSpec(colour: ColourReference(source: "ink", opacity: 0.4), radius: 20, x: 0, y: 8))
+        // the title bar is the same pinstripe with the window's line along its foot
+        let barEdges = Edges(top: [], leading: [], bottom: [step("rule")], trailing: [])
+        // a light: a 14 px disc, near-black rim on top, a dark tint of the fill at the sides and the foot (read from a live Mac OS X 10.3)
+        func light(_ name: String, rim: String, top: String = "lightRimTop") -> SurfaceRecipe {
+            let sides = [step(rim)]
+            return SurfaceRecipe(layers: [.gradient(gradient((0..<5).map { "\(name)\($0)" }))],
+                                 edges: Edges(top: [step(top)], leading: sides, bottom: sides, trailing: sides),
+                                 radius: .capsule, backdropBlur: nil, ink: ref("ink"), scale: .free)
+        }
+        let dim = light("dim", rim: "lightRimDim", top: "lightRimTopDim")
+        return SurfaceSet(recipes: [
+            .desktop: [.rest: SurfaceRecipe(layers: [.fill(ref("desktop"))], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)],
+            .window: [.rest: ground(outline, shadow: windowShadow), .disabled: ground(outline, ink: "muted", shadow: windowShadow)],
+            .panel: [.rest: SurfaceRecipe(layers: [.fill(ref("surface"))], edges: outline, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)],
+            .titleBar: [.rest: ground(barEdges), .disabled: ground(barEdges, ink: "muted")],
+            // an inactive window's lights are all one grey disc
+            .windowBox: [.rest: light("close", rim: "closeRim"), .disabled: dim],
+            .windowBoxMinimize: [.rest: light("minimize", rim: "minimizeRim"), .disabled: dim],
+            .windowBoxZoom: [.rest: light("zoom", rim: "zoomRim"), .disabled: dim],
+        ])
+    }
+}
