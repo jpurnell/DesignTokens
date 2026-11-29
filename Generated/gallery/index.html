@@ -718,16 +718,16 @@
 <div class="skin-window dt-page">
   <div class="dt-titlebar"><button type="button" class="dt-titlebar__box dt-titlebar__box--close" aria-label="close"></button><button type="button" class="dt-titlebar__box dt-titlebar__box--minimize" aria-label="minimize"></button><button type="button" class="dt-titlebar__box dt-titlebar__box--zoom" aria-label="zoom"></button><span class="dt-titlebar__stripes"></span><span class="dt-titlebar__title">Active</span><span class="dt-titlebar__stripes"></span></div>
   <div class="skin-window__body">
-    <div class="skin-window__content"><p class="dt-body">Text in a window. The title bar is active.</p></div>
-    
+    <div class="skin-window__content"><p class="dt-body">Text in a window. The title bar is active.</p></div><div class="dt-scrollbar" data-orientation="vertical"><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--start" aria-label="Scroll back"></button><div class="dt-scrollbar__track"><div class="dt-scrollbar__thumb" style="block-size: 40%; margin-block-start: 10%"></div></div><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--end" aria-label="Scroll forward"></button></div>
+    <div class="dt-scrollbar" data-orientation="horizontal"><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--start" aria-label="Scroll back"></button><div class="dt-scrollbar__track"><div class="dt-scrollbar__thumb" style="inline-size: 45%; margin-inline-start: 15%"></div></div><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--end" aria-label="Scroll forward"></button></div><span class="skin-window__corner"></span>
   </div>
 </div></div>
   <div><p class="skin-scene__caption">Window, inactive</p>
 <div class="skin-window dt-page">
   <div class="dt-titlebar" aria-disabled="true"><button type="button" class="dt-titlebar__box dt-titlebar__box--close" aria-label="close"></button><button type="button" class="dt-titlebar__box dt-titlebar__box--minimize" aria-label="minimize"></button><button type="button" class="dt-titlebar__box dt-titlebar__box--zoom" aria-label="zoom"></button><span class="dt-titlebar__stripes"></span><span class="dt-titlebar__title">Inactive</span><span class="dt-titlebar__stripes"></span></div>
   <div class="skin-window__body">
-    <div class="skin-window__content"><p class="dt-body">Text in a window. The title bar is inactive.</p></div>
-    
+    <div class="skin-window__content"><p class="dt-body">Text in a window. The title bar is inactive.</p></div><div class="dt-scrollbar" data-orientation="vertical" aria-disabled="true"><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--start" aria-label="Scroll back"></button><div class="dt-scrollbar__track"><div class="dt-scrollbar__thumb" style="block-size: 40%; margin-block-start: 10%"></div></div><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--end" aria-label="Scroll forward"></button></div>
+    <div class="dt-scrollbar" data-orientation="horizontal" aria-disabled="true"><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--start" aria-label="Scroll back"></button><div class="dt-scrollbar__track"><div class="dt-scrollbar__thumb" style="inline-size: 45%; margin-inline-start: 15%"></div></div><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--end" aria-label="Scroll forward"></button></div><span class="skin-window__corner"></span>
   </div>
 </div></div>
 </div>
@@ -753,7 +753,9 @@
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The default button's resting blue (10.0's gel; 10.3's was not read) and its gloss, the stop positions between the readings, and the disabled field.</li>
 <li data-kind="measured"><strong>Measured.</strong> The menu bar's gradient and foot line, and the sidebar's selection blue that a lit title or row borrows.</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The open menu (its translucent white box, outline, shadow and square corners), the row and bar sizes, and the separator: the emulator would not open a menu.</li>
-<li data-kind="notMeasured"><strong>Not measured.</strong> Scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.</li>
+<li data-kind="measured"><strong>Measured.</strong> The scroll bar: 14 pt thick with both arrows together at the foot, the track's shading across its width, and the active and inactive thumb cylinders with their outlines.</li>
+<li data-kind="chosen"><strong>Chosen, not measured.</strong> The pressed thumb, the arrows' fill and their original triangle glyphs, the stops between the readings, the horizontal bar, and the thumb's faint pinstripe, which is not drawn.</li>
+<li data-kind="notMeasured"><strong>Not measured.</strong> The dock is not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.</li>
 </ul></div>
 <div class="matrix__wrap"><p class="skin-scene__caption">Roles by states: a dash is a state this skin does not define for that role</p>
 <table class="matrix" aria-label="Surface roles by component states">
@@ -853,6 +855,38 @@
 <td class="matrix__gap" data-gap="menuSeparator/active">&mdash;</td>
 <td class="matrix__gap" data-gap="menuSeparator/focus">&mdash;</td>
 <td class="matrix__gap" data-gap="menuSeparator/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">scrollTrack</th>
+<td data-cell="scrollTrack/rest" data-written="true"><div class="dt-scrollbar" data-orientation="horizontal"><div class="dt-scrollbar__track"><div class="dt-scrollbar__thumb" style="inline-size: 40%"></div></div></div></td>
+<td class="matrix__gap" data-gap="scrollTrack/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollTrack/active">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollTrack/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollTrack/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">scrollThumb</th>
+<td data-cell="scrollThumb/rest" data-written="true"><div class="dt-scrollbar" data-orientation="horizontal"><div class="dt-scrollbar__track"><div class="dt-scrollbar__thumb" style="inline-size: 40%"></div></div></div></td>
+<td class="matrix__gap" data-gap="scrollThumb/hover">&mdash;</td>
+<td data-cell="scrollThumb/active" data-written="true"><div class="dt-scrollbar" data-orientation="horizontal"><div class="dt-scrollbar__track"><div class="dt-scrollbar__thumb dt-force-active" style="inline-size: 40%"></div></div></div></td>
+<td class="matrix__gap" data-gap="scrollThumb/focus">&mdash;</td>
+<td data-cell="scrollThumb/disabled" data-written="true"><div class="dt-scrollbar" data-orientation="horizontal" aria-disabled="true"><div class="dt-scrollbar__track"><div class="dt-scrollbar__thumb" style="inline-size: 40%"></div></div></div></td>
+</tr>
+<tr>
+<th scope="row">scrollArrowStart</th>
+<td data-cell="scrollArrowStart/rest" data-written="true"><div class="dt-scrollbar" data-orientation="horizontal"><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--start" aria-label="Back"></button><div class="dt-scrollbar__track"></div></div></td>
+<td class="matrix__gap" data-gap="scrollArrowStart/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollArrowStart/active">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollArrowStart/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollArrowStart/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">scrollArrowEnd</th>
+<td data-cell="scrollArrowEnd/rest" data-written="true"><div class="dt-scrollbar" data-orientation="horizontal"><div class="dt-scrollbar__track"></div><button type="button" class="dt-scrollbar__arrow dt-scrollbar__arrow--end" aria-label="Forward"></button></div></td>
+<td class="matrix__gap" data-gap="scrollArrowEnd/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollArrowEnd/active">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollArrowEnd/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="scrollArrowEnd/disabled">&mdash;</td>
 </tr>
 <tr>
 <th scope="row">selection</th>

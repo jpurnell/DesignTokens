@@ -26,7 +26,12 @@ public extension Theme {
     static var water: Theme {
         Theme(id: "water", name: "Water (Mac OS X 10.0)", structure: classicMacStructure(family: waterFamily, controlHeight: 22, monospace: macMonospace),
               palette: waterPalette, appearances: .lightOnly, conformance: .strict, surfaces: waterSurfaces,
-              windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar), menus: waterMenus)
+              windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar), scrollBar: waterScrollBar, menus: waterMenus)
+    }
+
+    /// The scroll bar: 14 px thick, both arrows together at the foot, each 14 px long (read from a live Mac OS X 10.3).
+    private static var waterScrollBar: ScrollBarMetrics {
+        ScrollBarMetrics(thickness: 14, arrowLength: 14, arrows: .together)
     }
 
     /// The menus: the bar is 22 px with a 1 px foot line; a row is 19 px with 18 px before its text for a check mark and 12 px after; a
@@ -72,13 +77,18 @@ public extension Theme {
             ("btnHeld", [0xBDCCE6, 0x9DBDE4, 0x76A5E3, 0x80AEEB, 0x93C0FA, 0xB2E2FC]),
             ("menuBar", [0xFAFAFA, 0xEAEAEA, 0xE8E8E8]),
             ("lit", [0x5A98DD, 0x265BC5]),
+            ("groove", [0xB8B8B8, 0xD3D3D3, 0xEBEBEB, 0xFCFCFC, 0xEFEFEF]),
+            ("thumb", [0x80A5DB, 0xA0BFE5, 0x96B9E6, 0x6495E0, 0x76A6EA, 0x99CBFA, 0xB1E5FC, 0xA9D9FB]),
+            ("thumbHeld", [0x6E93CB, 0x88A8D3, 0x7FA1D6, 0x4F7FCB, 0x5F8DDB, 0x7FB0E5, 0x98D0EE, 0x90C4EB]),
+            ("thumbOff", [0xE1E1E1, 0xF6F6F6, 0xDADADA, 0xE7E7E7, 0xEEEEEE, 0xF7F7F7]),
             ("gel", [0x77A3DE, 0x92BBE6, 0x8EBAE7, 0x84B4E9, 0x4A91E3, 0x5EA2EE, 0x6FB2FD, 0x81C4FF, 0x90D4FF, 0x9AE0FF, 0x93D5FF]),
         ]
         for (name, stops) in discs + controls {
             for (index, value) in stops.enumerated() { extras["\(name)\(index)"] = B.adaptive(value) }
         }
         let lines: [String: UInt32] = [
-            "btnOutline": 0x6D6D6D, "menuLine": 0xACACAC, "menuRule": 0xC8C8C8, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
+            "btnOutline": 0x6D6D6D, "menuLine": 0xACACAC, "grooveLine": 0xABABAB, "thumbBlue": 0x1538AC, "thumbDark": 0x5C5C5C, "thumbCapTop": 0x2655B2,
+            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xC8C8C8, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
             "fieldOutline": 0x7C7C7C, "fieldInner": 0xC3C3C3, "fieldFoot": 0xDDDDDD,
         ]
         for (name, value) in lines { extras[name] = B.adaptive(value) }
@@ -174,6 +184,34 @@ public extension Theme {
         let ruleStops: [(ColourReference, Double)] = [(clear, 0), (clear, 4.0 / 9), (rule, 4.0 / 9), (rule, 5.0 / 9), (clear, 5.0 / 9), (clear, 1)]
         let separator = SurfaceRecipe(layers: [.gradient(GradientSpec(literalAngle: 180, ruleStops.map { GradientStop(colour: $0.0, position: $0.1) }))],
                                       edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
+        // The scroll bar, written for a horizontal bar and turned for a vertical one. 10.3's vertical bar shades across its width, so here the
+        // gradients run top to bottom (across the thickness); the track's outline is on its leading side, which is the top here.
+        let grooveEdges = Edges(top: [step("grooveLine")], leading: [], bottom: [], trailing: [])
+        let groove = gradientRecipe("groove", [0, 0.3, 0.55, 0.8, 1], edges: grooveEdges)
+        func thumb(_ name: String, _ positions: [Double], _ edges: Edges) -> SurfaceRecipe {
+            SurfaceRecipe(layers: [gel(name, positions)], edges: edges, radius: .capsule, backdropBlur: nil, ink: ref("ink"), scale: .free)
+        }
+        let thumbBands: [Double] = [0, 0.15, 0.3, 0.45, 0.6, 0.8, 0.9, 1]
+        let thumbEdges = Edges(top: [step("thumbBlue")], leading: [step("thumbCapTop")], bottom: [step("thumbDark")], trailing: [step("thumbCapFoot")])
+        let thumbOffEdges = Edges(top: [step("thumbOffEdge")], leading: [step("thumbOffCap")], bottom: [step("thumbDark")], trailing: [step("thumbOffEdge")])
+        // an arrow: the grey button's bands under a solid triangle (chosen: an original glyph), a hairline round it
+        func triangle(pointingLeading: Bool) -> PatternSpec {
+            let drawn = ref("arrowGlyph")
+            let clear = ColourReference(source: "arrowGlyph", opacity: 0)
+            var cells: [ColourReference] = []
+            for row in 0..<14 {
+                for column in 0..<14 {
+                    let across = pointingLeading ? column - 4 : 9 - column
+                    let reach = Double(across) * 0.8 + 0.5
+                    cells.append(across >= 0 && across <= 5 && abs(Double(row) - 6.5) <= reach ? drawn : clear)
+                }
+            }
+            return PatternSpec(literal: 14, 14, cells, smooth: true)
+        }
+        func arrow(pointingLeading: Bool) -> SurfaceRecipe {
+            SurfaceRecipe(layers: [gel("btn", greyBands), .pattern(triangle(pointingLeading: pointingLeading))], edges: ring("arrowLine"),
+                          radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
+        }
         var fieldOff = fieldRest
         fieldOff.ink = ref("muted")
         return SurfaceSet(recipes: [
@@ -193,6 +231,11 @@ public extension Theme {
             .menuSeparator: [.rest: separator],
             .menuItem: [.hover: litRow, .disabled: dimRow],
             .menuBarItem: [.hover: litRow, .disabled: dimRow],
+            .scrollTrack: [.rest: groove],
+            .scrollThumb: [.rest: thumb("thumb", thumbBands, thumbEdges), .active: thumb("thumbHeld", thumbBands, thumbEdges),
+                           .disabled: thumb("thumbOff", [0, 0.2, 0.4, 0.6, 0.8, 1], thumbOffEdges)],
+            .scrollArrowStart: [.rest: arrow(pointingLeading: true)],
+            .scrollArrowEnd: [.rest: arrow(pointingLeading: false)],
             .selection: [.rest: SurfaceRecipe(layers: [.fill(ref("selection"))], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)],
         ])
     }
