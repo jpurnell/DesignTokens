@@ -64,12 +64,15 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
     public var dock: DockMetrics?
     /// This theme's icons, or `nil`. Absent writes no key.
     public var icons: IconSet?
+    /// What this theme's look cannot claim, line by line, or `nil`. A theme whose recipes are not all measured must list each status it uses.
+    /// Absent writes no key.
+    public var fidelityLedger: [FidelityEntry]?
 
     /// Creates a theme.
     public init(id: String, name: String, structure: Structure, palette: ThemePalette,
                 appearances: AppearanceSupport, conformance: Conformance = .strict, surfaces: SurfaceSet? = nil,
                 windowControls: WindowControls? = nil, scrollBar: ScrollBarMetrics? = nil,
-                menus: MenuMetrics? = nil, dock: DockMetrics? = nil, icons: IconSet? = nil) {
+                menus: MenuMetrics? = nil, dock: DockMetrics? = nil, icons: IconSet? = nil, fidelityLedger: [FidelityEntry]? = nil) {
         self.id = id
         self.name = name
         self.structure = structure
@@ -82,9 +85,10 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
         self.menus = menus
         self.dock = dock
         self.icons = icons
+        self.fidelityLedger = fidelityLedger
     }
 
-    private enum CodingKeys: String, CodingKey, CaseIterable { case id, name, structure, palette, appearances, conformance, surfaces, windowControls, scrollBar, menus, dock, icons }
+    private enum CodingKeys: String, CodingKey, CaseIterable { case id, name, structure, palette, appearances, conformance, surfaces, windowControls, scrollBar, menus, dock, icons, fidelityLedger }
 
     /// Decodes a theme, and refuses one that is not a well-formed theme.
     ///
@@ -117,6 +121,7 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
             self.menus = try container.decodeIfPresent(MenuMetrics.self, forKey: .menus)
             self.dock = try container.decodeIfPresent(DockMetrics.self, forKey: .dock)
             self.icons = try container.decodeIfPresent(IconSet.self, forKey: .icons)
+            self.fidelityLedger = try container.decodeIfPresent([FidelityEntry].self, forKey: .fidelityLedger)
         } catch let error as DecodingError {
             // a required key that is missing is often a misspelt one: say which keys the input has instead
             if case .object(let given) = raw {
@@ -173,6 +178,7 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
         try container.encodeIfPresent(menus, forKey: .menus)
         try container.encodeIfPresent(dock, forKey: .dock)
         try container.encodeIfPresent(icons, forKey: .icons)
+        try container.encodeIfPresent(fidelityLedger, forKey: .fidelityLedger)
     }
 
     private static func describe(_ error: DecodingError) -> String {
