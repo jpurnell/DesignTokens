@@ -252,3 +252,15 @@ Same method and caveats as above. 10.3's Finder window is **brushed metal**, so 
 **Column view.** White column background; the divider between columns is a soft 8-px light gradient (#d4d4d4 at the left edge to #fdfdfd). Column-resize grips are two short vertical lines at the foot of each column.
 
 **Not reached:** the vertical scroll bar. Keyboard focus will not move into the Finder's columns, and the Network window has too few items to scroll. The only scroll bar seen so far is the disabled one in the Connect To Server list (a plain track with no thumb).
+
+### Water, scroll bar (live Mac OS X 10.3, 2026-11-28)
+
+Read from the Finder's Applications column (25 items, overflowing), reached by Cmd+Shift+U. Sampled at 2x, so lengths below are halved to points where marked.
+
+**Geometry.** The bar is about 14 pt wide (28 px outline to outline) and sits flush against the right edge of the column, with a #ababab outline on the track's left. **Both arrows sit together at the foot of the bar** (`ScrollArrowPlacement.together`), each about 14 pt square and about 14 pt apart, stacked directly under the track, with a #9e9e9e hairline between them. The up arrow is above the down arrow; the arrow glyphs are solid dark triangles (#434343).
+
+**Track.** A horizontal gradient across the width, not vertical: #b8b8b8 at the left edge, #c0c0c0, #c8c8c8, #d3d3d3, #dbdbdb, #e4e4e4, #ebebeb, #f1f1f1, #f6f6f6, #fafafa and #fcfcfc at about two-thirds across, easing to #efefef at the right edge. A rounded cap in the track shows above the thumb (an end of a recessed groove: #cacaca to #e1e1e1 then #a8a8a8 outline, then the light #f1f1f1 floor).
+
+**Thumb (active window).** A capsule with fully round ends, the same width as the track. Outline: #1538ac at the left edge (a deep blue, darker than the fill), #5c5c5c at the right. Across the width at mid-length: #80a5db, #a0bfe5, #9ebee6, #96b9e6, then #6495e0 (the cylinder's darkest band), rising #76a6ea, #87b7f9, #99cbfa, #a6d7fb to #b1e5fc, #a9d9fb: a light-left, dark-centre, bright-right cylinder. Along the length, the top cap runs #2655b2, #2d5fbd, #3468c5, #3c71cd, #4a80d7, #558adc, #5f94e3, #6699e5, #6b9de8, #71a2ea; the bottom cap mirrors it: #4c81d5, #477bce, #4174c9, #396dc6, #3163bf, #2756b0, then a #676767 outline. Between the caps the body oscillates between #6095e4 and #7aa9ed with a period of about 28 px (14 pt): the pinstripe, a soft sinusoid, not hard stripes. The cap length is about 12 pt.
+
+**Not measured:** pressed thumb, inactive window (grey thumb), disabled bar with no overflow beyond the empty-track case already recorded, a horizontal bar. Menu dropdown and sheet: Ctrl+F2 focus of the menu bar did not work, and no sheet has been opened.
