@@ -238,3 +238,17 @@ Read from a running Mac OS X 10.3 on infinitemac.org, driven from Safari Technol
 **Dock (10.3).** A flat translucent blue-grey slab over the desktop: #7582a3 through its height (no gradient), a darker #1b3068 at the very top edge where it meets the desktop. The dock is a full-width rectangle in this build, not the rounded glass shelf of 10.5.
 
 **Chosen, not measured:** disabled and focus values for controls other than the push button and text field; label colours; dock magnification. Still to read on 10.3: scroll bar (vertical, with arrows), the Aqua stripe pattern and its pulse, menu dropdown, selection colour, sheet. Same method: open the window by keyboard, hold the state with a key.
+
+### Water, Finder window and selection (live Mac OS X 10.3, 2026-11-28)
+
+Same method and caveats as above. 10.3's Finder window is **brushed metal**, so a Water window frame is a metal texture, not the flat grey of the dialog.
+
+**Selection.** A list row (column view, active column) is a flat #4873d0, with no gradient. A sidebar selection (Network) is a vertical blue gradient: #5a98dd at the top, #4988d8, #3d7ed4, #3375cd, #2d6acb, #285ec6, ending #265bc5 at the bottom. The two are different recipes: the list uses the flat fill, the sidebar the gradient.
+
+**Brushed-metal frame.** Mean grey about #b9b9b9 with a fine horizontal line texture varying #b1b1b1 to #c1c1c1 at 1x scale. The status bar at the foot reads #b8b8b8 to #c3c3c3 on the same texture: one light, no vertical gradient.
+
+**Toolbar button (back/forward).** Rest: #e6e6e6 at the top rising to #f0f0f0 at the mid-line, a step to #d7d7d7 to #dadada, then #e2e1e2 rising to #ededed, outline #535353. The same two-band shape as the push button. **Segmented control**, unselected segment: #eaeaea to #e8e8e8 upper, step to #d1d1d1, #c2c2c2 at the lower middle, back up to #f1f0f1; selected segment: #8fb2df, #93b7e2 upper, lower #75a8c8, #83bada, #97d4f2, #9bd9f5, outline #666666. **Search field:** outline #777777 top, inner #c7c7c7, white fill, a fully rounded capsule.
+
+**Column view.** White column background; the divider between columns is a soft 8-px light gradient (#d4d4d4 at the left edge to #fdfdfd). Column-resize grips are two short vertical lines at the foot of each column.
+
+**Not reached:** the vertical scroll bar. Keyboard focus will not move into the Finder's columns, and the Network window has too few items to scroll. The only scroll bar seen so far is the disabled one in the Connect To Server list (a plain track with no thumb).
