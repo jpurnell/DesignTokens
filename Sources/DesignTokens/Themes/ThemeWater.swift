@@ -26,7 +26,15 @@ public extension Theme {
     static var water: Theme {
         Theme(id: "water", name: "Water (Mac OS X 10.0)", structure: classicMacStructure(family: waterFamily, controlHeight: 22, monospace: macMonospace),
               palette: waterPalette, appearances: .lightOnly, conformance: .strict, surfaces: waterSurfaces,
-              windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar))
+              windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar), menus: waterMenus)
+    }
+
+    /// The menus: the bar is 22 px with a 1 px foot line; a row is 19 px with 18 px before its text for a check mark and 12 px after; a
+    /// separator row is 9 px. The bar's height is chosen from the 10.3 menu bar's proportions; the open menu was not read (see the slice 4 choices).
+    private static var waterMenus: MenuMetrics {
+        MenuMetrics(barHeight: 22, barInset: Insets(top: 0, leading: 0, bottom: 1, trailing: 0), itemHeight: 19, itemPadding: 8, menuWidth: 160,
+                    menuInset: Insets(top: 4, leading: 0, bottom: 4, trailing: 0), itemInset: Insets(top: 0, leading: 18, bottom: 0, trailing: 12),
+                    separatorHeight: 9)
     }
 
     /// The title bar of a 10.0 or 10.3 window: 22 px high, the lights 14 px across and 6 px apart, the first 8 px in (read from a live 10.3
@@ -62,13 +70,15 @@ public extension Theme {
             ("btn", [0xF3F3F3, 0xECECEC, 0xDADADA, 0xE6E6E6, 0xF3F3F3, 0xFFFFFF]),
             ("btnOff", [0xEBEBEB, 0xEDEDED, 0xE4E4E4, 0xF7F7F7]),
             ("btnHeld", [0xBDCCE6, 0x9DBDE4, 0x76A5E3, 0x80AEEB, 0x93C0FA, 0xB2E2FC]),
+            ("menuBar", [0xFAFAFA, 0xEAEAEA, 0xE8E8E8]),
+            ("lit", [0x5A98DD, 0x265BC5]),
             ("gel", [0x77A3DE, 0x92BBE6, 0x8EBAE7, 0x84B4E9, 0x4A91E3, 0x5EA2EE, 0x6FB2FD, 0x81C4FF, 0x90D4FF, 0x9AE0FF, 0x93D5FF]),
         ]
         for (name, stops) in discs + controls {
             for (index, value) in stops.enumerated() { extras["\(name)\(index)"] = B.adaptive(value) }
         }
         let lines: [String: UInt32] = [
-            "btnOutline": 0x6D6D6D, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
+            "btnOutline": 0x6D6D6D, "menuLine": 0xACACAC, "menuRule": 0xC8C8C8, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
             "fieldOutline": 0x7C7C7C, "fieldInner": 0xC3C3C3, "fieldFoot": 0xDDDDDD,
         ]
         for (name, value) in lines { extras[name] = B.adaptive(value) }
@@ -147,6 +157,23 @@ public extension Theme {
         let fieldSide = [step("fieldOutline"), step("fieldInner")]
         let fieldEdges = Edges(top: fieldSide, leading: fieldSide, bottom: [step("fieldOutline"), step("fieldFoot")], trailing: fieldSide)
         let fieldRest = SurfaceRecipe(layers: [.fill(ref("surface"))], edges: fieldEdges, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
+        // Menus. The bar and the lit row are read from 10.3 (the bar's gradient; the sidebar's selection blue, which a lit row borrows); the open
+        // menu's white box, its outline and shadow and the separator are chosen.
+        func gradientRecipe(_ name: String, _ positions: [Double], edges: Edges? = nil, ink: String = "ink") -> SurfaceRecipe {
+            SurfaceRecipe(layers: [gel(name, positions)], edges: edges, radius: .uniform(0), backdropBlur: nil, ink: ref(ink), scale: .free)
+        }
+        let barFoot = Edges(top: [], leading: [], bottom: [step("menuLine")], trailing: [])
+        let litRow = gradientRecipe("lit", [0, 1], ink: "surface")
+        let dimRow = SurfaceRecipe(layers: [], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("muted"), scale: .free)
+        let menuShadow = ShadowLayer(shadow: ShadowSpec(colour: ColourReference(source: "ink", opacity: 0.35), radius: 10, x: 0, y: 4))
+        let menuBox = SurfaceRecipe(layers: [.fill(ColourReference(source: "surface", opacity: 0.96)), .shadow(menuShadow)], edges: ring("menuLine"),
+                                    radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
+        // one pixel of a nine-pixel row, in the middle, over nothing
+        let clear = ColourReference(source: "surface", opacity: 0)
+        let rule = ref("menuRule")
+        let ruleStops: [(ColourReference, Double)] = [(clear, 0), (clear, 4.0 / 9), (rule, 4.0 / 9), (rule, 5.0 / 9), (clear, 5.0 / 9), (clear, 1)]
+        let separator = SurfaceRecipe(layers: [.gradient(GradientSpec(literalAngle: 180, ruleStops.map { GradientStop(colour: $0.0, position: $0.1) }))],
+                                      edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
         var fieldOff = fieldRest
         fieldOff.ink = ref("muted")
         return SurfaceSet(recipes: [
@@ -161,6 +188,11 @@ public extension Theme {
             .button: [.rest: buttonRest, .active: buttonHeld, .disabled: buttonOff, .focus: glowing(buttonRest)],
             .buttonDefault: [.rest: defaultRest, .active: buttonHeld, .disabled: buttonOff, .focus: glowing(defaultRest)],
             .field: [.rest: fieldRest, .disabled: fieldOff, .focus: glowing(fieldRest)],
+            .menuBar: [.rest: gradientRecipe("menuBar", [0, 2.0 / 3, 1], edges: barFoot)],
+            .menu: [.rest: menuBox],
+            .menuSeparator: [.rest: separator],
+            .menuItem: [.hover: litRow, .disabled: dimRow],
+            .menuBarItem: [.hover: litRow, .disabled: dimRow],
             .selection: [.rest: SurfaceRecipe(layers: [.fill(ref("selection"))], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)],
         ])
     }
