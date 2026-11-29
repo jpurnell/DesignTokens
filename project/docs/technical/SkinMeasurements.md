@@ -264,3 +264,15 @@ Read from the Finder's Applications column (25 items, overflowing), reached by C
 **Thumb (active window).** A capsule with fully round ends, the same width as the track. Outline: #1538ac at the left edge (a deep blue, darker than the fill), #5c5c5c at the right. Across the width at mid-length: #80a5db, #a0bfe5, #9ebee6, #96b9e6, then #6495e0 (the cylinder's darkest band), rising #76a6ea, #87b7f9, #99cbfa, #a6d7fb to #b1e5fc, #a9d9fb: a light-left, dark-centre, bright-right cylinder. Along the length, the top cap runs #2655b2, #2d5fbd, #3468c5, #3c71cd, #4a80d7, #558adc, #5f94e3, #6699e5, #6b9de8, #71a2ea; the bottom cap mirrors it: #4c81d5, #477bce, #4174c9, #396dc6, #3163bf, #2756b0, then a #676767 outline. Between the caps the body oscillates between #6095e4 and #7aa9ed with a period of about 28 px (14 pt): the pinstripe, a soft sinusoid, not hard stripes. The cap length is about 12 pt.
 
 **Not measured:** pressed thumb, inactive window (grey thumb), disabled bar with no overflow beyond the empty-track case already recorded, a horizontal bar. Menu dropdown and sheet: Ctrl+F2 focus of the menu bar did not work, and no sheet has been opened.
+
+### Water, inactive window (live Mac OS X 10.3, 2026-11-28)
+
+Read with the Finder window behind an open Connect To Server dialog, so the Finder window is inactive. Same method; values at 2x.
+
+**Scroll thumb, inactive.** The blue disappears: the capsule keeps its shape and width, and becomes white-grey. Top cap #adadad outline, then #bfbfbf, #d0d0d0, #d4d4d4, #dedede, #e1e1e1, #e3e3e3, settling to a flat #e6e6e6 to #e7e7e7 body. Across the width: #8c8c8c outline, then #e1e1e1, #f6f6f6 (the light band), #dadada, #e7e7e7, #eeeeee, #f7f7f7, with a #5c5c5c right outline. The cylinder shading is kept but desaturated. The track is unchanged.
+
+**Traffic lights, inactive.** All three go grey and lose their colour: the same outline (#494949 top), then #a4a4a4, #cccccc, #bebebe, #c6c6c6, #cfcfcf, #dedede, #dddddd, #cccccc, #989898 at the foot. The fills are identical across close, minimise and zoom (a glassy grey disc, no hue).
+
+**Title bar, inactive.** The gradient flattens and lightens a little: #cfcfcf at the top edge, then #bbbbbb to #c1c1c1 (the brushed-metal texture continues). The title text goes grey. **Toolbar button and segmented control** keep their rest values; the selected segment loses its blue and becomes grey (#d1d1d1 upper, #dcdcdc lower). **Sidebar selection, inactive:** a grey vertical gradient from #979797 at the top, #949393, #8f8f90, #888989, #838384, #7c7c7c, #767776, #717071, #6b6b6b, ending #686868. The list-row selection in an inactive window was not captured.
+
+**Note on the method.** Keyboard input to the emulator is intermittent: the guest's screen saver starts after about 30 s of real time (the guest clock runs fast) and swallows the first keystroke, and launching an application (Cmd+O on TextEdit) stalls the WebDriver session for minutes. Cmd+K, Cmd+Shift+U (Utilities) and held Space on a focused button were reliable; Cmd+J, Cmd+Shift+G, Cmd+F and Cmd+W did nothing.
