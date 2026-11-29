@@ -145,6 +145,8 @@ public enum ThemeCSSEmitter {
             return ColorValue(value.rgb, alpha: value.alpha * reference.opacity).hex
         }
         var lines: [String] = []
+        // a theme that nests corners says each uniform radius to the surfaces inside it; a theme that does not writes nothing of the kind
+        let nests = surfaces.recipes.values.contains { $0.values.contains { if case .concentric = $0.radius { return true } else { return false } } }
         for role in SurfaceRole.allCases {
             let classes = selectors(for: role)
             guard !classes.isEmpty, let states = surfaces.recipes[role] else { continue }
@@ -183,6 +185,7 @@ public enum ThemeCSSEmitter {
                 // a gloss is the component's ::before, painted behind its content, so the component starts a stacking context of its own
                 if state == .rest, gloss != nil { lines.append("  position: relative;"); lines.append("  isolation: isolate;") }
                 lines.append(contentsOf: SurfaceCSS.declarations(for: recipe, resolve: reference, literal: literal).map { "  \($0);" })
+                if nests, case .uniform(let value) = recipe.radius { lines.append("  --dt-parent-radius: \(SurfaceCSS.px(value));") }
                 lines.append("}")
                 if let gloss {
                     lines.append(selectorLines.map { $0 + "::before" }.joined(separator: ",\n") + " {")
@@ -408,11 +411,7 @@ public enum ThemeCSSEmitter {
             let name = "dt-pulse-\(theme.id)-\(role.rawValue)"
             let still = classes.map { "\(scope) \($0):not(:hover):not(:active):not(:focus-visible):not(:disabled):not([aria-disabled=\"true\"])" }
             let depth = SurfaceCSS.px(recipe.edgeDepth)
-            let radius: String
-            switch recipe.radius {
-            case .uniform(let value): radius = SurfaceCSS.px(value)
-            case .capsule: radius = "9999px"
-            }
+            let radius = recipe.radius.css
             frames += ["@keyframes \(name) {", "  from {", "    opacity: 0;", "  }", "  to {", "    opacity: 1;", "  }", "}"]
             rules += ["@media (prefers-reduced-motion: no-preference) {",
                       "  \(still.joined(separator: ",\n  ")) {", "    position: relative;", "    isolation: isolate;", "  }",

@@ -97,6 +97,20 @@ extension Theme {
                 if case .failure(let error) = Result(catching: { try recipe.validate() }) { problems.append("\(subject) is invalid: \(error)") }
             }
         }
+        // glass: a recipe that blurs or lifts its backdrop has a solid answer for a reader who reduces transparency, and a recipe that is not
+        // measured is named in the ledger with its status
+        let ledgerStatuses = Set((fidelityLedger ?? []).map(\.status))
+        for (role, states) in (surfaces?.recipes ?? [:]).sorted(by: { $0.key.rawValue < $1.key.rawValue }) {
+            for (state, recipe) in states.sorted(by: { $0.key.rawValue < $1.key.rawValue }) {
+                let subject = "surfaces.\(role.rawValue).\(state.rawValue)"
+                if (recipe.backdropBlur ?? 0) > 0 || recipe.backdropSaturation != nil, recipe.opaqueFallback == nil {
+                    problems.append("\(subject) blurs or lifts its backdrop but has no opaque fallback for a reader who reduces transparency")
+                }
+                if recipe.effectiveFidelity != .measured, !ledgerStatuses.contains(recipe.effectiveFidelity) {
+                    problems.append("\(subject) is \(recipe.effectiveFidelity.rawValue), and the theme's fidelity ledger has no line of that status")
+                }
+            }
+        }
         if windowControls?.titleBar?.controlShape == .circle {
             for role in [SurfaceRole.windowBox, .windowBoxZoom, .windowBoxMinimize] {
                 for (state, recipe) in (surfaces?.recipes[role] ?? [:]).sorted(by: { $0.key.rawValue < $1.key.rawValue }) where recipe.radius != .capsule {

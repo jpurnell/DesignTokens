@@ -36,6 +36,42 @@ public enum SurfaceError: Error, Sendable, Hashable {
     case pulseLayer(Int)
     /// A pulse's alternate gradient does not have the same stops, at the same positions, as the layer it replaces.
     case pulseStops
+    /// A backdrop blur is negative or not a number.
+    case blur(Double)
+    /// A backdrop saturation is negative or not a number.
+    case saturation(Double)
+    /// A concentric radius's inset is negative or not a number.
+    case concentric(Double)
+}
+
+/// How well grounded a recipe, or a part of a look, is. Glass depends on what is behind it, so a skin of it says honestly what its numbers
+/// are: read from the real thing, fitted to a few readings, guessed because the probe could not see it, or not drawn at all.
+public enum Fidelity: String, Sendable, Hashable, Codable, CaseIterable {
+    /// Read from the oracle, and within its readings.
+    case measured
+    /// Fitted to readings that the form cannot follow exactly (a straight line through a curve).
+    case approximated
+    /// Not observable with the probe, so chosen to look right.
+    case assumed
+    /// Not drawn: the target cannot show it (a lens, in CSS).
+    case notReproduced
+}
+
+/// One line of a theme's fidelity ledger: what a look cannot claim, and why.
+public struct FidelityEntry: Sendable, Hashable, Codable {
+    /// What the line is about (`refraction`, `dark regular glass`).
+    public var topic: String
+    /// How well grounded it is.
+    public var status: Fidelity
+    /// What is true: the reading it rests on, or what is missing.
+    public var note: String
+
+    /// Creates an entry.
+    public init(topic: String, status: Fidelity, note: String) {
+        self.topic = topic
+        self.status = status
+        self.note = note
+    }
 }
 
 // MARK: - Edges
@@ -150,7 +186,8 @@ extension SurfaceRecipe {
         }
         var pulse = pulse
         if let alternateTurned { pulse?.alternate = alternateTurned }
-        return SurfaceRecipe(layers: layers, edges: edges?.transposed, radius: radius, backdropBlur: backdropBlur, ink: ink, scale: scale, pulse: pulse)
+        return SurfaceRecipe(layers: layers, edges: edges?.transposed, radius: radius, backdropBlur: backdropBlur, ink: ink, scale: scale, pulse: pulse,
+                             backdropSaturation: backdropSaturation, opaqueFallback: opaqueFallback, fidelity: fidelity)
     }
 }
 
@@ -338,6 +375,18 @@ public enum CornerRadius: Sendable, Hashable, Codable {
     case uniform(Double)
     /// Half the height: a pill.
     case capsule
+    /// The parent's radius less this inset (in points), never below zero: a surface nested in another, so the two curves stay parallel. The
+    /// parent is the nearest ancestor whose recipe has a uniform radius, which writes it as `--dt-parent-radius`; with no parent the radius is 0.
+    case concentric(inset: Double)
+
+    /// The CSS for this corner radius.
+    var css: String {
+        switch self {
+        case .uniform(let value): return SurfaceCSS.px(value)
+        case .capsule: return "9999px"
+        case .concentric(let inset): return "max(0px, calc(var(--dt-parent-radius, 0px) - \(SurfaceCSS.px(inset))))"
+        }
+    }
 }
 
 /// How a surface behaves when the display's scale is not a whole number.
@@ -397,11 +446,26 @@ public struct SurfaceRecipe: Sendable, Hashable, Codable {
     public var scale: ScalePolicy
     /// A pulse between this recipe's gradient and another, or `nil` for a still surface. Absent from the JSON when `nil`.
     public var pulse: PulseSpec?
+    /// A multiplier on the backdrop's saturation, applied with the blur (1 leaves it as it is, 0 is grey), or `nil` to leave it alone. Real
+    /// glass lifts the colour behind it. Absent from the JSON when `nil`.
+    public var backdropSaturation: Double?
+    /// The solid colour this surface takes when the reader asks for reduced transparency, or when the target cannot blur: required for a recipe
+    /// that blurs or lifts its backdrop (the theme is inconsistent without it). Absent from the JSON when `nil`.
+    public var opaqueFallback: ColourReference?
+    /// How well grounded this recipe is, or `nil` for measured. A recipe that says otherwise needs a line of that status in its theme's
+    /// ``Theme/fidelityLedger``. Absent from the JSON when `nil`.
+    public var fidelity: Fidelity?
+
+    /// The fidelity this recipe claims: what it says, or ``Fidelity/measured``.
+    public var effectiveFidelity: Fidelity { fidelity ?? .measured }
 
     /// Creates a recipe.
     public init(layers: [SurfaceLayer], edges: Edges?, radius: CornerRadius, backdropBlur: Double?, ink: ColourReference, scale: ScalePolicy,
-                pulse: PulseSpec? = nil) {
+                pulse: PulseSpec? = nil, backdropSaturation: Double? = nil, opaqueFallback: ColourReference? = nil, fidelity: Fidelity? = nil) {
         self.pulse = pulse
+        self.backdropSaturation = backdropSaturation
+        self.opaqueFallback = opaqueFallback
+        self.fidelity = fidelity
         self.layers = layers
         self.edges = edges
         self.radius = radius
@@ -419,6 +483,7 @@ public struct SurfaceRecipe: Sendable, Hashable, Codable {
     /// Every colour the recipe names: layers, edge steps and ink.
     var colourReferences: [ColourReference] {
         var references: [ColourReference] = [ink]
+        if let opaqueFallback { references.append(opaqueFallback) }
         for layer in layers {
             switch layer {
             case .fill(let colour): references.append(colour)
@@ -443,6 +508,9 @@ public struct SurfaceRecipe: Sendable, Hashable, Codable {
             guard case .inset(let box, let height, _, _) = layer else { return nil }
             return (box, height)
         }
+        if case .concentric(let inset) = radius, !(inset.isFinite && inset >= 0) { throw SurfaceError.concentric(inset) }
+        if let backdropBlur, !(backdropBlur.isFinite && backdropBlur >= 0) { throw SurfaceError.blur(backdropBlur) }
+        if let backdropSaturation, !(backdropSaturation.isFinite && backdropSaturation >= 0) { throw SurfaceError.saturation(backdropSaturation) }
         if let pulse {
             guard pulse.period.isFinite, pulse.period > 0 else { throw SurfaceError.pulsePeriod(pulse.period) }
             let backgrounds = layers.filter { if case .gradient = $0 { return true } else if case .pattern = $0 { return true } else { return false } }
@@ -715,13 +783,14 @@ public enum SurfaceCSS {
         if hasPattern { lines.append("background-size: \(sizes.reversed().joined(separator: ", "))") }
         if hasCrispPattern { lines.append("image-rendering: pixelated") }
         if !shadows.isEmpty { lines.append("box-shadow: \(shadows.joined(separator: ", "))") }
-        switch recipe.radius {
-        case .uniform(let value): lines.append("border-radius: \(px(value))")
-        case .capsule: lines.append("border-radius: 9999px")
-        }
-        if let blur = recipe.backdropBlur {
-            lines.append("backdrop-filter: blur(\(px(blur)))")
-            lines.append("-webkit-backdrop-filter: blur(\(px(blur)))")
+        lines.append("border-radius: \(recipe.radius.css)")
+        // the blur and the saturation lift are one backdrop filter, blur first
+        var backdrop: [String] = []
+        if let blur = recipe.backdropBlur { backdrop.append("blur(\(px(blur)))") }
+        if let saturation = recipe.backdropSaturation, saturation.isFinite, saturation >= 0 { backdrop.append("saturate(\(number(saturation)))") }
+        if !backdrop.isEmpty {
+            lines.append("backdrop-filter: \(backdrop.joined(separator: " "))")
+            lines.append("-webkit-backdrop-filter: \(backdrop.joined(separator: " "))")
         }
         lines.append("color: \(resolve(recipe.ink))")
         return lines
@@ -741,11 +810,7 @@ public enum SurfaceCSS {
             } else {
                 lines.append("inset-block-end: \(px(box.bottom))")
             }
-            switch radius {
-            case .uniform(let value)?: lines.append("border-radius: \(px(value))")
-            case .capsule?: lines.append("border-radius: 9999px")
-            case nil: lines.append("border-radius: inherit")
-            }
+            lines.append("border-radius: \(radius?.css ?? "inherit")")
             switch paint {
             case .fill(let colour): lines.append("background: \(resolve(colour))")
             case .gradient(let spec): lines.append("background: \(gradient(spec, resolve: resolve))")
