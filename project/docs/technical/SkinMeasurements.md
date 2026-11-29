@@ -308,3 +308,7 @@ The scroll bar is built from the 10.3 readings above: 14 pt thick, both arrows t
 ### Water, slice 7 choices (2026-11-28)
 
 The dock shelf is the 10.3 reading: a flat #7582A3 slab with a #1B3068 line along its top edge. **Slice 7 choices**, not read: the tile size (48 px), the tile's look (a pale rounded square, a ground for the icons of the next slice), the magnification (1.5 times, from the tile's foot, 0.15 s ease-out, only for a reader who has not asked for reduced motion), the padding and gap of the shelf (a sixth and a twelfth of a tile), and the dock labels, which are not drawn. The shelf is the full-width flat slab of this build, not the rounded glass shelf of later releases; it is translucent in the original and drawn opaque here.
+
+### Water, slice 8 choices (2026-11-29)
+
+**Slice 8 choices.** Water's ten icons (a folder, a document, an application, a disk, mail, a calendar, a clock, a terminal, preferences and a trash can) are original drawings made for this package, in the manner of the era: a glossy gel body, a white highlight across the top, a soft round shadow beneath, on a 56-unit grid. Nothing was traced from, or copied from, any system's artwork, and none draws a logo or the face of an Apple product, so the real dock's Finder, Safari and other applications are not pictured. The colours and shapes are chosen, not read. The dock's tile is bare: the icon is the tile.

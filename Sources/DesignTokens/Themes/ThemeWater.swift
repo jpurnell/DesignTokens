@@ -27,7 +27,7 @@ public extension Theme {
         Theme(id: "water", name: "Water (Mac OS X 10.0)", structure: classicMacStructure(family: waterFamily, controlHeight: 22, monospace: macMonospace),
               palette: waterPalette, appearances: .lightOnly, conformance: .strict, surfaces: waterSurfaces,
               windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar), scrollBar: waterScrollBar, menus: waterMenus,
-              dock: DockMetrics(tileSize: 48, magnification: 1.5))
+              dock: DockMetrics(tileSize: 48, magnification: 1.5), icons: waterIcons)
     }
 
     /// The scroll bar: 14 px thick, both arrows together at the foot, each 14 px long (read from a live Mac OS X 10.3).
@@ -218,11 +218,10 @@ public extension Theme {
             SurfaceRecipe(layers: [gel("btn", greyBands), .pattern(triangle(pointingLeading: pointingLeading))], edges: ring("arrowLine"),
                           radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
         }
-        // The dock: the 10.3 slab, flat #7582A3 with a #1B3068 line along its top (read from a live 10.3). The tile is a placeholder ground for an
-        // icon: a pale rounded square, chosen. A tile grows 1.5 times under the pointer (chosen).
+        // The dock: the 10.3 slab, flat #7582A3 with a #1B3068 line along its top (read from a live 10.3). The tile is bare: the icon is the tile. A tile grows 1.5 times under the pointer (chosen).
         let shelf = SurfaceRecipe(layers: [.fill(ref("dockSlab"))], edges: Edges(top: [step("dockTopLine")], leading: [], bottom: [], trailing: []),
                                   radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)
-        let dockTile = SurfaceRecipe(layers: [gel("btn", greyBands)], edges: ring("btnOutline"), radius: .uniform(10), backdropBlur: nil, ink: ref("ink"), scale: .free)
+        let dockTile = SurfaceRecipe(layers: [], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)
         var fieldOff = fieldRest
         fieldOff.ink = ref("muted")
         return SurfaceSet(recipes: [

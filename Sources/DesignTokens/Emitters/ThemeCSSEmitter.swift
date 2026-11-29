@@ -279,6 +279,8 @@ public enum ThemeCSSEmitter {
         let side = SurfaceCSS.px(metrics.tileSize)
         var lines = ["\(scope) .dt-dock__tile {", "  position: relative;", "  box-sizing: border-box;", "  flex: none;", "  inline-size: \(side);", "  block-size: \(side);", "  padding: 0;", "  border: 0;"]
         if metrics.magnification != nil { lines.append("  transform-origin: 50% 100%;") }
+        // a tile with no layers is bare, the icon is the tile; a button's own ground must not show behind it
+        if recipe.layers.isEmpty { lines.append("  background: none;") }
         lines.append(contentsOf: SurfaceCSS.declarations(for: recipe, resolve: reference, literal: literal).map { "  \($0);" })
         lines.append("}")
         if let shelfRecipe = theme.surfaces?.recipes[.dockShelf]?[.rest] {

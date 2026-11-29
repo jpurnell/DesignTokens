@@ -127,7 +127,9 @@ enum SkinProvenance {
              anchor: "**Dock (10.3).**"),
         Item(kind: .chosen, text: "The dock's tile size and look, the magnification of a hovered tile, the shelf's padding, and its opacity (translucent in the original, opaque here).",
              anchor: "Slice 7 choices"),
-        Item(kind: .notMeasured, text: "The icons are not yet drawn by this skin (the next slice), and several states were not read from the oracle: the open menu and a sheet.",
+        Item(kind: .chosen, text: "Ten original icons in the manner of the era (a folder, a document, an application, a disk, mail, a calendar, a clock, a terminal, preferences, a trash can): made for this package, not traced from or copied from any system's artwork.",
+             anchor: "Slice 8 choices"),
+        Item(kind: .notMeasured, text: "Several states were not read from the oracle: the open menu and a sheet.",
              anchor: "the Aqua stripe pattern's phase and period"),
     ]
 }
