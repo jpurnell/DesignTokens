@@ -196,6 +196,7 @@ public enum ThemeCSSEmitter {
                 }
             }
         }
+        lines.append(contentsOf: pulseRules(theme, scope: scope, literal: literal))
         lines.append(contentsOf: titleBarRules(theme, scope: scope))
         lines.append(contentsOf: scrollBarRules(theme, scope: scope))
         lines.append(contentsOf: menuRules(theme, scope: scope))
@@ -374,6 +375,39 @@ public enum ThemeCSSEmitter {
             }
         }
         return lines
+    }
+
+    /// The pulse of every resting recipe that has one: the alternate gradient is drawn on the control's `::after`, behind its content and its
+    /// gloss and inside its edges, and a keyframe animation fades that layer in and out over the recipe's own gradient. Written only inside
+    /// `@media (prefers-reduced-motion: no-preference)`, so a reader who asked for stillness gets the recipe as drawn. A crossfade of two
+    /// whole gradients needs nothing newer than opacity and keyframes. The animation stops for a control that is pressed, focused, hovered or
+    /// disabled, whose own recipes draw it.
+    private static func pulseRules(_ theme: Theme, scope: String, literal: (ColourReference) -> String) -> [String] {
+        guard let surfaces = theme.surfaces else { return [] }
+        var frames: [String] = []
+        var rules: [String] = []
+        for role in SurfaceRole.allCases {
+            guard let recipe = surfaces.recipes[role]?[.rest], let pulse = recipe.pulse else { continue }
+            let classes = selectors(for: role).filter { !$0.isEmpty }
+            guard !classes.isEmpty else { continue }
+            let name = "dt-pulse-\(theme.id)-\(role.rawValue)"
+            let still = classes.map { "\(scope) \($0):not(:hover):not(:active):not(:focus-visible):not(:disabled):not([aria-disabled=\"true\"])" }
+            let depth = SurfaceCSS.px(recipe.edgeDepth)
+            let radius: String
+            switch recipe.radius {
+            case .uniform(let value): radius = SurfaceCSS.px(value)
+            case .capsule: radius = "9999px"
+            }
+            frames += ["@keyframes \(name) {", "  from {", "    opacity: 0;", "  }", "  to {", "    opacity: 1;", "  }", "}"]
+            rules += ["@media (prefers-reduced-motion: no-preference) {",
+                      "  \(still.joined(separator: ",\n  ")) {", "    position: relative;", "    isolation: isolate;", "  }",
+                      "  \(still.map { $0 + "::after" }.joined(separator: ",\n  ")) {",
+                      "    content: \"\";", "    position: absolute;", "    pointer-events: none;", "    z-index: -2;",
+                      "    inset-block-start: \(depth);", "    inset-inline-start: \(depth);", "    inset-inline-end: \(depth);", "    inset-block-end: \(depth);",
+                      "    border-radius: \(radius);", "    background-image: \(SurfaceCSS.gradient(pulse.alternate, resolve: literal));",
+                      "    animation: \(name) \(SurfaceCSS.number(pulse.period))s ease-in-out infinite alternate;", "  }", "}"]
+        }
+        return frames + rules
     }
 
     /// The layout of a title bar: a row of `dt-titlebar__box--close|minimize|zoom` buttons, two `dt-titlebar__stripes` and a

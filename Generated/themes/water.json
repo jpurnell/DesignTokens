@@ -202,6 +202,39 @@
       "gelOutline" : {
         "light" : "#0039B3"
       },
+      "gelPeak0" : {
+        "light" : "#A0BFE8"
+      },
+      "gelPeak1" : {
+        "light" : "#B3CFEE"
+      },
+      "gelPeak10" : {
+        "light" : "#B3E2FF"
+      },
+      "gelPeak2" : {
+        "light" : "#B0CFEE"
+      },
+      "gelPeak3" : {
+        "light" : "#A9CAF0"
+      },
+      "gelPeak4" : {
+        "light" : "#80B2EB"
+      },
+      "gelPeak5" : {
+        "light" : "#8EBEF3"
+      },
+      "gelPeak6" : {
+        "light" : "#9AC9FE"
+      },
+      "gelPeak7" : {
+        "light" : "#A7D6FF"
+      },
+      "gelPeak8" : {
+        "light" : "#B1E1FF"
+      },
+      "gelPeak9" : {
+        "light" : "#B8E9FF"
+      },
       "groove0" : {
         "light" : "#B8B8B8"
       },
@@ -1871,6 +1904,93 @@
               }
             }
           ],
+          "pulse" : {
+            "alternate" : {
+              "angleDegrees" : 180,
+              "kind" : "linear",
+              "stops" : [
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak0"
+                  },
+                  "position" : 0
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak1"
+                  },
+                  "position" : 0.15
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak2"
+                  },
+                  "position" : 0.3
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak3"
+                  },
+                  "position" : 0.5
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak4"
+                  },
+                  "position" : 0.5
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak5"
+                  },
+                  "position" : 0.55
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak6"
+                  },
+                  "position" : 0.65
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak7"
+                  },
+                  "position" : 0.75
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak8"
+                  },
+                  "position" : 0.85
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak9"
+                  },
+                  "position" : 0.93
+                },
+                {
+                  "colour" : {
+                    "opacity" : 1,
+                    "source" : "gelPeak10"
+                  },
+                  "position" : 1
+                }
+              ]
+            },
+            "layer" : 0,
+            "period" : 1
+          },
           "radius" : {
             "capsule" : {
 

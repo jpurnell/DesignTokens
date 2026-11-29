@@ -105,7 +105,8 @@ struct ThemeEmitterTests {
             #expect(!css.contains(":root"), "\(theme.id)")
             let selectorLines = css.split(whereSeparator: \.isNewline).filter { line in
                 let trimmed = line.trimmingCharacters(in: .whitespaces)
-                return trimmed.hasSuffix("{") && !trimmed.hasPrefix("@media")
+                // an at-rule and a keyframe step are not selectors
+                return trimmed.hasSuffix("{") && !trimmed.hasPrefix("@") && trimmed != "from {" && trimmed != "to {"
             }
             #expect(selectorLines.count >= 1, "\(theme.id)")
             for line in selectorLines { #expect(line.contains(scope), "\(theme.id): \(line)") }

@@ -248,7 +248,8 @@
 <td data-cell="menuItem/disabled" data-written="true"><span class="matrix__note">no web element</span></td>
 </tr>
 </tbody>
-</table></div>
+</table>
+</div>
 </section>
 <section class="skin-scene" data-skin-scene="platinum" hidden>
 <div class="skin-scene__row">
@@ -478,7 +479,8 @@
 <td data-cell="windowBoxMinimize/disabled" data-written="true"><div class="dt-titlebar" aria-disabled="true"><span class="dt-titlebar__box dt-titlebar__box--minimize"></span></div></td>
 </tr>
 </tbody>
-</table></div>
+</table>
+</div>
 </section>
 <section class="skin-scene" data-skin-scene="openstep" hidden>
 <div class="skin-scene__row">
@@ -710,7 +712,8 @@
 <td class="matrix__gap" data-gap="windowBoxMinimize/disabled">&mdash;</td>
 </tr>
 </tbody>
-</table></div>
+</table>
+</div>
 </section>
 <section class="skin-scene" data-skin-scene="water" hidden>
 <div class="skin-scene__row">
@@ -755,7 +758,8 @@
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The open menu (its translucent white box, outline, shadow and square corners), the row and bar sizes, and the separator: the emulator would not open a menu.</li>
 <li data-kind="measured"><strong>Measured.</strong> The scroll bar: 14 pt thick with both arrows together at the foot, the track's shading across its width, and the active and inactive thumb cylinders with their outlines.</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The pressed thumb, the arrows' fill and their original triangle glyphs, the stops between the readings, the horizontal bar, and the thumb's faint pinstripe, which is not drawn.</li>
-<li data-kind="notMeasured"><strong>Not measured.</strong> The dock is not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.</li>
+<li data-kind="chosen"><strong>Chosen, not measured.</strong> The default button's pulse: the blue gel crossfading to a paler gel, a second each way. The gallery shows its two ends as still cells.</li>
+<li data-kind="notMeasured"><strong>Not measured.</strong> The dock is not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu and a sheet.</li>
 </ul></div>
 <div class="matrix__wrap"><p class="skin-scene__caption">Roles by states: a dash is a state this skin does not define for that role</p>
 <table class="matrix" aria-label="Surface roles by component states">
@@ -929,7 +933,9 @@
 <td data-cell="windowBoxMinimize/disabled" data-written="true"><div class="dt-titlebar" aria-disabled="true"><span class="dt-titlebar__box dt-titlebar__box--minimize"></span></div></td>
 </tr>
 </tbody>
-</table></div>
+</table>
+<p class="skin-scene__caption">The default button pulses (1 s each way); the stage is held still, so its two ends are shown as two cells</p>
+<p class="matrix__pulse"><span data-pulse="rest"><button type="button" class="dt-button dt-button--primary">Default, rest</button></span> <span data-pulse="peak"><button type="button" class="dt-button dt-button--primary" style="background-image: linear-gradient(180deg, #A0BFE8 0%, #B3CFEE 15%, #B0CFEE 30%, #A9CAF0 50%, #80B2EB 50%, #8EBEF3 55%, #9AC9FE 65%, #A7D6FF 75%, #B1E1FF 85%, #B8E9FF 93%, #B3E2FF 100%)">Default, pulse peak</button></span></p></div>
 </section>
   </div>
 </main>

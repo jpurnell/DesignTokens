@@ -30,6 +30,12 @@ public enum SurfaceError: Error, Sendable, Hashable {
     case insets
     /// An inset layer's height is not a fraction above 0 and up to 1 of the box's height.
     case insetHeight(Double)
+    /// A pulse's period is not a positive, finite number of seconds.
+    case pulsePeriod(Double)
+    /// A pulse names a layer that is not there, is not a gradient, or shares the background with another gradient or pattern layer.
+    case pulseLayer(Int)
+    /// A pulse's alternate gradient does not have the same stops, at the same positions, as the layer it replaces.
+    case pulseStops
 }
 
 // MARK: - Edges
@@ -126,6 +132,7 @@ extension GradientSpec {
 extension SurfaceRecipe {
     /// This recipe reflected about its diagonal: edges, pattern tiles and gradients are transposed; a fill is unchanged.
     var transposed: SurfaceRecipe {
+        let alternateTurned = pulse?.alternate.transposed
         let layers = layers.map { layer -> SurfaceLayer in
             switch layer {
             case .pattern(let tile): return .pattern(tile.transposed)
@@ -141,7 +148,9 @@ extension SurfaceRecipe {
             case .fill: return layer
             }
         }
-        return SurfaceRecipe(layers: layers, edges: edges?.transposed, radius: radius, backdropBlur: backdropBlur, ink: ink, scale: scale)
+        var pulse = pulse
+        if let alternateTurned { pulse?.alternate = alternateTurned }
+        return SurfaceRecipe(layers: layers, edges: edges?.transposed, radius: radius, backdropBlur: backdropBlur, ink: ink, scale: scale, pulse: pulse)
     }
 }
 
@@ -353,6 +362,24 @@ public enum ScalePolicy: String, Sendable, Hashable, Codable, CaseIterable {
     }
 }
 
+/// A breathing surface: the gradient of one layer crossfades to an alternate and back, the way Aqua's default button pulses. Web only; a target
+/// that cannot animate draws the recipe's own layers and ignores this. A reader who has asked for reduced motion gets the still recipe.
+public struct PulseSpec: Sendable, Hashable, Codable {
+    /// The index into the recipe's layers of the gradient that fades. It must be the recipe's only gradient or pattern layer.
+    public var layer: Int
+    /// Seconds for the fade from the recipe's gradient to the alternate; the animation then runs back.
+    public var period: Double
+    /// The gradient at the peak. It has the same number of stops, at the same positions, as the layer's, so the two read as one gradient changing colour.
+    public var alternate: GradientSpec
+
+    /// Creates a pulse. ``SurfaceRecipe/validate()`` checks it.
+    public init(layer: Int, period: Double, alternate: GradientSpec) {
+        self.layer = layer
+        self.period = period
+        self.alternate = alternate
+    }
+}
+
 /// How one control looks in one state: layers, edges, corners, blur and the ink drawn on it. Toolkit-neutral; an emitter turns it into CSS
 /// (``SurfaceCSS``) or another target's syntax.
 public struct SurfaceRecipe: Sendable, Hashable, Codable {
@@ -368,9 +395,13 @@ public struct SurfaceRecipe: Sendable, Hashable, Codable {
     public var ink: ColourReference
     /// How the surface is drawn at a scale that is not a whole number; see ``ScalePolicy``.
     public var scale: ScalePolicy
+    /// A pulse between this recipe's gradient and another, or `nil` for a still surface. Absent from the JSON when `nil`.
+    public var pulse: PulseSpec?
 
     /// Creates a recipe.
-    public init(layers: [SurfaceLayer], edges: Edges?, radius: CornerRadius, backdropBlur: Double?, ink: ColourReference, scale: ScalePolicy) {
+    public init(layers: [SurfaceLayer], edges: Edges?, radius: CornerRadius, backdropBlur: Double?, ink: ColourReference, scale: ScalePolicy,
+                pulse: PulseSpec? = nil) {
+        self.pulse = pulse
         self.layers = layers
         self.edges = edges
         self.radius = radius
@@ -411,6 +442,15 @@ public struct SurfaceRecipe: Sendable, Hashable, Codable {
         let insets = layers.compactMap { layer -> (Insets, Double?)? in
             guard case .inset(let box, let height, _, _) = layer else { return nil }
             return (box, height)
+        }
+        if let pulse {
+            guard pulse.period.isFinite, pulse.period > 0 else { throw SurfaceError.pulsePeriod(pulse.period) }
+            let backgrounds = layers.filter { if case .gradient = $0 { return true } else if case .pattern = $0 { return true } else { return false } }
+            guard layers.indices.contains(pulse.layer), case .gradient(let base) = layers[pulse.layer], backgrounds.count == 1 else {
+                throw SurfaceError.pulseLayer(pulse.layer)
+            }
+            guard base.stops.count == pulse.alternate.stops.count,
+                  zip(base.stops, pulse.alternate.stops).allSatisfy({ abs($0.position - $1.position) < 1e-9 }) else { throw SurfaceError.pulseStops }
         }
         guard insets.count <= 1 else { throw SurfaceError.insetCount(insets.count) }
         for (box, height) in insets {
