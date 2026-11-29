@@ -39,6 +39,7 @@ enum SkinProvenance {
         case "platinum": platinum
         case "openstep": openstep
         case "water": water
+        case "liquid-glass": liquidGlass
         default: nil
         }
     }
@@ -131,5 +132,20 @@ enum SkinProvenance {
              anchor: "Slice 8 choices"),
         Item(kind: .notMeasured, text: "Several states were not read from the oracle: the open menu and a sheet.",
              anchor: "the Aqua stripe pattern's phase and period"),
+    ]
+
+    private static let liquidGlass: [Item] = [
+        Item(kind: .reference, text: "The real macOS 27.2.1 glass on the owner's machine, read on 2026-11-29 through a throwaway SwiftUI window over nine greys, nine colours and a striped checker, in light and dark. Nothing was copied from the system; only numbers were read.",
+             anchor: "Liquid Glass, Phase 0 re-measure"),
+        Item(kind: .measured, text: "Light regular glass is linear in the backdrop (52% of a #E2E2E2 tint, within a level over nine greys), light clear and dark clear glass are linear too, and the blur is about 9 pt.",
+             anchor: "**Fits.**"),
+        Item(kind: .assumed, text: "Dark regular glass is a curve that no tint fits (the real glass peaks near #888888 whatever is behind it): the best straight line is used and is wrong by up to 23 levels at the ends. The lift in colour is fitted to the greys exactly and to the nine colours roughly.",
+             anchor: "**Colours.**"),
+        Item(kind: .chosen, text: "The half-point edge line and the specular rim (a flat backdrop cannot show them), the tinted default button, the clear glass's blur, the corner radii and the other sizes.",
+             anchor: "Liquid Glass, slice 3 choices"),
+        Item(kind: .generalKnowledge, text: "The system sans, which is SF Pro on an Apple platform and an honest fallback elsewhere; nothing is bundled.",
+             anchor: "Font **(general knowledge)** for Liquid Glass"),
+        Item(kind: .notMeasured, text: "Refraction: the real glass bends what is behind its rim, which was seen in the probe and cannot be drawn in CSS. The menu bar, the Dock and window chrome were not read, and neither were Safari's and Firefox's handling of a refraction filter.",
+             anchor: "**Lensing and detail.**"),
     ]
 }

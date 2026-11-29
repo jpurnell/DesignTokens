@@ -180,7 +180,9 @@ Sources: the first unprefixed, unflagged version of each feature in `@mdn/browse
 | Multi-column layout (column-width, column-gap, break-inside) (added 0.14.0) | 50 / 12 | 10 | 65 | components |
 | image-rendering: pixelated (added 0.13.0; themes with pattern surfaces, unreleased) | 41 / 79 | 10 | 93 | themes, components |
 | clamp() | 79 / 79 | 13.1 | 75 | themes, tumblr |
-| min() and max() | 79 / 79 | 11.1 | 75 | components, tumblr |
+| min() and max() (in themes since the concentric corner radius of a nested glass surface (unreleased)) | 79 / 79 | 11.1 | 75 | themes, components, tumblr |
+| @supports (a glass theme's solid fallback for a browser with no backdrop filter (unreleased)) | 28 / 12 | 9 | 22 | themes |
+| backdrop-filter (a glass theme's blur and saturation, with the -webkit- prefix for Safari 16.2 (unreleased); prefers-reduced-transparency, which swaps it for a solid, is read by Chrome 118 and Safari 17.2 and ignored before them) | 76 / 79 | 9 | 103 | themes |
 | Custom properties and var() | 49 / 15 | 9.1 | 31 | themes, components, tumblr |
 | calc() (in themes since a fixed control height and a default-button ring (unreleased)) | 26 / 12 | 7 | 16 | themes, components, tumblr |
 | Grid with minmax() and repeat(auto-fit) (Firefox 76 is when repeat(auto-fit) takes more than one column in a repeated track) | 57 / 16 | 10.1 | 76 | components |

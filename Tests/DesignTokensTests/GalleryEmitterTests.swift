@@ -334,11 +334,11 @@ struct GalleryEmitterTests {
 
     // MARK: Backdrops
 
-    @Test("the backdrop control offers the skin's own desktop, nine flat greys, a gradient and a generated pattern, in that order")
+    @Test("the backdrop control offers the skin's own desktop, nine flat greys, a gradient, a generated pattern, a colour field and a detailed scene, in that order")
     func backdropOptions() throws {
         let html = try file(Self.page, in: try GalleryEmitter.emit())
         let ids = values(of: "data-backdrop", in: html)
-        #expect(ids == ["own"] + (0..<9).map { "grey\($0)" } + ["gradient", "pattern"])
+        #expect(ids == ["own"] + (0..<9).map { "grey\($0)" } + ["gradient", "pattern", "colour", "detail"])
         let line = try #require(html.split(whereSeparator: \.isNewline).first { $0.contains("data-backdrop=\"own\"") })
         #expect(line.contains("aria-pressed=\"true\""), "the skin's own desktop is the default")
     }
@@ -347,7 +347,7 @@ struct GalleryEmitterTests {
     func backdropRules() throws {
         let files = try GalleryEmitter.emit()
         let css = try file("gallery/gallery.css", in: files)
-        let ids = (0..<9).map { "grey\($0)" } + ["gradient", "pattern"]
+        let ids = (0..<9).map { "grey\($0)" } + ["gradient", "pattern", "colour", "detail"]
         for id in ids {
             #expect(css.components(separatedBy: ".stage[data-backdrop=\"\(id)\"]").count - 1 == 1, "\(id) has exactly one rule")
         }

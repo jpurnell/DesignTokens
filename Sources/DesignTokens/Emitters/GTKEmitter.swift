@@ -165,7 +165,13 @@ public enum GTKEmitter {
             let nodes = selectors(for: role)
             guard !nodes.isEmpty, let recipes = surfaces.recipes[role] else { continue }
             for (state, suffix) in states {
-                guard let recipe = recipes[state] else { continue }
+                guard var recipe = recipes[state] else { continue }
+                // GTK has no custom properties, so a concentric corner is worked out here from the panel's radius
+                if case .concentric(let inset) = recipe.radius {
+                    var parent = 0.0
+                    if case .uniform(let value)? = surfaces.recipes[.panel]?[.rest]?.radius { parent = value }
+                    recipe.radius = .uniform(max(0, parent - inset))
+                }
                 lines.append("")
                 lines.append(nodes.map { $0 + suffix }.joined(separator: ", ") + " {")
                 if state == .rest, role == .button || role == .field {

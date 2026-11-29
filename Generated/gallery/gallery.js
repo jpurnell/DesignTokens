@@ -12,7 +12,9 @@
   var scaleNote = document.querySelector('[data-scale-note]');
   var appearanceNote = document.querySelector('[data-appearance-note]');
   var zoomSupported = 'zoom' in document.documentElement.style;
-  var current = { theme: '', state: 'rest', backdrop: 'own', scale: '1', appearance: 'system' };
+  var transparencyOption = document.querySelector('[data-transparency]');
+  var contrastOption = document.querySelector('[data-contrast-toggle]');
+  var current = { theme: '', state: 'rest', backdrop: 'own', scale: '1', appearance: 'system', transparency: false, contrast: false };
   function known(options, attribute, value) {
     return options.some(function (option) { return option.getAttribute(attribute) === value; });
   }
@@ -84,6 +86,17 @@
     mark(appearanceOptions, 'data-appearance', appearance);
     describeAppearance();
   }
+  // a media query cannot be pinned from a page, so a glass skin's stylesheet also answers to these two attributes on the stage
+  function selectTransparency(on) {
+    current.transparency = on;
+    if (on) { stage.setAttribute('data-reduced-transparency', ''); } else { stage.removeAttribute('data-reduced-transparency'); }
+    transparencyOption.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function selectContrast(on) {
+    current.contrast = on;
+    if (on) { stage.setAttribute('data-contrast', 'more'); } else { stage.removeAttribute('data-contrast'); }
+    contrastOption.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
   function fromHash() {
     var theme = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
     var state = /(?:^|[#&])state=([a-z]+)/.exec(location.hash);
@@ -95,12 +108,15 @@
     var appearance = /(?:^|[#&])appearance=([a-z]+)/.exec(location.hash);
     selectScale(scale ? scale[1] : '1');
     selectAppearance(appearance ? appearance[1] : 'system');
+    selectTransparency(/(?:^|[#&])transparency=reduced/.test(location.hash));
+    selectContrast(/(?:^|[#&])contrast=more/.test(location.hash));
   }
   function toHash() {
     location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state)
       + (current.backdrop === 'own' ? '' : '&backdrop=' + current.backdrop)
       + (current.scale === '1' ? '' : '&scale=' + current.scale)
-      + (current.appearance === 'system' ? '' : '&appearance=' + current.appearance);
+      + (current.appearance === 'system' ? '' : '&appearance=' + current.appearance)
+      + (current.transparency ? '&transparency=reduced' : '') + (current.contrast ? '&contrast=more' : '');
   }
   themeOptions.forEach(function (option) {
     option.addEventListener('click', function () { selectTheme(option.getAttribute('data-theme')); toHash(); });
@@ -117,6 +133,8 @@
   appearanceOptions.forEach(function (option) {
     option.addEventListener('click', function () { selectAppearance(option.getAttribute('data-appearance')); toHash(); });
   });
+  transparencyOption.addEventListener('click', function () { selectTransparency(!current.transparency); toHash(); });
+  contrastOption.addEventListener('click', function () { selectContrast(!current.contrast); toHash(); });
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();

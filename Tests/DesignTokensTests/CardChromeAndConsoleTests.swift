@@ -77,7 +77,7 @@ struct CardChromeAndConsoleTests {
         let console = try #require(Theme.named("console"))
         #expect(console.name == "Console")
         #expect(console.appearances == .fixedDark)
-        #expect(Theme.all.map(\.id).suffix(5) == ["console", "system7", "platinum", "openstep", "water"])
+        #expect(Theme.all.map(\.id).suffix(6) == ["console", "system7", "platinum", "openstep", "water", "liquid-glass"])
     }
 
     @Test("console's colours are the a host application page's own values, in the light slot of a fixed-dark theme")

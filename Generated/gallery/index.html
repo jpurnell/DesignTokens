@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="states/openstep.css">
 <link rel="stylesheet" href="../themes/water.css">
 <link rel="stylesheet" href="states/water.css">
+<link rel="stylesheet" href="../themes/liquid-glass.css">
+<link rel="stylesheet" href="states/liquid-glass.css">
 <link rel="stylesheet" href="../themes/swiss.css">
 <link rel="stylesheet" href="../themes/house.css">
 <link rel="stylesheet" href="../themes/princeton.css">
@@ -35,6 +37,7 @@
       <button type="button" class="switch__option" data-theme="platinum" data-appearances="lightOnly" aria-pressed="false">Platinum (Mac OS 8)</button>
       <button type="button" class="switch__option" data-theme="openstep" data-appearances="lightOnly" aria-pressed="false">OPENSTEP 4.2</button>
       <button type="button" class="switch__option" data-theme="water" data-appearances="lightOnly" data-scale-policy="free" aria-pressed="false">Water (Mac OS X 10.0)</button>
+      <button type="button" class="switch__option" data-theme="liquid-glass" data-appearances="both" data-scale-policy="free" aria-pressed="false">Liquid Glass (macOS 27)</button>
       <button type="button" class="switch__option" data-theme="swiss" data-appearances="both" aria-pressed="false">Swiss</button>
       <button type="button" class="switch__option" data-theme="house" data-appearances="lightOnly" aria-pressed="false">House</button>
       <button type="button" class="switch__option" data-theme="princeton" data-appearances="lightOnly" aria-pressed="false">Princeton</button>
@@ -66,6 +69,8 @@
       <button type="button" class="switch__option switch__swatch" data-backdrop="grey8" aria-pressed="false" title="Grey 9 of 9: #FFFFFF" style="--swatch: #FFFFFF"><span class="visually-hidden">Grey 9</span></button>
       <button type="button" class="switch__option" data-backdrop="gradient" aria-pressed="false">Gradient</button>
       <button type="button" class="switch__option" data-backdrop="pattern" aria-pressed="false">Pattern</button>
+      <button type="button" class="switch__option" data-backdrop="colour" aria-pressed="false" title="Nine saturated colours, side by side">Colour</button>
+      <button type="button" class="switch__option" data-backdrop="detail" aria-pressed="false" title="A fine checker and diagonal stripes: what glass blurs and bends">Detail</button>
   </nav>
   <nav class="switch" aria-label="Scale">
       <button type="button" class="switch__option" data-scale="1" aria-pressed="true">1x</button>
@@ -77,6 +82,10 @@
       <button type="button" class="switch__option" data-appearance="system" aria-pressed="true">System</button>
       <button type="button" class="switch__option" data-appearance="light" aria-pressed="false">Light</button>
       <button type="button" class="switch__option" data-appearance="dark" aria-pressed="false">Dark</button>
+  </nav>
+  <nav class="switch" aria-label="What the reader asks of translucency and contrast">
+      <button type="button" class="switch__option" data-transparency aria-pressed="false" title="Reduce transparency: a glass skin shows its solid fallback">Reduce transparency</button>
+      <button type="button" class="switch__option" data-contrast-toggle aria-pressed="false" title="Increase contrast: a glass skin draws a whole-pixel line">More contrast</button>
   </nav>
   <p class="frame__note" data-scale-note aria-live="polite"></p>
   <p class="frame__note" data-appearance-note aria-live="polite"></p>
@@ -989,6 +998,81 @@
 </table>
 <p class="skin-scene__caption">The default button pulses (1 s each way); the stage is held still, so its two ends are shown as two cells</p>
 <p class="matrix__pulse"><span data-pulse="rest"><button type="button" class="dt-button dt-button--primary">Default, rest</button></span> <span data-pulse="peak"><button type="button" class="dt-button dt-button--primary" style="background-image: linear-gradient(180deg, #A0BFE8 0%, #B3CFEE 15%, #B0CFEE 30%, #A9CAF0 50%, #80B2EB 50%, #8EBEF3 55%, #9AC9FE 65%, #A7D6FF 75%, #B1E1FF 85%, #B8E9FF 93%, #B3E2FF 100%)">Default, pulse peak</button></span></p></div>
+</section>
+<section class="skin-scene" data-skin-scene="liquid-glass" hidden>
+<p class="skin-scene__caption">This theme defines no window, menu or dock parts to show.</p>
+<div class="provenance__wrap"><p class="skin-scene__caption">What this skin is built from, and what it is not</p>
+<ul class="provenance">
+<li data-kind="reference"><strong>Built from.</strong> The real macOS 27.2.1 glass on the owner's machine, read on 2026-11-29 through a throwaway SwiftUI window over nine greys, nine colours and a striped checker, in light and dark. Nothing was copied from the system; only numbers were read.</li>
+<li data-kind="measured"><strong>Measured.</strong> Light regular glass is linear in the backdrop (52% of a #E2E2E2 tint, within a level over nine greys), light clear and dark clear glass are linear too, and the blur is about 9 pt.</li>
+<li data-kind="assumed"><strong>Assumed.</strong> Dark regular glass is a curve that no tint fits (the real glass peaks near #888888 whatever is behind it): the best straight line is used and is wrong by up to 23 levels at the ends. The lift in colour is fitted to the greys exactly and to the nine colours roughly.</li>
+<li data-kind="chosen"><strong>Chosen, not measured.</strong> The half-point edge line and the specular rim (a flat backdrop cannot show them), the tinted default button, the clear glass's blur, the corner radii and the other sizes.</li>
+<li data-kind="generalKnowledge"><strong>General knowledge.</strong> The system sans, which is SF Pro on an Apple platform and an honest fallback elsewhere; nothing is bundled.</li>
+<li data-kind="notMeasured"><strong>Not measured.</strong> Refraction: the real glass bends what is behind its rim, which was seen in the probe and cannot be drawn in CSS. The menu bar, the Dock and window chrome were not read, and neither were Safari's and Firefox's handling of a refraction filter.</li>
+</ul></div>
+<div class="provenance__wrap"><p class="skin-scene__caption">What this look cannot claim</p>
+<ul class="fidelity-ledger">
+<li data-fidelity="notReproduced"><strong>Not reproduced: refraction.</strong> The real glass bends what is behind its rim (stripes shift and bunch within about 20 pt of the edge in the 2026-11-29 probe). CSS has no lens; the web draws a blur, a lift in colour and a tint.</li>
+<li data-fidelity="approximated"><strong>Approximated: dark regular glass.</strong> The real tint compresses brightness: over nine greys the glass climbs from 21 near black to a peak of 136 and falls to 133 over white. One straight line (a = 0.56, tint #4D4D4D) is wrong by up to 23 levels at the ends.</li>
+<li data-fidelity="approximated"><strong>Approximated: colour lift.</strong> saturate(1.8) leaves greys exactly as measured (a grey has no saturation to lift) but fits the nine colours only roughly (about 7 levels RMS in light); dark glass over colour was read, not fitted.</li>
+<li data-fidelity="assumed"><strong>Assumed: edge line.</strong> A half-point dark line exists over mid grey; its colour and strength cannot be separated from flat backdrops, so a 25% (light) and 35% (dark) black line is chosen.</li>
+<li data-fidelity="assumed"><strong>Assumed: specular rim.</strong> A flat backdrop cannot show a highlight along the top, so a one-pixel white inner line is chosen.</li>
+<li data-fidelity="assumed"><strong>Assumed: tinted default button.</strong> Only the plain glass button was measured; the accent tint at 80% is chosen.</li>
+<li data-fidelity="approximated"><strong>Approximated: clear glass blur.</strong> Clear glass's tint was measured in both appearances; its blur was not separated from regular glass's, and 6 pt is chosen.</li>
+<li data-fidelity="notReproduced"><strong>Not reproduced: typeface off Apple platforms.</strong> The system face is SF Pro; elsewhere the system sans stands in. Nothing is bundled.</li>
+<li data-fidelity="approximated"><strong>Approximated: reduced transparency and contrast detection.</strong> prefers-reduced-transparency is read by Chrome 118, Safari 17.2 and later; an older browser ignores it and shows the glass. Increase contrast works from Chrome 96, Safari 14.1 and Firefox 101.</li>
+</ul></div>
+<div class="matrix__wrap"><p class="skin-scene__caption">Roles by states: a dash is a state this skin does not define for that role</p>
+<table class="matrix" aria-label="Surface roles by component states">
+<thead><tr>
+<th scope="col">role</th>
+<th scope="col">rest</th>
+<th scope="col">disabled</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row">window</th>
+<td data-cell="window/rest" data-written="true"><div class="dt-page">Window</div></td>
+<td class="matrix__gap" data-gap="window/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">panel</th>
+<td data-cell="panel/rest" data-written="true"><div class="dt-card">Panel</div></td>
+<td class="matrix__gap" data-gap="panel/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">button</th>
+<td data-cell="button/rest" data-written="true"><button type="button" class="dt-button">Button</button></td>
+<td data-cell="button/disabled" data-written="true"><button type="button" class="dt-button dt-force-disabled" aria-disabled="true">Button</button></td>
+</tr>
+<tr>
+<th scope="row">buttonDefault</th>
+<td data-cell="buttonDefault/rest" data-written="true"><button type="button" class="dt-button dt-button--primary">Default</button></td>
+<td class="matrix__gap" data-gap="buttonDefault/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">field</th>
+<td data-cell="field/rest" data-written="true"><input class="dt-input" value="Field"></td>
+<td class="matrix__gap" data-gap="field/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">menu</th>
+<td data-cell="menu/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="menu/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">menuBar</th>
+<td data-cell="menuBar/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="menuBar/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">selection</th>
+<td data-cell="selection/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="selection/disabled">&mdash;</td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
   </div>
 </main>

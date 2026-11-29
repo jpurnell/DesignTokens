@@ -78,7 +78,9 @@ public enum GalleryEmitter {
         }.joined(separator: "\n      ")
         let backdrops = "<button type=\"button\" class=\"switch__option\" data-backdrop=\"own\" aria-pressed=\"true\">Own desktop</button>\n      \(greys)\n      "
             + "<button type=\"button\" class=\"switch__option\" data-backdrop=\"gradient\" aria-pressed=\"false\">Gradient</button>\n      "
-            + "<button type=\"button\" class=\"switch__option\" data-backdrop=\"pattern\" aria-pressed=\"false\">Pattern</button>"
+            + "<button type=\"button\" class=\"switch__option\" data-backdrop=\"pattern\" aria-pressed=\"false\">Pattern</button>\n      "
+            + "<button type=\"button\" class=\"switch__option\" data-backdrop=\"colour\" aria-pressed=\"false\" title=\"Nine saturated colours, side by side\">Colour</button>\n      "
+            + "<button type=\"button\" class=\"switch__option\" data-backdrop=\"detail\" aria-pressed=\"false\" title=\"A fine checker and diagonal stripes: what glass blurs and bends\">Detail</button>"
         return """
         <!doctype html>
         <html lang="en">
@@ -109,6 +111,10 @@ public enum GalleryEmitter {
           </nav>
           <nav class="switch" aria-label="Appearance of the stage">
               \(appearances)
+          </nav>
+          <nav class="switch" aria-label="What the reader asks of translucency and contrast">
+              <button type="button" class="switch__option" data-transparency aria-pressed="false" title="Reduce transparency: a glass skin shows its solid fallback">Reduce transparency</button>
+              <button type="button" class="switch__option" data-contrast-toggle aria-pressed="false" title="Increase contrast: a glass skin draws a whole-pixel line">More contrast</button>
           </nav>
           <p class="frame__note" data-scale-note aria-live="polite"></p>
           <p class="frame__note" data-appearance-note aria-live="polite"></p>
@@ -143,7 +149,9 @@ public enum GalleryEmitter {
           var scaleNote = document.querySelector('[data-scale-note]');
           var appearanceNote = document.querySelector('[data-appearance-note]');
           var zoomSupported = 'zoom' in document.documentElement.style;
-          var current = { theme: '', state: 'rest', backdrop: 'own', scale: '1', appearance: 'system' };
+          var transparencyOption = document.querySelector('[data-transparency]');
+          var contrastOption = document.querySelector('[data-contrast-toggle]');
+          var current = { theme: '', state: 'rest', backdrop: 'own', scale: '1', appearance: 'system', transparency: false, contrast: false };
           function known(options, attribute, value) {
             return options.some(function (option) { return option.getAttribute(attribute) === value; });
           }
@@ -215,6 +223,17 @@ public enum GalleryEmitter {
             mark(appearanceOptions, 'data-appearance', appearance);
             describeAppearance();
           }
+          // a media query cannot be pinned from a page, so a glass skin's stylesheet also answers to these two attributes on the stage
+          function selectTransparency(on) {
+            current.transparency = on;
+            if (on) { stage.setAttribute('data-reduced-transparency', ''); } else { stage.removeAttribute('data-reduced-transparency'); }
+            transparencyOption.setAttribute('aria-pressed', on ? 'true' : 'false');
+          }
+          function selectContrast(on) {
+            current.contrast = on;
+            if (on) { stage.setAttribute('data-contrast', 'more'); } else { stage.removeAttribute('data-contrast'); }
+            contrastOption.setAttribute('aria-pressed', on ? 'true' : 'false');
+          }
           function fromHash() {
             var theme = /(?:^|[#&])theme=([a-z0-9_+-]+)/.exec(location.hash);
             var state = /(?:^|[#&])state=([a-z]+)/.exec(location.hash);
@@ -226,12 +245,15 @@ public enum GalleryEmitter {
             var appearance = /(?:^|[#&])appearance=([a-z]+)/.exec(location.hash);
             selectScale(scale ? scale[1] : '1');
             selectAppearance(appearance ? appearance[1] : 'system');
+            selectTransparency(/(?:^|[#&])transparency=reduced/.test(location.hash));
+            selectContrast(/(?:^|[#&])contrast=more/.test(location.hash));
           }
           function toHash() {
             location.hash = 'theme=' + current.theme + (current.state === 'rest' ? '' : '&state=' + current.state)
               + (current.backdrop === 'own' ? '' : '&backdrop=' + current.backdrop)
               + (current.scale === '1' ? '' : '&scale=' + current.scale)
-              + (current.appearance === 'system' ? '' : '&appearance=' + current.appearance);
+              + (current.appearance === 'system' ? '' : '&appearance=' + current.appearance)
+              + (current.transparency ? '&transparency=reduced' : '') + (current.contrast ? '&contrast=more' : '');
           }
           themeOptions.forEach(function (option) {
             option.addEventListener('click', function () { selectTheme(option.getAttribute('data-theme')); toHash(); });
@@ -248,6 +270,8 @@ public enum GalleryEmitter {
           appearanceOptions.forEach(function (option) {
             option.addEventListener('click', function () { selectAppearance(option.getAttribute('data-appearance')); toHash(); });
           });
+          transparencyOption.addEventListener('click', function () { selectTransparency(!current.transparency); toHash(); });
+          contrastOption.addEventListener('click', function () { selectContrast(!current.contrast); toHash(); });
           window.addEventListener('hashchange', fromHash);
           fromHash();
         })();
@@ -288,6 +312,8 @@ public enum GalleryEmitter {
         .stage[data-backdrop="grey8"] { background: #FFFFFF; }
         .stage[data-backdrop="gradient"] { background: linear-gradient(135deg, #ff5f6d 0%, #ffc371 30%, #47c1bf 65%, #3a6ea5 100%); }
         .stage[data-backdrop="pattern"] { background: radial-gradient(circle at 18% 28%, #f6d365 0, transparent 38%), radial-gradient(circle at 78% 22%, #84fab0 0, transparent 42%), radial-gradient(circle at 58% 82%, #fa709a 0, transparent 46%), repeating-conic-gradient(#2b2b33 0 25%, #3c3c47 0 50%) 0 0 / 28px 28px; }
+        .stage[data-backdrop="colour"] { background: linear-gradient(90deg, #eb4c46 0 11.1%, #f09343 0 22.2%, #f7ce46 0 33.3%, #65c466 0 44.4%, #56bde4 0 55.5%, #3b86f7 0 66.6%, #bb3ed9 0 77.7%, #ea33f7 0 88.8%, #774323 0); }
+        .stage[data-backdrop="detail"] { background: repeating-linear-gradient(110deg, #e8453c 0 12px, transparent 12px 80px, #2f6bf2 80px 92px, transparent 92px 160px), repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
         .skin-scene { margin-block-start: 24px; display: grid; gap: 24px; }
         .skin-scene__row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
         .skin-scene__caption { display: inline-block; margin: 0 0 6px; padding: 2px 6px; border-radius: 4px; font: 12px/1.3 system-ui, sans-serif; background: Canvas; color: CanvasText; }
@@ -302,6 +328,8 @@ public enum GalleryEmitter {
         .provenance__wrap { max-inline-size: 70ch; }
         .provenance { margin: 0; padding: 8px 12px 8px 28px; background: Canvas; color: CanvasText; border-radius: 6px; font: 12px/1.45 system-ui, sans-serif; }
         .provenance li { margin: 4px 0; }
+        .fidelity-ledger { margin: 0; padding: 8px 12px 8px 28px; background: Canvas; color: CanvasText; border-radius: 6px; font: 12px/1.45 system-ui, sans-serif; max-inline-size: 70ch; }
+        .fidelity-ledger li { margin: 4px 0; }
         .matrix__wrap { overflow-x: auto; max-inline-size: 100%; }
         .matrix { border-collapse: separate; border-spacing: 6px; }
         .matrix th, .matrix td { padding: 4px 6px; vertical-align: middle; text-align: start; font: 12px/1.3 system-ui, sans-serif; background: Canvas; color: CanvasText; border-radius: 4px; }
