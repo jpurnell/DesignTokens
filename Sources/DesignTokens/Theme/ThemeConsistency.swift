@@ -97,6 +97,13 @@ extension Theme {
                 if case .failure(let error) = Result(catching: { try recipe.validate() }) { problems.append("\(subject) is invalid: \(error)") }
             }
         }
+        if windowControls?.titleBar?.controlShape == .circle {
+            for role in [SurfaceRole.windowBox, .windowBoxZoom, .windowBoxMinimize] {
+                for (state, recipe) in (surfaces?.recipes[role] ?? [:]).sorted(by: { $0.key.rawValue < $1.key.rawValue }) where recipe.radius != .capsule {
+                    problems.append("windowControls.titleBar.controlShape is circle, but surfaces.\(role.rawValue).\(state.rawValue) has a square corner (a round control's recipe is a capsule)")
+                }
+            }
+        }
         let rampNames = Set(["sequential", "diverging"]).union(palette.extraRamps.keys)
         for key in palette.rampOverrides.keys.sorted() {
             if let target = palette.rampOverrides[key], !rampNames.contains(target) {

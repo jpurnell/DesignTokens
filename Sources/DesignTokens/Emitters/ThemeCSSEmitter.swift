@@ -163,9 +163,12 @@ public enum ThemeCSSEmitter {
                 guard let recipe = states[state], !stateTails.isEmpty else { continue }
                 // an inactive window is its title bar marked disabled, so the bar's parts follow the bar rather than carrying the mark themselves
                 let barParts: Set<SurfaceRole> = [.titleStripes, .windowBox, .windowBoxZoom, .windowBoxMinimize]
-                let selector = state == .disabled && barParts.contains(role)
-                    ? classes.map { "\(scope) .dt-titlebar[aria-disabled=\"true\"] \($0)" }.joined(separator: ",\n")
-                    : classes.flatMap { cls in stateTails.map { "\(scope)\(cls.isEmpty ? "" : " " + cls)\($0)" } }.joined(separator: ",\n")
+                let selectorLines = state == .disabled && barParts.contains(role)
+                    ? classes.map { "\(scope) .dt-titlebar[aria-disabled=\"true\"] \($0)" }
+                    : classes.flatMap { cls in stateTails.map { "\(scope)\(cls.isEmpty ? "" : " " + cls)\($0)" } }
+                let selector = selectorLines.joined(separator: ",\n")
+                let gloss = SurfaceCSS.insetDeclarations(for: recipe, resolve: reference)
+                let restGloss = states[.rest].flatMap { SurfaceCSS.insetDeclarations(for: $0, resolve: reference) } != nil
                 lines.append(selector + " {")
                 lines.append("  border: 0;")
                 // the recipe draws a disabled control whole, and a focus ring replaces the components stylesheet's outline
@@ -177,8 +180,20 @@ public enum ThemeCSSEmitter {
                     lines.append("  min-block-size: calc(var(--control-height, calc(var(--space-unit) * 11)) + \(SurfaceCSS.px(surfaces.defaultRingExtra * 2)));")
                     lines.append("  padding: var(--control-pad-y, calc(var(--space-unit) * 1)) calc(var(--space-unit) * 4 + \(extra));")
                 }
+                // a gloss is the component's ::before, painted behind its content, so the component starts a stacking context of its own
+                if state == .rest, gloss != nil { lines.append("  position: relative;"); lines.append("  isolation: isolate;") }
                 lines.append(contentsOf: SurfaceCSS.declarations(for: recipe, resolve: reference, literal: literal).map { "  \($0);" })
                 lines.append("}")
+                if let gloss {
+                    lines.append(selectorLines.map { $0 + "::before" }.joined(separator: ",\n") + " {")
+                    lines.append(contentsOf: gloss.map { "  \($0);" })
+                    lines.append("}")
+                } else if restGloss, state != .rest {
+                    // the gloss is drawn by the rest rule, which every state inherits, so a state that has none must take it away
+                    lines.append(selectorLines.map { $0 + "::before" }.joined(separator: ",\n") + " {")
+                    lines.append("  display: none;")
+                    lines.append("}")
+                }
             }
         }
         lines.append(contentsOf: titleBarRules(theme, scope: scope))

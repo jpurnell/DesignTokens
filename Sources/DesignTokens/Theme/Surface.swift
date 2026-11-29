@@ -24,6 +24,12 @@ public enum SurfaceError: Error, Sendable, Hashable {
     case stopPosition(Double)
     /// A gradient's angle is not a finite number.
     case angle(Double)
+    /// A recipe has more than one inset layer; the gloss is drawn on one pseudo-element, so a recipe has at most one.
+    case insetCount(Int)
+    /// An inset layer's side is negative or not a number.
+    case insets
+    /// An inset layer's height is not a fraction above 0 and up to 1 of the box's height.
+    case insetHeight(Double)
 }
 
 // MARK: - Edges
@@ -101,7 +107,7 @@ extension PatternSpec {
         var out: [ColourReference] = []
         out.reserveCapacity(cells.count)
         for x in 0..<width { for y in 0..<height { out.append(cells[y * width + x]) } }
-        return PatternSpec(literal: height, width, out)
+        return PatternSpec(literal: height, width, out, smooth: smooth)
     }
 }
 
@@ -114,6 +120,9 @@ extension SurfaceRecipe {
             case .shadow(var shadow):
                 shadow.shadow = ShadowSpec(colour: shadow.shadow.colour, radius: shadow.shadow.radius, x: shadow.shadow.y, y: shadow.shadow.x)
                 return .shadow(shadow)
+            case .inset(let box, let height, let radius, let paint):
+                // the sides swap; a fractional height is left as it is, because the one recipe drawn turned (a scroll bar's) draws no inset
+                return .inset(by: Insets(top: box.leading, leading: box.top, bottom: box.trailing, trailing: box.bottom), height: height, radius: radius, paint: paint)
             case .fill, .gradient: return layer
             }
         }
@@ -143,31 +152,46 @@ public struct PatternSpec: Sendable, Hashable, Codable {
     public var height: Int
     /// The cell's pixels, row by row; `width * height` colours.
     public var cells: [ColourReference]
+    /// Whether the tile is sampled smoothly. A pixel skin's tile is drawn crisp (`image-rendering: pixelated`, `shape-rendering:
+    /// crispEdges`), which is wrong for a skin that scales freely: Aqua's pinstripe at 1.5x should be filtered, not doubled. Optional in
+    /// JSON; absent means `false`.
+    public var smooth: Bool
 
     /// Creates a pattern; throws ``SurfaceError/cellSize(_:)`` or ``SurfaceError/cellCount(expected:got:)``.
-    public init(width: Int, height: Int, cells: [ColourReference]) throws {
+    public init(width: Int, height: Int, cells: [ColourReference], smooth: Bool = false) throws {
         guard (1...16).contains(width) else { throw SurfaceError.cellSize(width) }
         guard (1...16).contains(height) else { throw SurfaceError.cellSize(height) }
         guard cells.count == width * height else { throw SurfaceError.cellCount(expected: width * height, got: cells.count) }
         self.width = width
         self.height = height
         self.cells = cells
+        self.smooth = smooth
     }
 
     /// A pattern written as a literal in source, without the checks (see ``EdgeStep/init(literal:_:)``).
-    init(literal width: Int, _ height: Int, _ cells: [ColourReference]) {
+    init(literal width: Int, _ height: Int, _ cells: [ColourReference], smooth: Bool = false) {
         self.width = width
         self.height = height
         self.cells = cells
+        self.smooth = smooth
     }
 
-    private enum CodingKeys: String, CodingKey { case width, height, cells }
+    private enum CodingKeys: String, CodingKey { case width, height, cells, smooth }
 
     /// Decodes a pattern, applying the same checks as the initialiser.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(width: c.decode(Int.self, forKey: .width), height: c.decode(Int.self, forKey: .height),
-                      cells: c.decode([ColourReference].self, forKey: .cells))
+                      cells: c.decode([ColourReference].self, forKey: .cells), smooth: c.decodeIfPresent(Bool.self, forKey: .smooth) ?? false)
+    }
+
+    /// Encodes the pattern; `smooth` is written only when it is `true`, so every crisp pattern reads as it did before the key existed.
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(width, forKey: .width)
+        try c.encode(height, forKey: .height)
+        try c.encode(cells, forKey: .cells)
+        if smooth { try c.encode(true, forKey: .smooth) }
     }
 }
 
@@ -253,6 +277,14 @@ public struct ShadowLayer: Sendable, Hashable, Codable {
     }
 }
 
+/// What an inset layer is painted with: a flat colour or a gradient. Not another inset, so a layer never nests.
+public enum SurfaceLayerPaint: Sendable, Hashable, Codable {
+    /// A flat colour.
+    case fill(ColourReference)
+    /// A gradient.
+    case gradient(GradientSpec)
+}
+
 /// One layer of a surface, painted bottom to top.
 public enum SurfaceLayer: Sendable, Hashable, Codable {
     /// A flat colour.
@@ -263,6 +295,17 @@ public enum SurfaceLayer: Sendable, Hashable, Codable {
     case pattern(PatternSpec)
     /// A shadow, outer or inset.
     case shadow(ShadowLayer)
+    /// A paint laid on a rectangle inside the box: Aqua's gloss is the top half of a button, one pixel in from the sides, with a smaller
+    /// radius than the button's. A background layer cannot be clipped to such a rectangle or rounded on its own, so a stylesheet draws it as
+    /// the component's `::before` (see ``SurfaceCSS/insetDeclarations(for:resolve:)``); a target that cannot do that drops it. A recipe has
+    /// at most one.
+    ///
+    /// - Parameters:
+    ///   - by: How far the rectangle sits in from each side of the box, in logical pixels. The bottom is ignored when `height` is set.
+    ///   - height: The rectangle's height as a fraction of the box's, above 0 and up to 1, or `nil` to run to the bottom inset.
+    ///   - radius: The rectangle's corner radius, or `nil` to take the box's.
+    ///   - paint: What fills the rectangle.
+    case inset(by: Insets, height: Double?, radius: CornerRadius?, paint: SurfaceLayerPaint)
 }
 
 /// How a surface's corners are rounded.
@@ -336,14 +379,29 @@ public struct SurfaceRecipe: Sendable, Hashable, Codable {
             case .gradient(let spec): references += spec.stops.map(\.colour)
             case .pattern(let spec): references += spec.cells
             case .shadow(let layer): references.append(layer.shadow.colour)
+            case .inset(_, _, _, let paint):
+                switch paint {
+                case .fill(let colour): references.append(colour)
+                case .gradient(let spec): references += spec.stops.map(\.colour)
+                }
             }
         }
         if let edges { references += (edges.top + edges.leading + edges.bottom + edges.trailing).map(\.colour) }
         return references
     }
 
-    /// Throws ``SurfaceError/fractionalWidth(_:)`` when the recipe is pixel-snapped and an edge step is not a whole number of pixels.
+    /// Throws ``SurfaceError/fractionalWidth(_:)`` when the recipe is pixel-snapped and an edge step is not a whole number of pixels, and the
+    /// errors for a pattern, an inset layer or an edge step that is malformed.
     public func validate() throws {
+        let insets = layers.compactMap { layer -> (Insets, Double?)? in
+            guard case .inset(let box, let height, _, _) = layer else { return nil }
+            return (box, height)
+        }
+        guard insets.count <= 1 else { throw SurfaceError.insetCount(insets.count) }
+        for (box, height) in insets {
+            for side in [box.top, box.leading, box.bottom, box.trailing] where !(side.isFinite && side >= 0) { throw SurfaceError.insets }
+            if let height, !(height.isFinite && height > 0 && height <= 1) { throw SurfaceError.insetHeight(height) }
+        }
         for case .pattern(let spec) in layers {
             guard (1...16).contains(spec.width), (1...16).contains(spec.height) else { throw SurfaceError.cellSize(spec.width) }
             guard spec.cells.count == spec.width * spec.height else {
@@ -537,7 +595,7 @@ public enum SurfaceCSS {
             let x = index % spec.width, y = index / spec.width
             rects += "<rect x='\(x)' y='\(y)' width='1' height='1' fill='\(resolve(cell))'/>"
         }
-        let svg = "<svg xmlns='http://www.w3.org/2000/svg' width='\(spec.width)' height='\(spec.height)' shape-rendering='crispEdges'>\(rects)</svg>"
+        let svg = "<svg xmlns='http://www.w3.org/2000/svg' width='\(spec.width)' height='\(spec.height)' shape-rendering='\(spec.smooth ? "geometricPrecision" : "crispEdges")'>\(rects)</svg>"
         let encoded = svg.replacingAll("%", with: "%25").replacingAll("<", with: "%3C")
             .replacingAll(">", with: "%3E").replacingAll("#", with: "%23").replacingAll("=", with: "%3D")
         return "url(\"data:image/svg+xml,\(encoded)\")"
@@ -556,6 +614,7 @@ public enum SurfaceCSS {
         var sizes: [String] = []
         var shadows: [String] = []
         var hasPattern = false
+        var hasCrispPattern = false
         var baseFill: String?
 
         for (index, layer) in recipe.layers.enumerated() {
@@ -566,9 +625,13 @@ public enum SurfaceCSS {
                 images.append(gradient(spec, resolve: resolve)); sizes.append("auto")
             case .pattern(let spec):
                 images.append(pattern(spec, resolve: { literal?($0) ?? resolve($0) })); sizes.append("\(spec.width)px \(spec.height)px"); hasPattern = true
+                if !spec.smooth { hasCrispPattern = true }
             case .shadow(let layer):
                 let spec = layer.shadow
                 shadows.append("\(layer.inset ? "inset " : "")\(px(spec.x)) \(px(spec.y)) \(px(spec.radius)) \(px(layer.spread)) \(resolve(spec.colour))")
+            case .inset:
+                // not a background of this box: see insetDeclarations(for:resolve:)
+                break
             }
         }
 
@@ -591,7 +654,8 @@ public enum SurfaceCSS {
 
         if let baseFill { lines.append("background-color: \(baseFill)") }
         if !images.isEmpty { lines.append("background-image: \(images.reversed().joined(separator: ", "))") }
-        if hasPattern { lines.append("background-size: \(sizes.reversed().joined(separator: ", "))"); lines.append("image-rendering: pixelated") }
+        if hasPattern { lines.append("background-size: \(sizes.reversed().joined(separator: ", "))") }
+        if hasCrispPattern { lines.append("image-rendering: pixelated") }
         if !shadows.isEmpty { lines.append("box-shadow: \(shadows.joined(separator: ", "))") }
         switch recipe.radius {
         case .uniform(let value): lines.append("border-radius: \(px(value))")
@@ -603,5 +667,33 @@ public enum SurfaceCSS {
         }
         lines.append("color: \(resolve(recipe.ink))")
         return lines
+    }
+
+    /// The declarations of the box a recipe's inset layer is drawn in, or `nil` when it has none. A stylesheet writes them on the
+    /// component's `::before`: the box is out of the flow and sits behind the component's content (`z-index: -1`, which needs the
+    /// component to start a stacking context, so it takes `position: relative` and `isolation: isolate`), takes no pointer events, and
+    /// inherits the component's corner radius unless the layer names its own.
+    public static func insetDeclarations(for recipe: SurfaceRecipe, resolve: (ColourReference) -> String) -> [String]? {
+        for layer in recipe.layers {
+            guard case .inset(let box, let height, let radius, let paint) = layer else { continue }
+            var lines = ["content: \"\"", "position: absolute", "pointer-events: none", "z-index: -1",
+                         "inset-block-start: \(px(box.top))", "inset-inline-start: \(px(box.leading))", "inset-inline-end: \(px(box.trailing))"]
+            if let height {
+                lines.append("block-size: \(number((height * 100 * 1000).rounded() / 1000))%")
+            } else {
+                lines.append("inset-block-end: \(px(box.bottom))")
+            }
+            switch radius {
+            case .uniform(let value)?: lines.append("border-radius: \(px(value))")
+            case .capsule?: lines.append("border-radius: 9999px")
+            case nil: lines.append("border-radius: inherit")
+            }
+            switch paint {
+            case .fill(let colour): lines.append("background: \(resolve(colour))")
+            case .gradient(let spec): lines.append("background: \(gradient(spec, resolve: resolve))")
+            }
+            return lines
+        }
+        return nil
     }
 }

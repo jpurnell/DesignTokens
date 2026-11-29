@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Water, slice 1: the model additions** the Mac OS X 10.0 look needs, none of which changes any existing theme (`Generated/` is byte-identical, and every registered theme emits no pseudo-element). `PatternSpec.smooth` (a tile sampled with the default filter instead of `image-rendering: pixelated`, for a skin that scales freely; written to JSON only when true). `SurfaceLayer.inset(by:height:radius:paint:)`, a paint laid on a rectangle inside the box (the gel's gloss: the top half, one pixel in from the sides, with its own radius); a recipe has at most one, and the stylesheet draws it as the component's `::before` behind its content (the component takes `position: relative` and `isolation: isolate`), hides it in a state that has none, and the gallery's forced-state copies keep it. `ControlShape` (`square` or `circle`) on `TitleBarMetrics`, with a consistency rule that round controls use a capsule recipe. Tests: `WaterModelTests` (26, each compared with the same recipe without the feature; four deliberate breaks of the implementation were each caught).
+
 ## [0.18.0] - 2026-11-28
 
 The **skins gallery**: a generated static page (`Generated/gallery/index.html`, works from `file://`) that shows every theme, every component and, for the three skins, their windows, menus, scroll bars and dock, in every state, on varied backdrops, at 1x to 3x and in light and dark. Recorded in Safari Technology Preview 27.0 and Firefox 161 as well as headless Chrome (`project/plans/proposals/2026-11-25_SkinsGallery.md`, last section); the other browser columns are not covered.

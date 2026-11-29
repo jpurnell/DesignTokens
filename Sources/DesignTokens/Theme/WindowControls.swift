@@ -43,6 +43,14 @@ public struct WindowControls: Sendable, Hashable, Codable {
     }
 }
 
+/// The shape of a window control. Mac OS 8 and earlier draw square boxes; Mac OS X 10.0's close, minimize and zoom lights are circles.
+public enum ControlShape: String, Sendable, Hashable, Codable, CaseIterable {
+    /// A square box (the default).
+    case square
+    /// A round light: the control's box is square and its recipe's corner radius is ``CornerRadius/capsule``.
+    case circle
+}
+
 /// The measurements of a drawn title bar, in logical pixels: the bar's size, the room its frame takes, and how its parts sit.
 public struct TitleBarMetrics: Sendable, Hashable, Codable {
     /// The bar's height, frame included.
@@ -57,14 +65,19 @@ public struct TitleBarMetrics: Sendable, Hashable, Codable {
     public var stripeHeight: Double
     /// Space between two window controls on the same side, which can differ from ``gap``.
     public var boxGap: Double
+    /// The shape of the window controls, or `nil` for square boxes. Optional in JSON; absent means `nil`. A theme that says ``ControlShape/circle``
+    /// must draw its control recipes with a capsule corner; a theme that does not is reported as inconsistent and the codec refuses it.
+    public var controlShape: ControlShape?
 
     /// Creates the metrics.
-    public init(height: Double, inset: Insets, boxSize: Double, gap: Double, stripeHeight: Double, boxGap: Double? = nil) {
+    public init(height: Double, inset: Insets, boxSize: Double, gap: Double, stripeHeight: Double, boxGap: Double? = nil,
+                controlShape: ControlShape? = nil) {
         self.height = height
         self.inset = inset
         self.boxSize = boxSize
         self.gap = gap
         self.stripeHeight = stripeHeight
         self.boxGap = boxGap ?? gap
+        self.controlShape = controlShape
     }
 }
