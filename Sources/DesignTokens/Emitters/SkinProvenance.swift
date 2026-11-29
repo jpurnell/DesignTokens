@@ -109,7 +109,11 @@ enum SkinProvenance {
              anchor: "Slice 2 choices"),
         Item(kind: .generalKnowledge, text: "Lucida Grande for the interface face, then Lucida Sans Unicode and the system sans; nothing is bundled.",
              anchor: "Font **(general knowledge)**: Lucida Grande."),
-        Item(kind: .notMeasured, text: "Buttons, fields, selection, menus, scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.",
+        Item(kind: .measured, text: "The push button at rest, held, disabled and focused (two grey bands with a step at 55% of the height, a #6D6D6D outline, the held blue, the #849CB5 glow), the text field's outline and inner lines, and the list selection blue.",
+             anchor: "**Push button (Browse, 10.3).**"),
+        Item(kind: .chosen, text: "The default button's resting blue (10.0's gel; 10.3's was not read) and its gloss, the stop positions between the readings, and the disabled field.",
+             anchor: "Slice 3 choices"),
+        Item(kind: .notMeasured, text: "Menus, scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.",
              anchor: "the Aqua stripe pattern's phase and period"),
     ]
 }

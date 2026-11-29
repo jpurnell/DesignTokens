@@ -56,9 +56,22 @@ public extension Theme {
             ("zoom", [0x90B55F, 0x95C156, 0xC0E980, 0xE1FCA2, 0xCCE391]),
             ("dim", [0xCCCCCC, 0xBEBEBE, 0xCFCFCF, 0xDEDEDE, 0xCCCCCC]),
         ]
-        for (name, stops) in discs {
+        // Controls, from the 10.3 push button, pressed button, disabled button and text field readings; the default button's blue is the
+        // Mac OS X 10.0 gel. Each list is a gradient's stops top to bottom, named name0, name1, ...
+        let controls: [(String, [UInt32])] = [
+            ("btn", [0xF3F3F3, 0xECECEC, 0xDADADA, 0xE6E6E6, 0xF3F3F3, 0xFFFFFF]),
+            ("btnOff", [0xEBEBEB, 0xEDEDED, 0xE4E4E4, 0xF7F7F7]),
+            ("btnHeld", [0xBDCCE6, 0x9DBDE4, 0x76A5E3, 0x80AEEB, 0x93C0FA, 0xB2E2FC]),
+            ("gel", [0x77A3DE, 0x92BBE6, 0x8EBAE7, 0x84B4E9, 0x4A91E3, 0x5EA2EE, 0x6FB2FD, 0x81C4FF, 0x90D4FF, 0x9AE0FF, 0x93D5FF]),
+        ]
+        for (name, stops) in discs + controls {
             for (index, value) in stops.enumerated() { extras["\(name)\(index)"] = B.adaptive(value) }
         }
+        let lines: [String: UInt32] = [
+            "btnOutline": 0x6D6D6D, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
+            "fieldOutline": 0x7C7C7C, "fieldInner": 0xC3C3C3, "fieldFoot": 0xDDDDDD,
+        ]
+        for (name, value) in lines { extras[name] = B.adaptive(value) }
         return ThemePalette(
             ink: B.adaptive(0x000000), secondaryInk: B.adaptive(0x4D4D4D), background: B.adaptive(0xF1F1F1), surface: B.adaptive(0xFFFFFF),
             rule: B.adaptive(0x7E7E7E), accent: B.adaptive(0x4873D0), onAccent: B.adaptive(0xFFFFFF), link: B.adaptive(0x2F5FB8),
@@ -99,6 +112,43 @@ public extension Theme {
                                  radius: .capsule, backdropBlur: nil, ink: ref("ink"), scale: .free)
         }
         let dim = light("dim", rim: "lightRimDim", top: "lightRimTopDim")
+
+        // Controls. A gel is a gradient whose stops sit at the given positions; two stops at one position are the hard step between the bands.
+        func gel(_ name: String, _ positions: [Double]) -> SurfaceLayer {
+            .gradient(GradientSpec(literalAngle: 180, positions.enumerated().map { GradientStop(colour: ref("\(name)\($0.offset)"), position: $0.element) }))
+        }
+        func ring(_ name: String) -> Edges {
+            let side = [step(name)]
+            return Edges(top: side, leading: side, bottom: side, trailing: side)
+        }
+        func capsule(_ layers: [SurfaceLayer], _ edges: Edges, ink: String = "ink") -> SurfaceRecipe {
+            SurfaceRecipe(layers: layers, edges: edges, radius: .capsule, backdropBlur: nil, ink: ref(ink), scale: .free)
+        }
+        // keyboard focus: a blue glow outside the outline, #849CB5 at the edge and about 3 px wide (read from a live 10.3)
+        func glowing(_ base: SurfaceRecipe) -> SurfaceRecipe {
+            var next = base
+            next.layers.append(.shadow(ShadowLayer(shadow: ShadowSpec(colour: ref("focusGlow"), radius: 3, x: 0, y: 0), spread: 1)))
+            return next
+        }
+        // the grey button's two bands step at 55% of the height (10.3)
+        let greyBands: [Double] = [0, 0.55, 0.55, 0.7, 0.9, 1]
+        let heldBands: [Double] = [0, 0.55, 0.55, 0.65, 0.8, 1]
+        let buttonRest = capsule([gel("btn", greyBands)], ring("btnOutline"))
+        let buttonOff = capsule([gel("btnOff", [0, 0.55, 0.55, 1])], ring("btnOffOutline"), ink: "muted")
+        let buttonHeld = capsule([gel("btnHeld", heldBands)], ring("btnHeldOutline"))
+        // the default button is the 10.0 blue gel: hard step at the middle, with a white gloss over the top half (chosen: the gloss's fade)
+        let gloss = GradientSpec(literalAngle: 180, [GradientStop(colour: ColourReference(source: "surface", opacity: 0.6), position: 0),
+                                                     GradientStop(colour: ColourReference(source: "surface", opacity: 0.15), position: 1)])
+        let gelBands: [Double] = [0, 0.15, 0.3, 0.5, 0.5, 0.55, 0.65, 0.75, 0.85, 0.93, 1]
+        let defaultRest = capsule([gel("gel", gelBands),
+                                   .inset(by: Insets(top: 1, leading: 4, bottom: 0, trailing: 4), height: 0.5, radius: .uniform(9), paint: .gradient(gloss))],
+                                  ring("gelOutline"))
+        // a text field: white, a #7C7C7C outline, a lighter line inside it, and a pale line under the foot (read from a live 10.3)
+        let fieldSide = [step("fieldOutline"), step("fieldInner")]
+        let fieldEdges = Edges(top: fieldSide, leading: fieldSide, bottom: [step("fieldOutline"), step("fieldFoot")], trailing: fieldSide)
+        let fieldRest = SurfaceRecipe(layers: [.fill(ref("surface"))], edges: fieldEdges, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
+        var fieldOff = fieldRest
+        fieldOff.ink = ref("muted")
         return SurfaceSet(recipes: [
             .desktop: [.rest: SurfaceRecipe(layers: [.fill(ref("desktop"))], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)],
             .window: [.rest: ground(outline, shadow: windowShadow), .disabled: ground(outline, ink: "muted", shadow: windowShadow)],
@@ -108,6 +158,10 @@ public extension Theme {
             .windowBox: [.rest: light("close", rim: "closeRim"), .disabled: dim],
             .windowBoxMinimize: [.rest: light("minimize", rim: "minimizeRim"), .disabled: dim],
             .windowBoxZoom: [.rest: light("zoom", rim: "zoomRim"), .disabled: dim],
+            .button: [.rest: buttonRest, .active: buttonHeld, .disabled: buttonOff, .focus: glowing(buttonRest)],
+            .buttonDefault: [.rest: defaultRest, .active: buttonHeld, .disabled: buttonOff, .focus: glowing(defaultRest)],
+            .field: [.rest: fieldRest, .disabled: fieldOff, .focus: glowing(fieldRest)],
+            .selection: [.rest: SurfaceRecipe(layers: [.fill(ref("selection"))], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)],
         ])
     }
 }
