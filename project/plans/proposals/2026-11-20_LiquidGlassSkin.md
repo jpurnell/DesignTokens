@@ -1,6 +1,6 @@
 # Design Proposal: Liquid Glass Skin (macOS 27.2)
 
-**Status:** Proposed (awaiting approval). **Date:** 2026-11-20. **Branch:** `feature/skins-model`.
+**Status:** Built as `Theme.liquidGlass`, slices 0 to 5 committed locally on `main` (unreleased), 2026-11-29; slice 6 (docs) done, release is the owner's call. See the master plan's Current Status for what was and was not done (Safari untested, Firefox inconclusive, the menu bar, Dock and chrome not measured, the SwiftUI gallery app not built). **Date:** 2026-11-20. **Branch:** `feature/skins-model`.
 **Master Plan Reference:** Skins theme the whole OS (System 7, Platinum, OPENSTEP shipped; Aqua and Liquid Glass next).
 **Companion:** an Aqua proposal. Aqua is the last opaque, pixel-measurable skin; Liquid Glass is the first one whose look depends on what is behind it.
 
