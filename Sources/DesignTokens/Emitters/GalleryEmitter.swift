@@ -32,6 +32,7 @@ public enum GalleryEmitter {
             GeneratedFile(path: "gallery/index.html", contents: try page(ordered)),
             GeneratedFile(path: "gallery/gallery.css", contents: stylesheet),
             GeneratedFile(path: "gallery/gallery.js", contents: script),
+            GeneratedFile(path: "gallery/refraction-demo.html", contents: GlassRefractionDemo.page()),
         ]
         files.append(GeneratedFile(path: "gallery/states/components.css", contents: ComponentsCSSEmitter.emitForcingStates()))
         for theme in ordered where theme.surfaces != nil {
@@ -97,6 +98,7 @@ public enum GalleryEmitter {
         <body>
         <header class="frame">
           <h1 class="frame__title">Skins gallery</h1>
+          <a class="frame__link" href="refraction-demo.html" title="An experiment for Chromium: glass with a lens">Refraction demo (Chromium only)</a>
           <nav class="switch" aria-label="Theme">
               \(buttons)
           </nav>
