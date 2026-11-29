@@ -110,6 +110,7 @@ static let sharedScene = """
         if let icons = icons(theme) { parts.append(icons) }
         if parts.isEmpty { parts.append("<p class=\"skin-scene__caption\">This theme defines no window, menu or dock parts to show.</p>") }
         if let provenance = provenance(for: theme) { parts.append(provenance) }
+        if let ledger = fidelityLedger(for: theme) { parts.append(ledger) }
         if let matrix = matrix(for: theme, styled: styled) { parts.append(matrix) }
         return parts.joined(separator: "\n")
     }
@@ -238,6 +239,31 @@ static let sharedScene = """
         return """
         <div class="provenance__wrap"><p class="skin-scene__caption">What this skin is built from, and what it is not</p>
         <ul class="provenance">
+        \(rows)
+        </ul></div>
+        """
+    }
+
+    /// A glass skin's fidelity ledger: each line says what is measured, approximated, assumed or not reproduced, and why.
+    private static func fidelityLedger(for theme: Theme) -> String? {
+        guard let entries = theme.fidelityLedger, !entries.isEmpty else { return nil }
+        func escape(_ text: String) -> String {
+            text.replacingAll("&", with: "&amp;").replacingAll("<", with: "&lt;").replacingAll(">", with: "&gt;")
+        }
+        func label(_ status: Fidelity) -> String {
+            switch status {
+            case .measured: "Measured"
+            case .approximated: "Approximated"
+            case .assumed: "Assumed"
+            case .notReproduced: "Not reproduced"
+            }
+        }
+        let rows = entries.map {
+            "<li data-fidelity=\"\($0.status.rawValue)\"><strong>\(label($0.status)): \(escape($0.topic)).</strong> \(escape($0.note))</li>"
+        }.joined(separator: "\n")
+        return """
+        <div class="provenance__wrap"><p class="skin-scene__caption">What this look cannot claim</p>
+        <ul class="fidelity-ledger">
         \(rows)
         </ul></div>
         """

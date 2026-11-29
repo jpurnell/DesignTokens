@@ -44,7 +44,7 @@ struct ConcentricRadiusTests {
     func parent() throws {
         let nested = try ThemeCSSEmitter.emit(theme(parent: .uniform(16), child: .concentric(inset: 4)))
         #expect(nested.contains("--dt-parent-radius: 16px;"))
-        for plain in Theme.all {
+        for plain in Theme.all where plain.id != "liquid-glass" {
             let css = try ThemeCSSEmitter.emit(plain)
             #expect(!css.contains("--dt-parent-radius"), Comment(rawValue: plain.id))
         }

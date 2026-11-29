@@ -204,6 +204,48 @@ public enum ThemeCSSEmitter {
         lines.append(contentsOf: scrollBarRules(theme, scope: scope))
         lines.append(contentsOf: menuRules(theme, scope: scope))
         lines.append(contentsOf: dockRules(theme, scope: scope))
+        lines.append(contentsOf: glassRules(theme, scope: scope))
+        return lines
+    }
+
+    /// What a glass surface becomes when the reader asks for less: a solid fallback when transparency is reduced or the browser cannot filter
+    /// its backdrop, and a whole-pixel line round it when contrast is raised. Each is written as the media query the platform sets **and** as
+    /// an attribute (`data-reduced-transparency`, `data-contrast="more"`) on the element that carries the theme name or an ancestor, because a
+    /// page cannot pin a media query: the gallery sets the attribute to show the fallback. A theme with no glass writes none of it.
+    private static func glassRules(_ theme: Theme, scope: String) -> [String] {
+        guard let surfaces = theme.surfaces else { return [] }
+        var solid: [(selectors: [String], fallback: ColourReference)] = []
+        for role in SurfaceRole.allCases {
+            guard let recipe = surfaces.recipes[role]?[.rest], let fallback = recipe.opaqueFallback else { continue }
+            let classes = selectors(for: role).filter { !$0.isEmpty }
+            guard !classes.isEmpty else { continue }
+            solid.append((classes, fallback))
+        }
+        guard !solid.isEmpty else { return [] }
+        func rule(_ selectorList: [String], _ declarations: [String], indent: String = "") -> [String] {
+            [indent + selectorList.joined(separator: ",\n" + indent) + " {"] + declarations.map { "\(indent)  \($0);" } + ["\(indent)}"]
+        }
+        func plain(_ classes: [String]) -> [String] { classes.map { "\(scope) \($0)" } }
+        func attributed(_ classes: [String], _ attribute: String) -> [String] {
+            classes.flatMap { ["\(attribute) \(scope) \($0)", "\(scope)\(attribute) \($0)"] }
+        }
+        func fallbackDeclarations(_ fallback: ColourReference) -> [String] {
+            ["background-color: \(reference(fallback))", "background-image: none", "backdrop-filter: none", "-webkit-backdrop-filter: none"]
+        }
+        let support = "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {"
+        var lines = [support]
+        for entry in solid { lines += rule(plain(entry.selectors), fallbackDeclarations(entry.fallback), indent: "  ") }
+        lines.append("}")
+        lines.append("@media (prefers-reduced-transparency: reduce) {")
+        for entry in solid { lines += rule(plain(entry.selectors), fallbackDeclarations(entry.fallback), indent: "  ") }
+        lines.append("}")
+        for entry in solid { lines += rule(attributed(entry.selectors, "[data-reduced-transparency]"), fallbackDeclarations(entry.fallback)) }
+        // raised contrast: the half-point line becomes a whole pixel in the ink
+        let ring = ["box-shadow: inset 0 0 0 1px \(reference(ColourReference(source: "ink")))"]
+        lines.append("@media (prefers-contrast: more) {")
+        for entry in solid { lines += rule(plain(entry.selectors), ring, indent: "  ") }
+        lines.append("}")
+        for entry in solid { lines += rule(attributed(entry.selectors, "[data-contrast=\"more\"]"), ring) }
         return lines
     }
 

@@ -94,7 +94,11 @@ public enum BrowserSupport {
                 note: "added 0.14.0"),
         feature("image-rendering: pixelated", #"image-rendering:\s*pixelated"#, 41, 79, 10, 93, [.themes, .components], note: "added 0.13.0; themes with pattern surfaces, unreleased"),
         feature("clamp()", #"clamp\("#, 79, 79, 13.1, 75, [.themes, .tumblr]),
-        feature("min() and max()", #"\b(min|max)\("#, 79, 79, 11.1, 75, [.components, .tumblr]),
+        feature("min() and max()", #"\b(min|max)\("#, 79, 79, 11.1, 75, [.themes, .components, .tumblr],
+                note: "in themes since the concentric corner radius of a nested glass surface (unreleased)"),
+        feature("@supports", #"@supports"#, 28, 12, 9, 22, [.themes], note: "a glass theme's solid fallback for a browser with no backdrop filter (unreleased)"),
+        feature("backdrop-filter", #"backdrop-filter"#, 76, 79, 9, 103, [.themes],
+                note: "a glass theme's blur and saturation, with the -webkit- prefix for Safari 16.2 (unreleased); prefers-reduced-transparency, which swaps it for a solid, is read by Chrome 118 and Safari 17.2 and ignored before them"),
         feature("Custom properties and var()", #"var\(--"#, 49, 15, 9.1, 31, [.themes, .components, .tumblr]),
         feature("calc()", #"calc\("#, 26, 12, 7, 16, [.themes, .components, .tumblr], note: "in themes since a fixed control height and a default-button ring (unreleased)"),
         feature("Grid with minmax() and repeat(auto-fit)", #"auto-fit"#, 57, 16, 10.1, 76, [.components],
@@ -123,7 +127,7 @@ public enum BrowserSupport {
     /// Features the emitted CSS must not use, because their floor is not in ``features`` and no one has decided to pay it. A test fails if
     /// one appears.
     public static let notUsed: [String] = [
-        #"@layer"#, #"@scope"#, #"@supports"#, #"light-dark\("#, #"oklch\("#, #"oklab\("#, #":is\("#, #":where\("#, #"subgrid"#,
+        #"@layer"#, #"@scope"#, #"light-dark\("#, #"oklch\("#, #"oklab\("#, #":is\("#, #":where\("#, #"subgrid"#,
         #"\bdvh\b"#, #"\bsvh\b"#, #"text-wrap"#, #"field-sizing"#, #"@starting-style"#, #"anchor-name"#, #"@property"#,
     ]
 
