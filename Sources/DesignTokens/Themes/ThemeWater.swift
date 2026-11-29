@@ -26,7 +26,8 @@ public extension Theme {
     static var water: Theme {
         Theme(id: "water", name: "Water (Mac OS X 10.0)", structure: classicMacStructure(family: waterFamily, controlHeight: 22, monospace: macMonospace),
               palette: waterPalette, appearances: .lightOnly, conformance: .strict, surfaces: waterSurfaces,
-              windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar), scrollBar: waterScrollBar, menus: waterMenus)
+              windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar), scrollBar: waterScrollBar, menus: waterMenus,
+              dock: DockMetrics(tileSize: 48, magnification: 1.5))
     }
 
     /// The scroll bar: 14 px thick, both arrows together at the foot, each 14 px long (read from a live Mac OS X 10.3).
@@ -89,7 +90,7 @@ public extension Theme {
             for (index, value) in stops.enumerated() { extras["\(name)\(index)"] = B.adaptive(value) }
         }
         let lines: [String: UInt32] = [
-            "btnOutline": 0x6D6D6D, "menuLine": 0xACACAC, "grooveLine": 0xABABAB, "thumbBlue": 0x1538AC, "thumbDark": 0x5C5C5C, "thumbCapTop": 0x2655B2,
+            "btnOutline": 0x6D6D6D, "dockSlab": 0x7582A3, "dockTopLine": 0x1B3068, "menuLine": 0xACACAC, "grooveLine": 0xABABAB, "thumbBlue": 0x1538AC, "thumbDark": 0x5C5C5C, "thumbCapTop": 0x2655B2,
             "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xC8C8C8, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
             "fieldOutline": 0x7C7C7C, "fieldInner": 0xC3C3C3, "fieldFoot": 0xDDDDDD,
         ]
@@ -217,6 +218,11 @@ public extension Theme {
             SurfaceRecipe(layers: [gel("btn", greyBands), .pattern(triangle(pointingLeading: pointingLeading))], edges: ring("arrowLine"),
                           radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
         }
+        // The dock: the 10.3 slab, flat #7582A3 with a #1B3068 line along its top (read from a live 10.3). The tile is a placeholder ground for an
+        // icon: a pale rounded square, chosen. A tile grows 1.5 times under the pointer (chosen).
+        let shelf = SurfaceRecipe(layers: [.fill(ref("dockSlab"))], edges: Edges(top: [step("dockTopLine")], leading: [], bottom: [], trailing: []),
+                                  radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)
+        let dockTile = SurfaceRecipe(layers: [gel("btn", greyBands)], edges: ring("btnOutline"), radius: .uniform(10), backdropBlur: nil, ink: ref("ink"), scale: .free)
         var fieldOff = fieldRest
         fieldOff.ink = ref("muted")
         return SurfaceSet(recipes: [
@@ -241,6 +247,8 @@ public extension Theme {
                            .disabled: thumb("thumbOff", [0, 0.2, 0.4, 0.6, 0.8, 1], thumbOffEdges)],
             .scrollArrowStart: [.rest: arrow(pointingLeading: true)],
             .scrollArrowEnd: [.rest: arrow(pointingLeading: false)],
+            .dockShelf: [.rest: shelf],
+            .dockTile: [.rest: dockTile],
             .selection: [.rest: SurfaceRecipe(layers: [.fill(ref("selection"))], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)],
         ])
     }

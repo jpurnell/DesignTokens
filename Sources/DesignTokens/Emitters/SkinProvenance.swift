@@ -123,7 +123,11 @@ enum SkinProvenance {
              anchor: "Slice 5 choices"),
         Item(kind: .chosen, text: "The default button's pulse: the blue gel crossfading to a paler gel, a second each way. The gallery shows its two ends as still cells.",
              anchor: "Slice 6 choices"),
-        Item(kind: .notMeasured, text: "The dock is not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu and a sheet.",
+        Item(kind: .measured, text: "The dock shelf: a flat blue-grey slab with a darker line along its top.",
+             anchor: "**Dock (10.3).**"),
+        Item(kind: .chosen, text: "The dock's tile size and look, the magnification of a hovered tile, the shelf's padding, and its opacity (translucent in the original, opaque here).",
+             anchor: "Slice 7 choices"),
+        Item(kind: .notMeasured, text: "The icons are not yet drawn by this skin (the next slice), and several states were not read from the oracle: the open menu and a sheet.",
              anchor: "the Aqua stripe pattern's phase and period"),
     ]
 }

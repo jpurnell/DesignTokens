@@ -197,7 +197,7 @@ static let sharedScene = """
         }
         return """
         <div><p class="skin-scene__caption">Dock</p>
-          <div class="skin-dock">\(tile("Files"))\(tile("Mail"))\(tile("Notes"))</div>
+          <div class="skin-dock\(styled.has("dt-dock") ? " dt-dock" : "")">\(tile("Files"))\(tile("Mail"))\(tile("Notes"))</div>
         </div>
         """
     }
@@ -345,6 +345,7 @@ static let sharedScene = """
             return ok("dt-scrollbar__arrow--start") ? scroll { "<button type=\"button\" class=\"dt-scrollbar__arrow dt-scrollbar__arrow--start\($0)\" aria-label=\"Back\"></button><div class=\"dt-scrollbar__track\"></div>" } : nil
         case .scrollArrowEnd:
             return ok("dt-scrollbar__arrow--end") ? scroll { "<div class=\"dt-scrollbar__track\"></div><button type=\"button\" class=\"dt-scrollbar__arrow dt-scrollbar__arrow--end\($0)\" aria-label=\"Forward\"></button>" } : nil
+        case .dockShelf: return ok("dt-dock") ? "<div class=\"dt-dock\"><button type=\"button\" class=\"dt-dock__tile\"></button></div>" : nil
         case .dockTile: return ok("dt-dock__tile") ? "<button type=\"button\" class=\"dt-dock__tile\(h.cls)\"\(h.attrs)></button>" : nil
         case .dockLabel:
             return ok("dt-dock__label") ? "<button type=\"button\" class=\"dt-dock__tile\"><span class=\"dt-dock__label\(h.cls)\"\(h.attrs)>Label</span></button>" : nil
