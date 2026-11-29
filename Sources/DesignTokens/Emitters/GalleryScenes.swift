@@ -254,6 +254,21 @@ static let sharedScene = """
             rows.append("<tr>\n\(cells.joined(separator: "\n"))\n</tr>")
         }
         let header = "<tr>\n<th scope=\"col\">role</th>\n" + states.map { "<th scope=\"col\">\($0.rawValue)</th>" }.joined(separator: "\n") + "\n</tr>"
+        // a pulse is motion, and the stage is held still so the pictures are the same every time: show its two ends as two still cells
+        var pulseCells = ""
+        if let pulse = recipes[.buttonDefault]?[.rest]?.pulse, styled.has("dt-button--primary") {
+            func literal(_ reference: ColourReference) -> String {
+                let adaptive = ColorRole(rawValue: reference.source).map { theme.palette[$0] } ?? theme.palette.extras[reference.source]
+                guard let value = adaptive?.light else { return "transparent" }
+                return ColorValue(value.rgb, alpha: value.alpha * reference.opacity).hex
+            }
+            let peak = SurfaceCSS.gradient(pulse.alternate, resolve: literal)
+            pulseCells = """
+            <p class="skin-scene__caption">The default button pulses (\(SurfaceCSS.number(pulse.period)) s each way); the stage is held still, so its two ends are shown as two cells</p>
+            <p class="matrix__pulse"><span data-pulse="rest"><button type="button" class="dt-button dt-button--primary">Default, rest</button></span> \
+            <span data-pulse="peak"><button type="button" class="dt-button dt-button--primary" style="background-image: \(peak)">Default, pulse peak</button></span></p>
+            """
+        }
         return """
         <div class="matrix__wrap"><p class="skin-scene__caption">Roles by states: a dash is a state this skin does not define for that role</p>
         <table class="matrix" aria-label="Surface roles by component states">
@@ -261,7 +276,8 @@ static let sharedScene = """
         <tbody>
         \(rows.joined(separator: "\n"))
         </tbody>
-        </table></div>
+        </table>
+        \(pulseCells)</div>
         """
     }
 

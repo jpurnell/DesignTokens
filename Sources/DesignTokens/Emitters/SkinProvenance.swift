@@ -121,7 +121,9 @@ enum SkinProvenance {
              anchor: "**Geometry.** The bar is about 14 pt wide"),
         Item(kind: .chosen, text: "The pressed thumb, the arrows' fill and their original triangle glyphs, the stops between the readings, the horizontal bar, and the thumb's faint pinstripe, which is not drawn.",
              anchor: "Slice 5 choices"),
-        Item(kind: .notMeasured, text: "The dock is not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.",
+        Item(kind: .chosen, text: "The default button's pulse: the blue gel crossfading to a paler gel, a second each way. The gallery shows its two ends as still cells.",
+             anchor: "Slice 6 choices"),
+        Item(kind: .notMeasured, text: "The dock is not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu and a sheet.",
              anchor: "the Aqua stripe pattern's phase and period"),
     ]
 }

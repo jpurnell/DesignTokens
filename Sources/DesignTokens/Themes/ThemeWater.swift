@@ -81,6 +81,8 @@ public extension Theme {
             ("thumb", [0x80A5DB, 0xA0BFE5, 0x96B9E6, 0x6495E0, 0x76A6EA, 0x99CBFA, 0xB1E5FC, 0xA9D9FB]),
             ("thumbHeld", [0x6E93CB, 0x88A8D3, 0x7FA1D6, 0x4F7FCB, 0x5F8DDB, 0x7FB0E5, 0x98D0EE, 0x90C4EB]),
             ("thumbOff", [0xE1E1E1, 0xF6F6F6, 0xDADADA, 0xE7E7E7, 0xEEEEEE, 0xF7F7F7]),
+            // the default button's pulse peak: each stop of the gel taken 30% of the way to white (chosen)
+            ("gelPeak", [0xA0BFE8, 0xB3CFEE, 0xB0CFEE, 0xA9CAF0, 0x80B2EB, 0x8EBEF3, 0x9AC9FE, 0xA7D6FF, 0xB1E1FF, 0xB8E9FF, 0xB3E2FF]),
             ("gel", [0x77A3DE, 0x92BBE6, 0x8EBAE7, 0x84B4E9, 0x4A91E3, 0x5EA2EE, 0x6FB2FD, 0x81C4FF, 0x90D4FF, 0x9AE0FF, 0x93D5FF]),
         ]
         for (name, stops) in discs + controls {
@@ -147,6 +149,7 @@ public extension Theme {
         // keyboard focus: a blue glow outside the outline, #849CB5 at the edge and about 3 px wide (read from a live 10.3)
         func glowing(_ base: SurfaceRecipe) -> SurfaceRecipe {
             var next = base
+            next.pulse = nil
             next.layers.append(.shadow(ShadowLayer(shadow: ShadowSpec(colour: ref("focusGlow"), radius: 3, x: 0, y: 0), spread: 1)))
             return next
         }
@@ -160,9 +163,11 @@ public extension Theme {
         let gloss = GradientSpec(literalAngle: 180, [GradientStop(colour: ColourReference(source: "surface", opacity: 0.6), position: 0),
                                                      GradientStop(colour: ColourReference(source: "surface", opacity: 0.15), position: 1)])
         let gelBands: [Double] = [0, 0.15, 0.3, 0.5, 0.5, 0.55, 0.65, 0.75, 0.85, 0.93, 1]
-        let defaultRest = capsule([gel("gel", gelBands),
+        var defaultRest = capsule([gel("gel", gelBands),
                                    .inset(by: Insets(top: 1, leading: 4, bottom: 0, trailing: 4), height: 0.5, radius: .uniform(9), paint: .gradient(gloss))],
                                   ring("gelOutline"))
+        // the default button breathes between the gel and a paler gel, a second each way (chosen: 10.3's pulse was not measured)
+        defaultRest.pulse = PulseSpec(layer: 0, period: 1, alternate: GradientSpec(literalAngle: 180, gelBands.enumerated().map { GradientStop(colour: ref("gelPeak\($0.offset)"), position: $0.element) }))
         // a text field: white, a #7C7C7C outline, a lighter line inside it, and a pale line under the foot (read from a live 10.3)
         let fieldSide = [step("fieldOutline"), step("fieldInner")]
         let fieldEdges = Edges(top: fieldSide, leading: fieldSide, bottom: [step("fieldOutline"), step("fieldFoot")], trailing: fieldSide)

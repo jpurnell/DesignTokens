@@ -173,7 +173,8 @@ Sources: the first unprefixed, unflagged version of each feature in `@mdn/browse
 | @media (forced-colors) (added 0.13.0; the system colours Highlight and HighlightText it uses are in every browser since 1.0) | 89 / 79 | 16 | 89 | components |
 | @media (hover: hover) (added 0.13.0) | 38 / 12 | 9 | 64 | components |
 | text-decoration-thickness | 89 / 89 | 12.1 | 70 | components, tumblr |
-| @media (prefers-reduced-motion) | 74 / 79 | 10.1 | 63 | components, tumblr |
+| @media (prefers-reduced-motion) (in themes since the default button's pulse (unreleased), which is written only for a reader who has not asked for reduced motion) | 74 / 79 | 10.1 | 63 | themes, components, tumblr |
+| @keyframes and animation (the pulse of a default button (unreleased); the stylesheet's only motion) | 43 / 12 | 9 | 16 | themes |
 | @media (prefers-color-scheme) | 76 / 79 | 12.1 | 67 | themes, tumblr |
 | color-scheme property | 81 / 81 | 13 | 96 | themes, components, tumblr |
 | Multi-column layout (column-width, column-gap, break-inside) (added 0.14.0) | 50 / 12 | 10 | 65 | components |
