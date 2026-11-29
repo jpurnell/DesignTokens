@@ -106,7 +106,8 @@ static let sharedScene = """
             parts.append(windows(theme, controls: controls, styled: styled))
         }
         if theme.menus != nil, styled.has("dt-menubar") || styled.hasBlock("dt-menu") { parts.append(menus(styled)) }
-        if theme.dock != nil, styled.has("dt-dock__tile") { parts.append(dock(styled)) }
+        if theme.dock != nil, styled.has("dt-dock__tile") { parts.append(dock(theme, styled)) }
+        if let icons = icons(theme) { parts.append(icons) }
         if parts.isEmpty { parts.append("<p class=\"skin-scene__caption\">This theme defines no window, menu or dock parts to show.</p>") }
         if let provenance = provenance(for: theme) { parts.append(provenance) }
         if let matrix = matrix(for: theme, styled: styled) { parts.append(matrix) }
@@ -190,14 +191,35 @@ static let sharedScene = """
         """
     }
 
-    private static func dock(_ styled: Styled) -> String {
-        func tile(_ name: String) -> String {
+    private static func dock(_ theme: Theme, _ styled: Styled) -> String {
+        // a skin with icons puts three of them on the dock's tiles, the ones a dock most often holds
+        let have = Set(theme.icons?.icons.map(\.name) ?? [])
+        let wanted = ["folder", "mail", "calendar"].filter { have.contains($0) }
+        let picked = wanted.count == 3 ? wanted : Array((theme.icons?.icons.map(\.name) ?? []).prefix(3))
+        func tile(_ name: String, _ icon: String?) -> String {
             let label = styled.has("dt-dock__label") ? "<span class=\"dt-dock__label\">\(name)</span>" : ""
-            return "<button type=\"button\" class=\"dt-dock__tile\">\(label)</button>"
+            let art = icon.map { "<img class=\"skin-dock__icon\" src=\"../themes/\(theme.id).icons/\($0).svg\" alt=\"\">" } ?? ""
+            return "<button type=\"button\" class=\"dt-dock__tile\">\(label)\(art)</button>"
         }
+        let names = ["Files", "Mail", "Notes"]
+        let tiles = names.enumerated().map { tile($0.element, picked.indices.contains($0.offset) ? picked[$0.offset] : nil) }.joined()
         return """
         <div><p class="skin-scene__caption">Dock</p>
-          <div class="skin-dock\(styled.has("dt-dock") ? " dt-dock" : "")">\(tile("Files"))\(tile("Mail"))\(tile("Notes"))</div>
+          <div class="skin-dock\(styled.has("dt-dock") ? " dt-dock" : "")">\(tiles)</div>
+        </div>
+        """
+    }
+
+    /// Every icon of a skin that has them, at the size they are drawn on the dock and at twice that, from the generated files, so the page
+    /// shows the same drawings a reader would download.
+    private static func icons(_ theme: Theme) -> String? {
+        guard let set = theme.icons?.icons, !set.isEmpty else { return nil }
+        let images = set.map { "<img src=\"../themes/\(theme.id).icons/\($0.name).svg\" alt=\"\($0.name)\" title=\"\($0.name)\" width=\"56\" height=\"56\">" }.joined(separator: "\n")
+        return """
+        <div><p class="skin-scene__caption">Icons</p>
+          <div class="skin-icons">
+        \(images)
+          </div>
         </div>
         """
     }

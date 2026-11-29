@@ -79,7 +79,8 @@ struct GalleryEmitterTests {
         }
         #expect(hrefs.filter { $0 == "../components.css" }.count == 1)
         #expect(hrefs.filter { $0 == "gallery.css" }.count == 1)
-        #expect(values(of: "src", in: html) == ["gallery.js"])
+        // the page loads one script; the other sources are the skins' own icons, read from the generated files
+        #expect(values(of: "src", in: html).filter { !$0.hasPrefix("../themes/") } == ["gallery.js"])
     }
 
     // MARK: The switcher

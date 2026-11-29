@@ -297,6 +297,8 @@ public enum GalleryEmitter {
         .skin-window__corner { }
         .skin-menus { display: flex; flex-direction: column; align-items: flex-start; gap: 0; inline-size: 320px; }
         .skin-dock { display: flex; gap: 8px; align-items: flex-end; }
+        .skin-icons { display: flex; flex-wrap: wrap; gap: 12px; }
+        .skin-dock__icon { display: block; inline-size: 100%; block-size: 100%; }
         .provenance__wrap { max-inline-size: 70ch; }
         .provenance { margin: 0; padding: 8px 12px 8px 28px; background: Canvas; color: CanvasText; border-radius: 6px; font: 12px/1.45 system-ui, sans-serif; }
         .provenance li { margin: 4px 0; }
