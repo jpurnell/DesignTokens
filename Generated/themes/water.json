@@ -6,6 +6,11 @@
     ],
     "kind" : "strict"
   },
+  "dock" : {
+    "labelInset" : 0,
+    "magnification" : 1.5,
+    "tileSize" : 48
+  },
   "id" : "water",
   "menus" : {
     "arrowInset" : 0,
@@ -153,6 +158,12 @@
       },
       "dim4" : {
         "light" : "#CCCCCC"
+      },
+      "dockSlab" : {
+        "light" : "#7582A3"
+      },
+      "dockTopLine" : {
+        "light" : "#1B3068"
       },
       "fieldFoot" : {
         "light" : "#DDDDDD"
@@ -2018,6 +2029,156 @@
           "radius" : {
             "uniform" : {
               "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "dockShelf" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+
+            ],
+            "leading" : [
+
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "dockTopLine"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "surface"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "dockSlab"
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "dockTile" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "btnOutline"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "btnOutline"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "btnOutline"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "btnOutline"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn1"
+                      },
+                      "position" : 0.55
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn2"
+                      },
+                      "position" : 0.55
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn3"
+                      },
+                      "position" : 0.7
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn4"
+                      },
+                      "position" : 0.9
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn5"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 10
             }
           },
           "scale" : "free"

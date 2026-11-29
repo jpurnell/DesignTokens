@@ -110,7 +110,7 @@ public enum ThemeCSSEmitter {
         // drawn by menuRules, which lays a menu bar and a menu out
         case .menu, .menuBar, .menuTitle, .menuItem, .menuBarItem, .menuSeparator, .menuArrow: []
         // drawn by dockRules
-        case .dockTile, .dockLabel: []
+        case .dockTile, .dockLabel, .dockShelf: []
         // drawn by scrollBarRules, which lays a scroll bar out and turns a vertical one about its diagonal
         case .scrollBar, .scrollTrack, .scrollThumb, .scrollGrip, .scrollArrowStart, .scrollArrowEnd: []
         }
@@ -270,6 +270,7 @@ public enum ThemeCSSEmitter {
     /// the tile; the theme draws the frame and the ground.
     private static func dockRules(_ theme: Theme, scope: String) -> [String] {
         guard let metrics = theme.dock, let recipe = theme.surfaces?.recipes[.dockTile]?[.rest] else { return [] }
+        var shelf: [String] = []
         func literal(_ reference: ColourReference) -> String {
             let adaptive = ColorRole(rawValue: reference.source).map { theme.palette[$0] } ?? theme.palette.extras[reference.source]
             guard let value = adaptive?.light else { return "transparent" }
@@ -277,8 +278,20 @@ public enum ThemeCSSEmitter {
         }
         let side = SurfaceCSS.px(metrics.tileSize)
         var lines = ["\(scope) .dt-dock__tile {", "  position: relative;", "  box-sizing: border-box;", "  flex: none;", "  inline-size: \(side);", "  block-size: \(side);", "  padding: 0;", "  border: 0;"]
+        if metrics.magnification != nil { lines.append("  transform-origin: 50% 100%;") }
         lines.append(contentsOf: SurfaceCSS.declarations(for: recipe, resolve: reference, literal: literal).map { "  \($0);" })
         lines.append("}")
+        if let shelfRecipe = theme.surfaces?.recipes[.dockShelf]?[.rest] {
+            shelf = ["\(scope) .dt-dock {", "  display: flex;", "  box-sizing: border-box;", "  align-items: flex-end;", "  gap: \(SurfaceCSS.px(metrics.tileSize / 12));",
+                     "  padding: \(SurfaceCSS.px(metrics.tileSize / 6));"]
+            shelf.append(contentsOf: SurfaceCSS.declarations(for: shelfRecipe, resolve: reference, literal: literal).map { "  \($0);" })
+            shelf.append("}")
+        }
+        lines = shelf + lines
+        if let magnification = metrics.magnification, magnification.isFinite, magnification > 1 {
+            lines += ["\(scope) .dt-dock__tile:hover {", "  transform: scale(\(SurfaceCSS.number(magnification)));", "  z-index: 1;", "}",
+                      "@media (prefers-reduced-motion: no-preference) {", "  \(scope) .dt-dock__tile {", "    transition: transform 0.15s ease-out;", "  }", "}"]
+        }
         if let height = metrics.labelHeight, let label = theme.surfaces?.recipes[.dockLabel]?[.rest] {
             lines += ["\(scope) .dt-dock__label {", "  position: absolute;", "  inset-block-start: \(SurfaceCSS.px(metrics.labelInset));", "  inset-inline: 0;",
                       "  box-sizing: border-box;", "  block-size: \(SurfaceCSS.px(height));", "  overflow: hidden;", "  white-space: nowrap;", "  text-align: center;",

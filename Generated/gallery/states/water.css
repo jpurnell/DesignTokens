@@ -123,3 +123,7 @@
   border-radius: 9999px;
   color: var(--ink);
 }
+[data-theme-name="water"] .dt-dock__tile.dt-force-hover {
+  transform: scale(1.5);
+  z-index: 1;
+}

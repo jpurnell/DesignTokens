@@ -504,6 +504,9 @@ public enum SurfaceRole: String, Sendable, Hashable, Codable, CaseIterable {
     case dockTile
     /// The strip across the top of a dock tile that names it (NeXT's black one with white text).
     case dockLabel
+    /// The bar the dock's tiles stand on (Mac OS X's flat slab in 10.3, its glass shelf later). A theme that has one draws the dock as the bar
+    /// with its tiles in a row on it.
+    case dockShelf
     /// A scroll bar as a whole: what lies behind the arrows and the track (NeXT's outlined grey strip). Authored for a horizontal bar; a
     /// vertical one is its transpose, as are the other scroll roles.
     case scrollBar

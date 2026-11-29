@@ -513,7 +513,7 @@
   </div>
 </div>
 <div><p class="skin-scene__caption">Dock</p>
-  <div class="skin-dock"><button type="button" class="dt-dock__tile"><span class="dt-dock__label">Files</span></button><button type="button" class="dt-dock__tile"><span class="dt-dock__label">Mail</span></button><button type="button" class="dt-dock__tile"><span class="dt-dock__label">Notes</span></button></div>
+  <div class="skin-dock dt-dock"><button type="button" class="dt-dock__tile"><span class="dt-dock__label">Files</span></button><button type="button" class="dt-dock__tile"><span class="dt-dock__label">Mail</span></button><button type="button" class="dt-dock__tile"><span class="dt-dock__label">Notes</span></button></div>
 </div>
 <div class="provenance__wrap"><p class="skin-scene__caption">What this skin is built from, and what it is not</p>
 <ul class="provenance">
@@ -746,6 +746,9 @@
 </div>
   </div>
 </div>
+<div><p class="skin-scene__caption">Dock</p>
+  <div class="skin-dock dt-dock"><button type="button" class="dt-dock__tile"></button><button type="button" class="dt-dock__tile"></button><button type="button" class="dt-dock__tile"></button></div>
+</div>
 <div class="provenance__wrap"><p class="skin-scene__caption">What this skin is built from, and what it is not</p>
 <ul class="provenance">
 <li data-kind="reference"><strong>Built from.</strong> Mac OS X 10.0 (GUIdebook screenshots, 2026-11-17) for the pinstripe and the title bar's line, and a live Mac OS X 10.3 in Infinite Mac for the lights and the states. The emulator ignores a driven pointer, so the 10.3 readings were taken by keyboard.</li>
@@ -759,7 +762,9 @@
 <li data-kind="measured"><strong>Measured.</strong> The scroll bar: 14 pt thick with both arrows together at the foot, the track's shading across its width, and the active and inactive thumb cylinders with their outlines.</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The pressed thumb, the arrows' fill and their original triangle glyphs, the stops between the readings, the horizontal bar, and the thumb's faint pinstripe, which is not drawn.</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The default button's pulse: the blue gel crossfading to a paler gel, a second each way. The gallery shows its two ends as still cells.</li>
-<li data-kind="notMeasured"><strong>Not measured.</strong> The dock is not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu and a sheet.</li>
+<li data-kind="measured"><strong>Measured.</strong> The dock shelf: a flat blue-grey slab with a darker line along its top.</li>
+<li data-kind="chosen"><strong>Chosen, not measured.</strong> The dock's tile size and look, the magnification of a hovered tile, the shelf's padding, and its opacity (translucent in the original, opaque here).</li>
+<li data-kind="notMeasured"><strong>Not measured.</strong> The icons are not yet drawn by this skin (the next slice), and several states were not read from the oracle: the open menu and a sheet.</li>
 </ul></div>
 <div class="matrix__wrap"><p class="skin-scene__caption">Roles by states: a dash is a state this skin does not define for that role</p>
 <table class="matrix" aria-label="Surface roles by component states">
@@ -859,6 +864,22 @@
 <td class="matrix__gap" data-gap="menuSeparator/active">&mdash;</td>
 <td class="matrix__gap" data-gap="menuSeparator/focus">&mdash;</td>
 <td class="matrix__gap" data-gap="menuSeparator/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">dockTile</th>
+<td data-cell="dockTile/rest" data-written="true"><button type="button" class="dt-dock__tile"></button></td>
+<td class="matrix__gap" data-gap="dockTile/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="dockTile/active">&mdash;</td>
+<td class="matrix__gap" data-gap="dockTile/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="dockTile/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">dockShelf</th>
+<td data-cell="dockShelf/rest" data-written="true"><div class="dt-dock"><button type="button" class="dt-dock__tile"></button></div></td>
+<td class="matrix__gap" data-gap="dockShelf/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="dockShelf/active">&mdash;</td>
+<td class="matrix__gap" data-gap="dockShelf/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="dockShelf/disabled">&mdash;</td>
 </tr>
 <tr>
 <th scope="row">scrollTrack</th>

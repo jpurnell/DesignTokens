@@ -12,9 +12,14 @@ public struct DockMetrics: Sendable, Hashable, Codable {
     public var labelHeight: Double?
     /// Space between the tile's top edge and its label strip.
     public var labelInset: Double
+    /// How much a tile grows under the pointer, as a multiple of its size (1.5 is half again), or `nil` for a dock that does not magnify.
+    /// Optional in JSON; absent means `nil`. The web stylesheet scales the tile from its foot, with a transition only for a reader who has not
+    /// asked for reduced motion; a target without animation or transforms ignores it.
+    public var magnification: Double?
 
     /// Creates dock metrics.
-    public init(tileSize: Double, labelHeight: Double? = nil, labelInset: Double = 0) {
+    public init(tileSize: Double, labelHeight: Double? = nil, labelInset: Double = 0, magnification: Double? = nil) {
+        self.magnification = magnification
         self.tileSize = tileSize
         self.labelHeight = labelHeight
         self.labelInset = labelInset
