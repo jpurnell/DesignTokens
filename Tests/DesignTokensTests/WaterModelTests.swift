@@ -229,11 +229,12 @@ struct InsetLayerTests {
         #expect(!css.contains("isolation"))
     }
 
-    @Test("no registered theme writes a pseudo-element or isolation yet")
+    @Test("only Water, the one theme with a gloss, writes a pseudo-element or isolation")
     func registeredThemesUnchanged() throws {
         for theme in Theme.all {
             let css = try ThemeCSSEmitter.emit(theme)
-            #expect(!css.contains("::before") && !css.contains("isolation: isolate"), "\(theme.id)")
+            let glossed = css.contains("::before") || css.contains("isolation: isolate")
+            #expect(glossed == (theme.id == "water"), "\(theme.id)")
         }
     }
 

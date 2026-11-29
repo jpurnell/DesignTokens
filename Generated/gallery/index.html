@@ -737,49 +737,95 @@
 <li data-kind="measured"><strong>Measured.</strong> The pinstripe's four rows, the window's outline and the title bar's foot line, the three lights' five-stop fills and their rims, and an inactive window's lights as one grey disc.</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The window's drop shadow, the desktop colour (Apple's wallpaper is not reproduced), square window corners (10.0 rounds the top two), the lights' hover glyphs, and the chart status colours, the two chart series and the ramps.</li>
 <li data-kind="generalKnowledge"><strong>General knowledge.</strong> Lucida Grande for the interface face, then Lucida Sans Unicode and the system sans; nothing is bundled.</li>
-<li data-kind="notMeasured"><strong>Not measured.</strong> Buttons, fields, selection, menus, scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.</li>
+<li data-kind="measured"><strong>Measured.</strong> The push button at rest, held, disabled and focused (two grey bands with a step at 55% of the height, a #6D6D6D outline, the held blue, the #849CB5 glow), the text field's outline and inner lines, and the list selection blue.</li>
+<li data-kind="chosen"><strong>Chosen, not measured.</strong> The default button's resting blue (10.0's gel; 10.3's was not read) and its gloss, the stop positions between the readings, and the disabled field.</li>
+<li data-kind="notMeasured"><strong>Not measured.</strong> Menus, scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.</li>
 </ul></div>
 <div class="matrix__wrap"><p class="skin-scene__caption">Roles by states: a dash is a state this skin does not define for that role</p>
 <table class="matrix" aria-label="Surface roles by component states">
 <thead><tr>
 <th scope="col">role</th>
 <th scope="col">rest</th>
+<th scope="col">active</th>
+<th scope="col">focus</th>
 <th scope="col">disabled</th>
 </tr></thead>
 <tbody>
 <tr>
 <th scope="row">desktop</th>
 <td data-cell="desktop/rest" data-written="true"><div class="matrix__desktop" data-theme-name="water"><span>desktop</span></div></td>
+<td class="matrix__gap" data-gap="desktop/active">&mdash;</td>
+<td class="matrix__gap" data-gap="desktop/focus">&mdash;</td>
 <td class="matrix__gap" data-gap="desktop/disabled">&mdash;</td>
 </tr>
 <tr>
 <th scope="row">window</th>
 <td data-cell="window/rest" data-written="true"><div class="dt-page">Window</div></td>
+<td class="matrix__gap" data-gap="window/active">&mdash;</td>
+<td class="matrix__gap" data-gap="window/focus">&mdash;</td>
 <td data-cell="window/disabled" data-written="true"><div class="dt-page dt-force-disabled" aria-disabled="true">Window</div></td>
 </tr>
 <tr>
 <th scope="row">panel</th>
 <td data-cell="panel/rest" data-written="true"><div class="dt-card">Panel</div></td>
+<td class="matrix__gap" data-gap="panel/active">&mdash;</td>
+<td class="matrix__gap" data-gap="panel/focus">&mdash;</td>
 <td class="matrix__gap" data-gap="panel/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">button</th>
+<td data-cell="button/rest" data-written="true"><button type="button" class="dt-button">Button</button></td>
+<td data-cell="button/active" data-written="true"><button type="button" class="dt-button dt-force-active">Button</button></td>
+<td data-cell="button/focus" data-written="true"><button type="button" class="dt-button dt-force-focus">Button</button></td>
+<td data-cell="button/disabled" data-written="true"><button type="button" class="dt-button dt-force-disabled" aria-disabled="true">Button</button></td>
+</tr>
+<tr>
+<th scope="row">buttonDefault</th>
+<td data-cell="buttonDefault/rest" data-written="true"><button type="button" class="dt-button dt-button--primary">Default</button></td>
+<td data-cell="buttonDefault/active" data-written="true"><button type="button" class="dt-button dt-button--primary dt-force-active">Default</button></td>
+<td data-cell="buttonDefault/focus" data-written="true"><button type="button" class="dt-button dt-button--primary dt-force-focus">Default</button></td>
+<td data-cell="buttonDefault/disabled" data-written="true"><button type="button" class="dt-button dt-button--primary dt-force-disabled" aria-disabled="true">Default</button></td>
+</tr>
+<tr>
+<th scope="row">field</th>
+<td data-cell="field/rest" data-written="true"><input class="dt-input" value="Field"></td>
+<td class="matrix__gap" data-gap="field/active">&mdash;</td>
+<td data-cell="field/focus" data-written="true"><input class="dt-input dt-force-focus" value="Field"></td>
+<td data-cell="field/disabled" data-written="true"><input class="dt-input dt-force-disabled" value="Field" aria-disabled="true"></td>
+</tr>
+<tr>
+<th scope="row">selection</th>
+<td data-cell="selection/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="selection/active">&mdash;</td>
+<td class="matrix__gap" data-gap="selection/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="selection/disabled">&mdash;</td>
 </tr>
 <tr>
 <th scope="row">titleBar</th>
 <td data-cell="titleBar/rest" data-written="true"><div class="dt-titlebar"><span class="dt-titlebar__stripes"></span><span class="dt-titlebar__title">Title</span><span class="dt-titlebar__stripes"></span></div></td>
+<td class="matrix__gap" data-gap="titleBar/active">&mdash;</td>
+<td class="matrix__gap" data-gap="titleBar/focus">&mdash;</td>
 <td data-cell="titleBar/disabled" data-written="true"><div class="dt-titlebar dt-force-disabled" aria-disabled="true"><span class="dt-titlebar__stripes"></span><span class="dt-titlebar__title">Title</span><span class="dt-titlebar__stripes"></span></div></td>
 </tr>
 <tr>
 <th scope="row">windowBox</th>
 <td data-cell="windowBox/rest" data-written="true"><div class="dt-titlebar"><span class="dt-titlebar__box dt-titlebar__box--close"></span></div></td>
+<td class="matrix__gap" data-gap="windowBox/active">&mdash;</td>
+<td class="matrix__gap" data-gap="windowBox/focus">&mdash;</td>
 <td data-cell="windowBox/disabled" data-written="true"><div class="dt-titlebar" aria-disabled="true"><span class="dt-titlebar__box dt-titlebar__box--close"></span></div></td>
 </tr>
 <tr>
 <th scope="row">windowBoxZoom</th>
 <td data-cell="windowBoxZoom/rest" data-written="true"><div class="dt-titlebar"><span class="dt-titlebar__box dt-titlebar__box--zoom"></span></div></td>
+<td class="matrix__gap" data-gap="windowBoxZoom/active">&mdash;</td>
+<td class="matrix__gap" data-gap="windowBoxZoom/focus">&mdash;</td>
 <td data-cell="windowBoxZoom/disabled" data-written="true"><div class="dt-titlebar" aria-disabled="true"><span class="dt-titlebar__box dt-titlebar__box--zoom"></span></div></td>
 </tr>
 <tr>
 <th scope="row">windowBoxMinimize</th>
 <td data-cell="windowBoxMinimize/rest" data-written="true"><div class="dt-titlebar"><span class="dt-titlebar__box dt-titlebar__box--minimize"></span></div></td>
+<td class="matrix__gap" data-gap="windowBoxMinimize/active">&mdash;</td>
+<td class="matrix__gap" data-gap="windowBoxMinimize/focus">&mdash;</td>
 <td data-cell="windowBoxMinimize/disabled" data-written="true"><div class="dt-titlebar" aria-disabled="true"><span class="dt-titlebar__box dt-titlebar__box--minimize"></span></div></td>
 </tr>
 </tbody>
