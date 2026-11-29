@@ -30,7 +30,7 @@ struct GalleryEmitterTests {
 
     // MARK: The file set
 
-    private static let galleryPaths: [String] = ["gallery/index.html", "gallery/gallery.css", "gallery/gallery.js", "gallery/states/components.css"]
+    private static let galleryPaths: [String] = ["gallery/index.html", "gallery/gallery.css", "gallery/gallery.js", "gallery/refraction-demo.html", "gallery/states/components.css"]
         + Theme.all.filter { $0.surfaces != nil }.map { "gallery/states/\($0.id).css" }
 
     @Test("the gallery is the page, its stylesheet, its script and one forced-state file per skin")
