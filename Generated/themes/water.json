@@ -55,6 +55,12 @@
 
     },
     "extras" : {
+      "arrowGlyph" : {
+        "light" : "#434343"
+      },
+      "arrowLine" : {
+        "light" : "#9E9E9E"
+      },
       "btn0" : {
         "light" : "#F3F3F3"
       },
@@ -196,6 +202,24 @@
       "gelOutline" : {
         "light" : "#0039B3"
       },
+      "groove0" : {
+        "light" : "#B8B8B8"
+      },
+      "groove1" : {
+        "light" : "#D3D3D3"
+      },
+      "groove2" : {
+        "light" : "#EBEBEB"
+      },
+      "groove3" : {
+        "light" : "#FCFCFC"
+      },
+      "groove4" : {
+        "light" : "#EFEFEF"
+      },
+      "grooveLine" : {
+        "light" : "#ABABAB"
+      },
       "lightRimDim" : {
         "light" : "#989898"
       },
@@ -255,6 +279,90 @@
       },
       "selection" : {
         "light" : "#4873D0"
+      },
+      "thumb0" : {
+        "light" : "#80A5DB"
+      },
+      "thumb1" : {
+        "light" : "#A0BFE5"
+      },
+      "thumb2" : {
+        "light" : "#96B9E6"
+      },
+      "thumb3" : {
+        "light" : "#6495E0"
+      },
+      "thumb4" : {
+        "light" : "#76A6EA"
+      },
+      "thumb5" : {
+        "light" : "#99CBFA"
+      },
+      "thumb6" : {
+        "light" : "#B1E5FC"
+      },
+      "thumb7" : {
+        "light" : "#A9D9FB"
+      },
+      "thumbBlue" : {
+        "light" : "#1538AC"
+      },
+      "thumbCapFoot" : {
+        "light" : "#676767"
+      },
+      "thumbCapTop" : {
+        "light" : "#2655B2"
+      },
+      "thumbDark" : {
+        "light" : "#5C5C5C"
+      },
+      "thumbHeld0" : {
+        "light" : "#6E93CB"
+      },
+      "thumbHeld1" : {
+        "light" : "#88A8D3"
+      },
+      "thumbHeld2" : {
+        "light" : "#7FA1D6"
+      },
+      "thumbHeld3" : {
+        "light" : "#4F7FCB"
+      },
+      "thumbHeld4" : {
+        "light" : "#5F8DDB"
+      },
+      "thumbHeld5" : {
+        "light" : "#7FB0E5"
+      },
+      "thumbHeld6" : {
+        "light" : "#98D0EE"
+      },
+      "thumbHeld7" : {
+        "light" : "#90C4EB"
+      },
+      "thumbOff0" : {
+        "light" : "#E1E1E1"
+      },
+      "thumbOff1" : {
+        "light" : "#F6F6F6"
+      },
+      "thumbOff2" : {
+        "light" : "#DADADA"
+      },
+      "thumbOff3" : {
+        "light" : "#E7E7E7"
+      },
+      "thumbOff4" : {
+        "light" : "#EEEEEE"
+      },
+      "thumbOff5" : {
+        "light" : "#F7F7F7"
+      },
+      "thumbOffCap" : {
+        "light" : "#ADADAD"
+      },
+      "thumbOffEdge" : {
+        "light" : "#8C8C8C"
       },
       "zoom0" : {
         "light" : "#90B55F"
@@ -331,6 +439,13 @@
     "warning" : {
       "light" : "#8A5A00"
     }
+  },
+  "scrollBar" : {
+    "arrowLength" : 14,
+    "arrows" : "together",
+    "gap" : 0,
+    "inset" : 0,
+    "thickness" : 14
   },
   "structure" : {
     "labels" : {
@@ -2445,6 +2560,2231 @@
                 "_0" : {
                   "opacity" : 1,
                   "source" : "surface"
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "scrollArrowEnd" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "arrowLine"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "arrowLine"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "arrowLine"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "arrowLine"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn1"
+                      },
+                      "position" : 0.55
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn2"
+                      },
+                      "position" : 0.55
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn3"
+                      },
+                      "position" : 0.7
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn4"
+                      },
+                      "position" : 0.9
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn5"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "pattern" : {
+                "_0" : {
+                  "cells" : [
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    }
+                  ],
+                  "height" : 14,
+                  "smooth" : true,
+                  "width" : 14
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "scrollArrowStart" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "arrowLine"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "arrowLine"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "arrowLine"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "arrowLine"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn1"
+                      },
+                      "position" : 0.55
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn2"
+                      },
+                      "position" : 0.55
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn3"
+                      },
+                      "position" : 0.7
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn4"
+                      },
+                      "position" : 0.9
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "btn5"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "pattern" : {
+                "_0" : {
+                  "cells" : [
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    },
+                    {
+                      "opacity" : 0,
+                      "source" : "arrowGlyph"
+                    }
+                  ],
+                  "height" : 14,
+                  "smooth" : true,
+                  "width" : 14
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "scrollThumb" : {
+        "active" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbDark"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbCapTop"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbBlue"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbCapFoot"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbHeld0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbHeld1"
+                      },
+                      "position" : 0.15
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbHeld2"
+                      },
+                      "position" : 0.3
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbHeld3"
+                      },
+                      "position" : 0.45
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbHeld4"
+                      },
+                      "position" : 0.6
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbHeld5"
+                      },
+                      "position" : 0.8
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbHeld6"
+                      },
+                      "position" : 0.9
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbHeld7"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        },
+        "disabled" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbDark"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbOffCap"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbOffEdge"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbOffEdge"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbOff0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbOff1"
+                      },
+                      "position" : 0.2
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbOff2"
+                      },
+                      "position" : 0.4
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbOff3"
+                      },
+                      "position" : 0.6
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbOff4"
+                      },
+                      "position" : 0.8
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumbOff5"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        },
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbDark"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbCapTop"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbBlue"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "thumbCapFoot"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumb0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumb1"
+                      },
+                      "position" : 0.15
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumb2"
+                      },
+                      "position" : 0.3
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumb3"
+                      },
+                      "position" : 0.45
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumb4"
+                      },
+                      "position" : 0.6
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumb5"
+                      },
+                      "position" : 0.8
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumb6"
+                      },
+                      "position" : 0.9
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "thumb7"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "scrollTrack" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+
+            ],
+            "leading" : [
+
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "grooveLine"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "groove0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "groove1"
+                      },
+                      "position" : 0.3
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "groove2"
+                      },
+                      "position" : 0.55
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "groove3"
+                      },
+                      "position" : 0.8
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "groove4"
+                      },
+                      "position" : 1
+                    }
+                  ]
                 }
               }
             }

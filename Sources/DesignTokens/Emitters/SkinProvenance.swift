@@ -117,7 +117,11 @@ enum SkinProvenance {
              anchor: "**Menu bar (10.3).**"),
         Item(kind: .chosen, text: "The open menu (its translucent white box, outline, shadow and square corners), the row and bar sizes, and the separator: the emulator would not open a menu.",
              anchor: "Slice 4 choices"),
-        Item(kind: .notMeasured, text: "Scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.",
+        Item(kind: .measured, text: "The scroll bar: 14 pt thick with both arrows together at the foot, the track's shading across its width, and the active and inactive thumb cylinders with their outlines.",
+             anchor: "**Geometry.** The bar is about 14 pt wide"),
+        Item(kind: .chosen, text: "The pressed thumb, the arrows' fill and their original triangle glyphs, the stops between the readings, the horizontal bar, and the thumb's faint pinstripe, which is not drawn.",
+             anchor: "Slice 5 choices"),
+        Item(kind: .notMeasured, text: "The dock is not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.",
              anchor: "the Aqua stripe pattern's phase and period"),
     ]
 }

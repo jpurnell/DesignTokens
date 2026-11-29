@@ -111,19 +111,34 @@ extension PatternSpec {
     }
 }
 
+extension GradientSpec {
+    /// The gradient reflected about its diagonal: a line that ran down now runs across. CSS degrees count clockwise from up, so the
+    /// reflection of angle `a` is `270 - a` (180, down, becomes 90, right; 135, along the diagonal, stays). A radial gradient is unchanged.
+    var transposed: GradientSpec {
+        guard kind == .linear else { return self }
+        var turned = self
+        let raw = (270 - angleDegrees).truncatingRemainder(dividingBy: 360)
+        turned.angleDegrees = raw < 0 ? raw + 360 : raw
+        return turned
+    }
+}
+
 extension SurfaceRecipe {
-    /// This recipe reflected about its diagonal: edges and pattern tiles are transposed; a fill is unchanged.
+    /// This recipe reflected about its diagonal: edges, pattern tiles and gradients are transposed; a fill is unchanged.
     var transposed: SurfaceRecipe {
         let layers = layers.map { layer -> SurfaceLayer in
             switch layer {
             case .pattern(let tile): return .pattern(tile.transposed)
+            case .gradient(let spec): return .gradient(spec.transposed)
             case .shadow(var shadow):
                 shadow.shadow = ShadowSpec(colour: shadow.shadow.colour, radius: shadow.shadow.radius, x: shadow.shadow.y, y: shadow.shadow.x)
                 return .shadow(shadow)
             case .inset(let box, let height, let radius, let paint):
                 // the sides swap; a fractional height is left as it is, because the one recipe drawn turned (a scroll bar's) draws no inset
-                return .inset(by: Insets(top: box.leading, leading: box.top, bottom: box.trailing, trailing: box.bottom), height: height, radius: radius, paint: paint)
-            case .fill, .gradient: return layer
+                var turned = paint
+                if case .gradient(let spec) = paint { turned = .gradient(spec.transposed) }
+                return .inset(by: Insets(top: box.leading, leading: box.top, bottom: box.trailing, trailing: box.bottom), height: height, radius: radius, paint: turned)
+            case .fill: return layer
             }
         }
         return SurfaceRecipe(layers: layers, edges: edges?.transposed, radius: radius, backdropBlur: backdropBlur, ink: ink, scale: scale)
