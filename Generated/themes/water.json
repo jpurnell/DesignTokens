@@ -7,6 +7,32 @@
     "kind" : "strict"
   },
   "id" : "water",
+  "menus" : {
+    "arrowInset" : 0,
+    "barHeight" : 22,
+    "barInset" : {
+      "bottom" : 1,
+      "leading" : 0,
+      "top" : 0,
+      "trailing" : 0
+    },
+    "itemHeight" : 19,
+    "itemInset" : {
+      "bottom" : 0,
+      "leading" : 18,
+      "top" : 0,
+      "trailing" : 12
+    },
+    "itemPadding" : 8,
+    "menuInset" : {
+      "bottom" : 4,
+      "leading" : 0,
+      "top" : 4,
+      "trailing" : 0
+    },
+    "menuWidth" : 160,
+    "separatorHeight" : 9
+  },
   "name" : "Water (Mac OS X 10.0)",
   "palette" : {
     "accent" : {
@@ -178,6 +204,27 @@
       },
       "lightRimTopDim" : {
         "light" : "#494949"
+      },
+      "lit0" : {
+        "light" : "#5A98DD"
+      },
+      "lit1" : {
+        "light" : "#265BC5"
+      },
+      "menuBar0" : {
+        "light" : "#FAFAFA"
+      },
+      "menuBar1" : {
+        "light" : "#EAEAEA"
+      },
+      "menuBar2" : {
+        "light" : "#E8E8E8"
+      },
+      "menuLine" : {
+        "light" : "#ACACAC"
+      },
+      "menuRule" : {
+        "light" : "#C8C8C8"
       },
       "minimize0" : {
         "light" : "#D8A95D"
@@ -2012,6 +2059,330 @@
                 "_0" : {
                   "opacity" : 1,
                   "source" : "surface"
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "menu" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "menuLine"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "menuLine"
+                },
+                "width" : 1
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "menuLine"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "menuLine"
+                },
+                "width" : 1
+              }
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 0.96,
+                  "source" : "surface"
+                }
+              }
+            },
+            {
+              "shadow" : {
+                "_0" : {
+                  "inset" : false,
+                  "shadow" : {
+                    "colour" : {
+                      "opacity" : 0.35,
+                      "source" : "ink"
+                    },
+                    "radius" : 10,
+                    "x" : 0,
+                    "y" : 4
+                  },
+                  "spread" : 0
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "menuBar" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "menuLine"
+                },
+                "width" : 1
+              }
+            ],
+            "leading" : [
+
+            ],
+            "top" : [
+
+            ],
+            "trailing" : [
+
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "menuBar0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "menuBar1"
+                      },
+                      "position" : 0.6666666666666666
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "menuBar2"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "menuBarItem" : {
+        "disabled" : {
+          "ink" : {
+            "opacity" : 1,
+            "source" : "muted"
+          },
+          "layers" : [
+
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        },
+        "hover" : {
+          "ink" : {
+            "opacity" : 1,
+            "source" : "surface"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "lit0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "lit1"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "menuItem" : {
+        "disabled" : {
+          "ink" : {
+            "opacity" : 1,
+            "source" : "muted"
+          },
+          "layers" : [
+
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        },
+        "hover" : {
+          "ink" : {
+            "opacity" : 1,
+            "source" : "surface"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "lit0"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "lit1"
+                      },
+                      "position" : 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "menuSeparator" : {
+        "rest" : {
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "gradient" : {
+                "_0" : {
+                  "angleDegrees" : 180,
+                  "kind" : "linear",
+                  "stops" : [
+                    {
+                      "colour" : {
+                        "opacity" : 0,
+                        "source" : "surface"
+                      },
+                      "position" : 0
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 0,
+                        "source" : "surface"
+                      },
+                      "position" : 0.4444444444444444
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "menuRule"
+                      },
+                      "position" : 0.4444444444444444
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "menuRule"
+                      },
+                      "position" : 0.5555555555555556
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 0,
+                        "source" : "surface"
+                      },
+                      "position" : 0.5555555555555556
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 0,
+                        "source" : "surface"
+                      },
+                      "position" : 1
+                    }
+                  ]
                 }
               }
             }

@@ -113,7 +113,11 @@ enum SkinProvenance {
              anchor: "**Push button (Browse, 10.3).**"),
         Item(kind: .chosen, text: "The default button's resting blue (10.0's gel; 10.3's was not read) and its gloss, the stop positions between the readings, and the disabled field.",
              anchor: "Slice 3 choices"),
-        Item(kind: .notMeasured, text: "Menus, scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.",
+        Item(kind: .measured, text: "The menu bar's gradient and foot line, and the sidebar's selection blue that a lit title or row borrows.",
+             anchor: "**Menu bar (10.3).**"),
+        Item(kind: .chosen, text: "The open menu (its translucent white box, outline, shadow and square corners), the row and bar sizes, and the separator: the emulator would not open a menu.",
+             anchor: "Slice 4 choices"),
+        Item(kind: .notMeasured, text: "Scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.",
              anchor: "the Aqua stripe pattern's phase and period"),
     ]
 }
