@@ -38,6 +38,8 @@ public enum GeneratedFormat: String, Sendable, Hashable, CaseIterable {
     case icons
     /// `gallery/index.html`, `gallery/gallery.css` and `gallery/gallery.js`, the skins gallery (``GalleryEmitter``).
     case gallery
+    /// `themes/<id>.glass.swift`, SwiftUI source for a theme that has glass (``GlassEmitter``).
+    case swiftui
 }
 
 /// Why the generator refused its arguments.
@@ -46,7 +48,7 @@ public enum GeneratorError: Error, Sendable, Equatable {
     case unknownTheme(String)
     /// An argument the generator does not know.
     case unknownArgument(String)
-    /// `--format` names no format (the known ones are css, json, tumblr, ansi, slides, components, gtk, icons and gallery).
+    /// `--format` names no format (the known ones are css, json, tumblr, ansi, slides, components, gtk, icons, gallery and swiftui).
     case unknownFormat(String)
     /// A flag that needs a value has none.
     case missingValue(String)
@@ -104,6 +106,9 @@ public enum Generator {
             if let settings = GTKEmitter.settings(theme) {
                 files.append((.gtk, GeneratedFile(path: "themes/\(theme.id).gtk-settings.ini", contents: settings)))
             }
+            if GlassEmitter.hasGlass(theme) {
+                files.append((.swiftui, GeneratedFile(path: "themes/\(theme.id).glass.swift", contents: try GlassEmitter.emit(theme))))
+            }
             for icon in theme.icons?.icons ?? [] {
                 files.append((.icons, GeneratedFile(path: "themes/\(theme.id).icons/\(icon.name).svg", contents: IconEmitter.emit(icon))))
             }
@@ -120,7 +125,7 @@ public enum Generator {
     ///
     /// With no arguments, or only a directory (the form `design-tokens Generated` has always had), every file is
     /// written. `--theme <id>` writes that theme's files only. `--format` (repeatable, or comma-separated) keeps only those kinds of file
-/// (css, json, tumblr, ansi, slides, components, gtk, icons, gallery); with no `--theme` the two default files count as css and json. `list` returns the theme ids and writes nothing.
+/// (css, json, tumblr, ansi, slides, components, gtk, icons, gallery, swiftui); with no `--theme` the two default files count as css and json. `list` returns the theme ids and writes nothing.
     /// Arguments are checked before anything is written, so a refusal leaves the directory alone.
     ///
     /// - Returns: The paths written (relative to the directory), or the theme ids for `list`.

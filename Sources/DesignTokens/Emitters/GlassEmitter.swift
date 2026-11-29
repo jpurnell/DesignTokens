@@ -1,0 +1,160 @@
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
+
+/// Why a theme could not be emitted as glass.
+public enum GlassEmitError: Error, Sendable, Equatable {
+    /// The theme has no recipe that blurs or lifts its backdrop, so there is no glass to emit.
+    case noGlass(String)
+}
+
+/// Writes a glass theme as SwiftUI source (`themes/<id>.glass.swift`).
+///
+/// The web emitter draws glass as a blur, a lift in colour and a tint, and says in the theme's fidelity ledger what that cannot do. SwiftUI has
+/// the real thing: on macOS 26 and later `glassEffect(_:in:)` makes the system draw the material, with its lens and its adaptive tint, so **the
+/// model's blur and tint are not used there**, and the emitted code says so. The model supplies what the system does not: each surface's shape
+/// (capsules, rounded rectangles, a field's concentric corner), the solid colour for a reader who reduces transparency, and the look on an older
+/// system (a thin material and a half-point line). The package targets an earlier macOS than 26, so the emitted code, not the package, carries the
+/// availability check. The source is golden-tested as text; it is not compiled in this package.
+public enum GlassEmitter {
+    /// Whether a theme has glass to emit: a recipe that blurs or lifts its backdrop.
+    public static func hasGlass(_ theme: Theme) -> Bool {
+        glassRecipes(theme).isEmpty == false
+    }
+
+    /// `liquid-glass` as a type name: `LiquidGlass`.
+    public static func typeName(for id: String) -> String {
+        id.split(separator: "-").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined()
+    }
+
+    private static func glassRecipes(_ theme: Theme) -> [(role: SurfaceRole, recipe: SurfaceRecipe)] {
+        SurfaceRole.allCases.compactMap { role in
+            guard let recipe = theme.surfaces?.recipes[role]?[.rest], (recipe.backdropBlur ?? 0) > 0 || recipe.backdropSaturation != nil else { return nil }
+            return (role, recipe)
+        }
+    }
+
+    /// The Swift source for a glass theme.
+    ///
+    /// - Throws: ``GlassEmitError/noGlass(_:)`` for a theme with no glass.
+    public static func emit(_ theme: Theme) throws -> String {
+        try ThemeIdentity.requireValidID(of: theme)
+        let glass = glassRecipes(theme)
+        guard !glass.isEmpty else { throw GlassEmitError.noGlass(theme.id) }
+        let name = typeName(for: theme.id)
+        let surface = "\(name)Surface"
+        // the emitted file imports the UI framework; this target does not, and a test holds it to that, so the name is data here
+        let framework = "SwiftUI"
+        let strongest = glass.compactMap(\.recipe.backdropBlur).max() ?? 0
+
+        func channels(_ value: ColorValue) -> String {
+            "red: \(Double(value.rgb.red)) / 255, green: \(Double(value.rgb.green)) / 255, blue: \(Double(value.rgb.blue)) / 255"
+        }
+        func adaptive(_ reference: ColourReference) -> Adaptive? {
+            ColorRole(rawValue: reference.source).map { theme.palette[$0] } ?? theme.palette.extras[reference.source]
+        }
+        func colour(_ reference: ColourReference, dark: Bool) -> String {
+            guard let adaptive = adaptive(reference) else { return "Color.clear" }
+            let value = dark ? (adaptive.dark ?? adaptive.light) : adaptive.light
+            let opacity = value.alpha * reference.opacity
+            return "Color(.sRGB, \(channels(value)), opacity: \(CSSNumber.string(opacity)))"
+        }
+        func shape(_ recipe: SurfaceRecipe) -> String {
+            switch recipe.radius {
+            case .capsule: return "AnyShape(Capsule())"
+            case .uniform(let value): return "AnyShape(RoundedRectangle(cornerRadius: \(SurfaceCSS.number(value)), style: .continuous))"
+            case .concentric(let inset):
+                // the nearest parent is the panel; its radius less the inset, worked out here because SwiftUI has no custom properties
+                var parent = 0.0
+                if case .uniform(let value)? = theme.surfaces?.recipes[.panel]?[.rest]?.radius { parent = value }
+                return "AnyShape(RoundedRectangle(cornerRadius: \(SurfaceCSS.number(parent)) - \(SurfaceCSS.number(inset)), style: .continuous)) // concentric with the panel"
+            }
+        }
+        func cases(_ body: (SurfaceRole, SurfaceRecipe) -> String) -> String {
+            glass.map { "        case .\($0.role.rawValue): \(body($0.role, $0.recipe))" }.joined(separator: "\n")
+        }
+        let ledger = (theme.fidelityLedger ?? []).map { "//   \($0.status.rawValue): \($0.topic). \($0.note)" }.joined(separator: "\n")
+        let edgeReference = glass.first?.recipe.edges.flatMap { ($0.top + $0.leading + $0.bottom + $0.trailing).first?.colour }
+        let enumCases = glass.map { "    case \($0.role.rawValue)" }.joined(separator: "\n")
+        return """
+        // Generated by design-tokens. Do not edit. Theme: \(theme.id) (\(ThemeIdentity.cssCommentText(theme.name))) | DesignTokens \(DesignTokens.version)
+        //
+        // On macOS 26 and later the system draws the real glass (its lens and its adaptive tint), so this theme's blur and tint are not used there.
+        // What the look cannot claim, from the theme's fidelity ledger:
+        \(ledger)
+        import \(framework)
+
+        /// The glass surfaces of \(theme.name).
+        public enum \(surface): Sendable, CaseIterable {
+        \(enumCases)
+        }
+
+        extension \(surface) {
+            /// Clear glass blurs less than regular glass; the theme gives its nested surfaces the clear style.
+            var isClear: Bool {
+                switch self {
+        \(cases { _, recipe in "return \((recipe.backdropBlur ?? 0) < strongest ? "true" : "false")" })
+                }
+            }
+
+            /// The shape the surface is drawn in.
+            var shape: AnyShape {
+                switch self {
+        \(cases { _, recipe in "return \(shape(recipe))" })
+                }
+            }
+
+            /// The solid colour a reader who reduces transparency gets.
+            func solid(dark: Bool) -> Color {
+                switch self {
+        \(cases { _, recipe in recipe.opaqueFallback.map { "return dark ? \(colour($0, dark: true)) : \(colour($0, dark: false))" } ?? "return Color.clear" })
+                }
+            }
+
+            /// The half-point line round the glass on a system before macOS 26.
+            func edge(dark: Bool) -> Color {
+                dark ? \(edgeReference.map { colour($0, dark: true) } ?? "Color.clear") : \(edgeReference.map { colour($0, dark: false) } ?? "Color.clear")
+            }
+        }
+
+        /// Draws a view on one of the theme's glass surfaces.
+        public struct \(name)Background: ViewModifier {
+            private let surface: \(surface)
+            @Environment(\\.colorScheme) private var colorScheme
+            @Environment(\\.accessibilityReduceTransparency) private var reduceTransparency
+
+            /// Creates the modifier.
+            public init(_ surface: \(surface)) {
+                self.surface = surface
+            }
+
+            public func body(content: Content) -> some View {
+                let shape = surface.shape
+                if reduceTransparency {
+                    content.background(surface.solid(dark: colorScheme == .dark), in: shape)
+                } else if #available(macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *) {
+                    if surface.isClear {
+                        content.glassEffect(.clear, in: shape)
+                    } else {
+                        content.glassEffect(.regular, in: shape)
+                    }
+                } else {
+                    content
+                        .background(.ultraThinMaterial, in: shape)
+                        .overlay(shape.stroke(surface.edge(dark: colorScheme == .dark), lineWidth: 0.5))
+                }
+            }
+        }
+
+        public extension View {
+            /// Draws this view on the theme's glass for `surface`.
+            func \(name.prefix(1).lowercased() + name.dropFirst())Surface(_ surface: \(surface)) -> some View {
+                modifier(\(name)Background(surface))
+            }
+        }
+
+        """
+    }
+}
