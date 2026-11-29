@@ -38,6 +38,7 @@ enum SkinProvenance {
         case "system7": system7
         case "platinum": platinum
         case "openstep": openstep
+        case "water": water
         default: nil
         }
     }
@@ -97,5 +98,18 @@ enum SkinProvenance {
              anchor: "Font **(general knowledge)**: Helvetica."),
         Item(kind: .notMeasured, text: "The dock's icons: they are original drawings in the dock's look, not traced from NeXT's.",
              anchor: "Icons are not measured"),
+    ]
+
+    private static let water: [Item] = [
+        Item(kind: .reference, text: "Mac OS X 10.0 (GUIdebook screenshots, 2026-11-17) for the pinstripe and the title bar's line, and a live Mac OS X 10.3 in Infinite Mac for the lights and the states. The emulator ignores a driven pointer, so the 10.3 readings were taken by keyboard.",
+             anchor: "Read from a running Mac OS X 10.3 on infinitemac.org"),
+        Item(kind: .measured, text: "The pinstripe's four rows, the window's outline and the title bar's foot line, the three lights' five-stop fills and their rims, and an inactive window's lights as one grey disc.",
+             anchor: "Traffic lights: close fill runs"),
+        Item(kind: .chosen, text: "The window's drop shadow, the desktop colour (Apple's wallpaper is not reproduced), square window corners (10.0 rounds the top two), the lights' hover glyphs, and the chart status colours, the two chart series and the ramps.",
+             anchor: "Slice 2 choices"),
+        Item(kind: .generalKnowledge, text: "Lucida Grande for the interface face, then Lucida Sans Unicode and the system sans; nothing is bundled.",
+             anchor: "Font **(general knowledge)**: Lucida Grande."),
+        Item(kind: .notMeasured, text: "Buttons, fields, selection, menus, scroll bars and the dock are not yet drawn by this skin (they arrive in their own slices), and several states were not read from the oracle: the open menu, a sheet, the pulsing default button.",
+             anchor: "the Aqua stripe pattern's phase and period"),
     ]
 }

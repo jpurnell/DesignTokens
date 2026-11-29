@@ -58,11 +58,14 @@ public enum GalleryEmitter {
             "<button type=\"button\" class=\"switch__option\" data-state=\"\($0.0)\" aria-pressed=\"\($0.0 == "rest" ? "true" : "false")\">\($0.1)</button>"
         }.joined(separator: "\n      ")
         let buttons = themes.map { theme in
-            "<button type=\"button\" class=\"switch__option\" data-theme=\"\(theme.id)\" data-appearances=\"\(theme.appearances.rawValue)\" aria-pressed=\"false\">\(escape(ThemeIdentity.displayText(theme.name)))</button>"
+            // a skin whose recipes are drawn at any scale (Water) says so, so the scale note does not tell its reader the skins are drawn for whole scales
+            let free = theme.surfaces?.recipes.values.contains { $0.values.contains { $0.scale == .free } } == true
+            let policy = free ? " data-scale-policy=\"free\"" : ""
+            return "<button type=\"button\" class=\"switch__option\" data-theme=\"\(theme.id)\" data-appearances=\"\(theme.appearances.rawValue)\"\(policy) aria-pressed=\"false\">\(escape(ThemeIdentity.displayText(theme.name)))</button>"
         }.joined(separator: "\n      ")
         let scales = [("1", "1x"), ("1.5", "1.5x"), ("2", "2x"), ("3", "3x")].map { value, label in
             let title = value == "1.5"
-                ? " title=\"A fractional scale: a one-pixel edge lands between device pixels and blurs. This is why the skins are drawn for whole scales.\""
+                ? " title=\"A fractional scale: a one-pixel edge lands between device pixels and blurs. This is why the pixel skins are drawn for whole scales; a free-scale skin such as Water is not affected.\""
                 : ""
             return "<button type=\"button\" class=\"switch__option\" data-scale=\"\(value)\" aria-pressed=\"\(value == "1" ? "true" : "false")\"\(title)>\(label)</button>"
         }.joined(separator: "\n      ")
@@ -158,6 +161,7 @@ public enum GalleryEmitter {
             });
             mark(themeOptions, 'data-theme', id);
             if (typeof describeAppearance === 'function') { describeAppearance(); }
+            if (typeof describeScale === 'function') { describeScale(); }
           }
           function selectState(state) {
             if (!known(stateOptions, 'data-state', state)) { state = 'rest'; }
@@ -179,6 +183,11 @@ public enum GalleryEmitter {
             var whole = Math.abs(factor - Math.round(factor)) < 0.001;
             if (!zoomSupported && current.scale !== '1') {
               scaleNote.textContent = 'This browser has no CSS zoom, so the scale control does nothing here.';
+              return;
+            }
+            var themeButton = document.querySelector('[data-theme="' + current.theme + '"]');
+            if (themeButton && themeButton.getAttribute('data-scale-policy') === 'free' && !whole) {
+              scaleNote.textContent = 'This skin scales freely: its stripes and edges are filtered, so a fractional scale is a smooth zoom, not a blur.';
               return;
             }
             scaleNote.textContent = current.scale === '1' && whole && (window.devicePixelRatio || 1) === 1 ? '' :
