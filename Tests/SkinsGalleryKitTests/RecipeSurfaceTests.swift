@@ -28,6 +28,57 @@ struct RecipeSurfaceTests {
 
     private func near(_ value: Double, _ wanted: Double, _ tolerance: Double = 3) -> Bool { abs(value - wanted) <= tolerance }
 
+    // MARK: Mitred corners (Platinum bevels)
+
+    private func bevel(top: [EdgeStep], leading: [EdgeStep], radius: Double = 0, stacking: EdgeStacking? = nil) -> SurfaceRecipe {
+        SurfaceRecipe(layers: [.fill(ColourReference(source: "background"))], edges: Edges(top: top, leading: leading, bottom: [], trailing: [], stacking: stacking),
+                      radius: .uniform(radius), backdropBlur: nil, ink: ColourReference(source: "ink"), scale: .integer)
+    }
+
+    private func steps(_ name: String, _ width: Double) -> [EdgeStep] { [EdgeStep(literal: ColourReference(source: name), width)] }
+
+    @Test("where a black top edge meets a white leading edge, the corner is split on the diagonal, not owned by one side")
+    func mitre() throws {
+        let rep = try draw(bevel(top: steps("ink", 4), leading: steps("surface", 4)), theme: .platinum, size: CGSize(width: 20, height: 20))
+        #expect(try level(rep, 10, 1) < 10, "the top edge is black")
+        #expect(try level(rep, 1, 10) > 245, "the leading edge is white")
+        #expect(try level(rep, 3, 0) < 10, "above the diagonal is the top edge's")
+        #expect(try level(rep, 0, 3) > 245, "below the diagonal is the leading edge's, not painted over by the top edge")
+    }
+
+    @Test("a rounded corner's edge stripes follow it, so no stripe sticks out past the curve")
+    func roundedBevel() throws {
+        let rep = try draw(bevel(top: steps("ink", 1), leading: steps("ink", 1), radius: 6), theme: .platinum, size: CGSize(width: 30, height: 30))
+        #expect(try near(level(rep, 15, 0), 0, 8), "the top row is the edge")
+        let corner = try #require(rep.colorAt(x: 0, y: 0))
+        #expect(corner.alphaComponent < 0.05, "the very corner is clipped away")
+        let arc = try #require(rep.colorAt(x: 1, y: 2))
+        #expect(arc.alphaComponent > 0.5 && arc.redComponent < 0.5, "the curve carries the edge: the pixel the arc crosses is dark")
+        #expect(try level(rep, 5, 5) > 200, "inside the curve is the fill")
+    }
+
+    @Test("OPENSTEP's bottom and trailing stripes still own the corners they meet")
+    func stackingOwnership() throws {
+        let recipe = SurfaceRecipe(layers: [.fill(ColourReference(source: "background"))],
+                                   edges: Edges(top: steps("surface", 3), leading: steps("surface", 3), bottom: steps("ink", 3), trailing: steps("ink", 3), stacking: .bottomTrailingFirst),
+                                   radius: .uniform(0), backdropBlur: nil, ink: ColourReference(source: "ink"), scale: .integer)
+        let rep = try draw(recipe, theme: .platinum, size: CGSize(width: 20, height: 20))
+        #expect(try level(rep, 18, 1) < 10, "the dark trailing edge owns the top-right corner")
+    }
+
+    @Test("an outer drop shadow falls outside the surface only: it adds nothing to the pixels inside, edge stripes included")
+    func shadowStaysOutside() throws {
+        let plain = bevel(top: steps("surface", 1), leading: steps("surface", 1))
+        var shadowed = plain
+        shadowed.layers.append(.shadow(ShadowLayer(shadow: ShadowSpec(colour: ColourReference(source: "ink"), radius: 0, x: 2, y: 2), spread: 0)))
+        let size = CGSize(width: 24, height: 24)
+        let a = try draw(plain, theme: .platinum, size: size)
+        let b = try draw(shadowed, theme: .platinum, size: size)
+        for (x, y) in [(10, 1), (1, 10), (10, 10), (2, 2), (20, 20)] {
+            #expect(try near(level(a, x, y), level(b, x, y), 1), "pixel \(x),\(y) is the same with and without the shadow")
+        }
+    }
+
     // MARK: Water push button (10.3)
 
     @Test("a Water button has a #6D6D6D outline on its top row and a hard step in its fill at 55% of the height")
