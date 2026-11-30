@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **The SwiftUI skins gallery app** (`swift run skins-gallery`, macOS 14+; new targets `SkinsGalleryKit` and `skins-gallery`). *Glass compare* draws a panel, a capsule button and a field twice over a backdrop: the real system material (`glassEffect` on macOS 26+, a thin material before) beside the model's recipe drawn in SwiftUI (blurred and lifted backdrop, tint, edge line), in light or dark, with the fidelity ledger below. Backdrops: nine greys, a colour field, a detailed checker-and-stripes one, and **a picture you choose** (read from where it is, kept in memory only, never copied or remembered). A theme inspector shows any registered theme's palette and ledger. Core additions, pure and tested on any platform: `GlassSpec` (a glass role resolved to tint, blur, lift, edge, corner and solid fallback for one appearance) and `GalleryBackdrop.greys` (shared with the web gallery, with a test that the page draws exactly those). "Ours" has no lens, like the web version; the app says so. Proposal: `project/plans/proposals/2026-11-29_SkinsGalleryApp.md`.
+
 ## [0.19.0] - 2026-11-29
 
 Two new skins: **Water** (the Mac OS X 10.0 look in the 10.3 refinement, light only, free scale) and **Liquid Glass** (macOS 27, light and dark), plus the model additions they need. Every addition is optional and absent from the JSON when unused, so the existing themes' generated files are byte-identical. Nothing in the real macOS menu bar, Dock or window chrome was measured; what is chosen, approximated or untested is labelled in `project/docs/technical/SkinMeasurements.md` and in each theme's provenance and fidelity ledger.
