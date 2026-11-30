@@ -38,8 +38,9 @@ public struct ThemeInspector: View {
                     Picker("Appearance", selection: $dark) { Text("Light").tag(false); Text("Dark").tag(true) }.pickerStyle(.segmented).frame(maxWidth: 160)
                 }
             }
-            Text("Every role and state, drawn from the recipes. A pulse does not animate here and a shadow's spread is not drawn; translucent surfaces blur the backdrop behind them.")
+            Text("Every role and state, drawn from the recipes. A pulsing surface breathes (not with reduced motion); a shadow's spread is not drawn; translucent surfaces blur the backdrop behind them.")
                 .foregroundStyle(.secondary)
+            dock
             ForEach(roles, id: \.rawValue) { role in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(role.rawValue).bold()
@@ -56,6 +57,18 @@ public struct ThemeInspector: View {
         }
     }
 
+    @ViewBuilder
+    private var dock: some View {
+        if theme.dock != nil, theme.icons?.icons.isEmpty == false {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Dock").bold()
+                ScrollView(.horizontal) { DockView(theme: theme).padding(.vertical, 4) }
+                Text(theme.dock?.magnification == nil ? "Each tile is a generic original icon." : "Hover a tile: it grows from its foot by the theme's magnification. Each tile is a generic original icon.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
     private func cell(_ recipe: SurfaceRecipe, role: SurfaceRole, state: ComponentState) -> some View {
         let size = RecipeSurface.defaultSize(for: role)
         let pad: CGFloat = 20
@@ -63,7 +76,7 @@ public struct ThemeInspector: View {
         return VStack(alignment: .leading, spacing: 2) {
             ZStack(alignment: .topLeading) {
                 BackdropView(backdrop).frame(width: stage.width, height: stage.height).clipped()
-                RecipeSurface(recipe: recipe, theme: theme, dark: dark, size: size,
+                PulsingSurface(recipe: recipe, theme: theme, dark: dark, size: size,
                               backdrop: RecipeBackdrop(kind: backdrop, stage: stage, origin: CGPoint(x: pad, y: pad)),
                               label: size.height >= 18 && size.width >= 60 ? role.rawValue : nil)
                     .offset(x: pad, y: pad)

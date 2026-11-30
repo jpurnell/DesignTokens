@@ -36,8 +36,8 @@ struct SkinColours {
 }
 
 /// One recipe of a theme drawn in SwiftUI: its layers (flat colours, gradients, repeating patterns, shadows, the gloss inset), its per-side
-/// edge stripes, its corner, and, for glass, the backdrop blurred, lifted and tinted. A pulse is not animated here, and a shadow's spread is
-/// not drawn.
+/// edge stripes, its corner, and, for glass, the backdrop blurred, lifted and tinted. This view is still: a pulse is shown at the phase it is
+/// given (``PulsingSurface`` animates it), and a shadow's spread is not drawn.
 @available(macOS 14.0, *)
 public struct RecipeSurface: View {
     let recipe: SurfaceRecipe
@@ -46,16 +46,27 @@ public struct RecipeSurface: View {
     let size: CGSize
     let backdrop: RecipeBackdrop?
     let label: String?
+    let pulsePhase: Double
 
     /// Creates a surface of `size` for `recipe`; `backdrop` is what a translucent recipe blurs (without it a translucent recipe draws its
     /// opaque fallback, as a reader who reduces transparency would see).
-    public init(recipe: SurfaceRecipe, theme: Theme, dark: Bool, size: CGSize, backdrop: RecipeBackdrop? = nil, label: String? = nil) {
+    /// `pulsePhase` is how far a pulsing recipe has faded to its alternate gradient, 0 (the recipe as it is) to 1 (the peak); a recipe with no
+    /// pulse ignores it.
+    public init(recipe: SurfaceRecipe, theme: Theme, dark: Bool, size: CGSize, backdrop: RecipeBackdrop? = nil, label: String? = nil, pulsePhase: Double = 0) {
         self.recipe = recipe
         self.theme = theme
         self.dark = dark
         self.size = size
         self.backdrop = backdrop
         self.label = label
+        self.pulsePhase = pulsePhase.isFinite ? min(1, max(0, pulsePhase)) : 0
+    }
+
+    /// How far a pulse has faded to its peak `time` seconds in: 0 at the start, 1 one `period` later, 0 again after two, smoothly (a cosine
+    /// ease, as a CSS alternating ease-in-out), repeating. An invalid time or period is 0.
+    public static func pulsePhase(at time: Double, period: Double) -> Double {
+        guard time.isFinite, period.isFinite, time >= 0, period > 0 else { return 0 }
+        return 0.5 - 0.5 * cos(Double.pi * time / period)
     }
 
     /// A sensible size to show a role at.
@@ -151,10 +162,14 @@ public struct RecipeSurface: View {
     }
 
     @ViewBuilder
-    private func layerView(_ layer: SurfaceLayer, outline: AnyInsettableShape) -> some View {
+    private func layerView(_ layer: SurfaceLayer, index: Int, outline: AnyInsettableShape) -> some View {
         switch layer {
         case .fill(let reference): colours.color(reference)
-        case .gradient(let spec): gradient(spec, in: size)
+        case .gradient(let spec):
+            ZStack {
+                gradient(spec, in: size)
+                if let pulse = recipe.pulse, pulse.layer == index, pulsePhase > 0 { gradient(pulse.alternate, in: size).opacity(pulsePhase) }
+            }
         case .pattern(let spec): pattern(spec)
         case .shadow(let shadow): if shadow.inset { insetShadow(shadow, shape: outline) }
         case .inset(let by, let height, let radius, let paint):
@@ -294,7 +309,7 @@ public struct RecipeSurface: View {
                     colours.color(fallback)
                 }
             }
-            ForEach(Array(recipe.layers.enumerated()), id: \.offset) { _, layer in layerView(layer, outline: outline) }
+            ForEach(Array(recipe.layers.enumerated()), id: \.offset) { index, layer in layerView(layer, index: index, outline: outline) }
             if let edgeSet = recipe.edges { edges(edgeSet, outline: outline) }
             if let label {
                 Text(label).font(.system(size: 12)).foregroundStyle(colours.color(recipe.ink))
@@ -320,5 +335,40 @@ struct AnyInsettableShape: InsettableShape {
 
     func path(in rect: CGRect) -> Path { pathIn(rect) }
     func inset(by amount: CGFloat) -> AnyInsettableShape { insetter(amount) }
+}
+
+/// A ``RecipeSurface`` that breathes: a recipe with a pulse fades to its alternate gradient and back over twice the pulse's period, forever. A
+/// recipe with no pulse, or a reader who has asked for reduced motion, gets the still surface.
+@available(macOS 14.0, *)
+public struct PulsingSurface: View {
+    let recipe: SurfaceRecipe
+    let theme: Theme
+    let dark: Bool
+    let size: CGSize
+    let backdrop: RecipeBackdrop?
+    let label: String?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// Creates the surface; the parameters are those of ``RecipeSurface``.
+    public init(recipe: SurfaceRecipe, theme: Theme, dark: Bool, size: CGSize, backdrop: RecipeBackdrop? = nil, label: String? = nil) {
+        self.recipe = recipe
+        self.theme = theme
+        self.dark = dark
+        self.size = size
+        self.backdrop = backdrop
+        self.label = label
+    }
+
+    /// The view's content.
+    public var body: some View {
+        if let pulse = recipe.pulse, !reduceMotion {
+            TimelineView(.animation) { timeline in
+                RecipeSurface(recipe: recipe, theme: theme, dark: dark, size: size, backdrop: backdrop, label: label,
+                              pulsePhase: RecipeSurface.pulsePhase(at: timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2 * max(pulse.period, 0.001)), period: pulse.period))
+            }
+        } else {
+            RecipeSurface(recipe: recipe, theme: theme, dark: dark, size: size, backdrop: backdrop, label: label)
+        }
+    }
 }
 #endif
