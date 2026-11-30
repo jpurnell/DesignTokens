@@ -312,7 +312,7 @@ public struct RecipeSurface: View {
             ForEach(Array(recipe.layers.enumerated()), id: \.offset) { index, layer in layerView(layer, index: index, outline: outline) }
             if let edgeSet = recipe.edges { edges(edgeSet, outline: outline) }
             if let label {
-                Text(label).font(.system(size: 12)).foregroundStyle(colours.color(recipe.ink))
+                Text(label).font(ThemeFont.font(for: theme.structure.type.label)).foregroundStyle(colours.color(recipe.ink))
                     .frame(width: size.width, height: size.height)
             }
         }
