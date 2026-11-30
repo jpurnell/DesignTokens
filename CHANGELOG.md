@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- **Gallery app layout:** the window opens at 1180 x 780, the sidebar is no longer clipped (the minimum size moved from the split view to its detail pane), and the System and Ours scenes stack when the pane is too narrow for both (they ran off the right edge).
+
 ## [0.20.0] - 2026-11-29
 
 ### Added
