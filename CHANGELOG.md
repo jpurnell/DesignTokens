@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-11-30
+
 ### Added
 - **The gallery app animates the pulse and magnifies the dock.** `PulsingSurface` fades a pulsing recipe (Water's default button) between its gel and the peak gel and back (`RecipeSurface.pulsePhase(at:period:)`, a cosine ease over twice the recipe's period; `RecipeSurface` takes a `pulsePhase` and draws the crossfade), and shows it still for a reader who has asked for reduced motion. `DockView` draws a theme's dock from its `DockMetrics`: the shelf, a tile for each icon (`IconView` draws the icon's SVG), and the hovered tile grown by the theme's magnification from its foot, the same numbers the web stylesheet uses (shelf padding a sixth of a tile, a gap of a twelfth, 0.15 s ease-out), with a label strip for OPENSTEP. Theme pages show the dock above the roles. Tests: the pulse curve, the peak colour (Water's #B1E1FF gel band at 85%) and the crossfade half way, a recipe with no pulse unchanged, the dock's closed-form size (six 48 pt tiles are 324 by 64 with 24 pt of headroom), a hovered tile rising above the shelf (seen to fail with the scale removed), and every icon of Water and OPENSTEP drawing. Not drawn: a shadow's spread; the dock magnifies only the hovered tile, as the web does, not its neighbours.
 
@@ -765,7 +767,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.21.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.22.0...HEAD
+[0.22.0]: https://github.com/jpurnell/DesignTokens/compare/0.21.0...0.22.0
 [0.21.0]: https://github.com/jpurnell/DesignTokens/compare/0.20.0...0.21.0
 [0.20.0]: https://github.com/jpurnell/DesignTokens/compare/0.19.0...0.20.0
 [0.19.0]: https://github.com/jpurnell/DesignTokens/compare/0.18.0...0.19.0
