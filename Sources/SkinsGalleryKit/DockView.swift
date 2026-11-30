@@ -62,7 +62,7 @@ public struct DockView: View {
             if let height = metrics.labelHeight, let label {
                 RecipeSurface(recipe: label, theme: theme, dark: false, size: CGSize(width: side, height: CGFloat(height)), backdrop: nil)
                     .overlay {
-                        Text(icon.name).font(.system(size: max(6, CGFloat(height) - 3))).lineLimit(1).minimumScaleFactor(0.6)
+                        Text(icon.name).font(ThemeFont.font(for: theme.structure.type.label, size: max(6, height - 3))).lineLimit(1).minimumScaleFactor(0.6)
                             .foregroundStyle(SkinColours(theme: theme, dark: false).color(label.ink))
                     }
                     .offset(y: CGFloat(metrics.labelInset))

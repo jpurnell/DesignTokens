@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- **Gallery app: titles are set in the theme's own face.** A surface's title and a dock label were drawn in the system font at 12 pt whatever the theme. `ThemeFont` now resolves the theme's `structure.type.label` chain the way the web stylesheet's font stack does: the first named face that is installed (Lucida Grande for Water, Charcoal for Platinum, Chicago for System 7, Helvetica for OPENSTEP), then the next, then the system's, at the role's own size and weight. Nothing is bundled. Tests: the chain resolution with the installed check injected, the system families, that Water names Lucida Grande first, and that a Water title's ink is as wide as the same words in Lucida Grande and not as wide as in the system font (seen to fail with the system font put back).
+
 ## [0.22.0] - 2026-11-30
 
 ### Added
