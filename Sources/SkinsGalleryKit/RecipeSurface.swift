@@ -191,22 +191,93 @@ public struct RecipeSurface: View {
                     outline.inset(by: stripe.1).strokeBorder(stripe.0, lineWidth: stripe.2)
                 }
             }
-        } else {
+        } else if edges.stacking == .bottomTrailingFirst {
+            // a stripe is a box shadow and the first listed is on top, so the bottom and trailing sides own the corners they meet
             ZStack(alignment: .topLeading) {
                 ForEach(Array(edgeStripes(edges.leading).enumerated()), id: \.offset) { _, s in
                     s.0.frame(width: s.2, height: size.height).offset(x: s.1)
                 }
-                ForEach(Array(edgeStripes(edges.trailing).enumerated()), id: \.offset) { _, s in
-                    s.0.frame(width: s.2, height: size.height).offset(x: size.width - s.1 - s.2)
-                }
                 ForEach(Array(edgeStripes(edges.top).enumerated()), id: \.offset) { _, s in
                     s.0.frame(width: size.width, height: s.2).offset(y: s.1)
+                }
+                ForEach(Array(edgeStripes(edges.trailing).enumerated()), id: \.offset) { _, s in
+                    s.0.frame(width: s.2, height: size.height).offset(x: size.width - s.1 - s.2)
                 }
                 ForEach(Array(edgeStripes(edges.bottom).enumerated()), id: \.offset) { _, s in
                     s.0.frame(width: size.width, height: s.2).offset(y: size.height - s.1 - s.2)
                 }
             }
+        } else {
+            mitredEdges(edges)
         }
+    }
+
+    /// The corner radius as a number of points for this size.
+    private var cornerValue: Double {
+        switch recipe.radius {
+        case .capsule: min(size.width, size.height) / 2
+        case .uniform(let value): value
+        case .concentric(let inset): max(0, parentRadius - inset)
+        }
+    }
+
+    /// The running total of a side's stripe widths, one entry per level boundary; a side with fewer stripes than `levels` stops growing.
+    private func cumulative(_ steps: [EdgeStep], levels: Int) -> [Double] {
+        var totals = [0.0]
+        for level in 0..<levels { totals.append(totals[level] + (level < steps.count ? steps[level].width : 0)) }
+        return totals
+    }
+
+    /// Edges whose sides differ, each side owning the wedge between the diagonals from the outer corners to the inner ones (a mitre), the
+    /// stripes following a rounded corner. Deeper levels are filled first so a corner pixel takes the shallower of the two sides' stripes.
+    private func mitredEdges(_ edges: Edges) -> some View {
+        let levels = max(edges.top.count, edges.leading.count, edges.bottom.count, edges.trailing.count)
+        let top = cumulative(edges.top, levels: levels), lead = cumulative(edges.leading, levels: levels)
+        let bottom = cumulative(edges.bottom, levels: levels), trail = cumulative(edges.trailing, levels: levels)
+        let width = size.width, height = size.height, radius = cornerValue
+        let (tT, tL, tB, tR) = (top[levels], lead[levels], bottom[levels], trail[levels])
+        func polygon(_ points: [CGPoint]) -> Path {
+            var path = Path()
+            path.addLines(points)
+            path.closeSubpath()
+            return path
+        }
+        // each mitre runs from a corner through the inner corner and on past it, far enough to cover a rounded corner but never beyond the middle
+        func along(_ corner: CGPoint, _ dx: Double, _ dy: Double) -> CGPoint {
+            let longest = max(abs(dx), abs(dy))
+            guard longest > 0 else { return corner }
+            var reach = (radius + abs(dx) + abs(dy) + 2) / longest
+            if dx != 0 { reach = min(reach, width / 2 / abs(dx)) }
+            if dy != 0 { reach = min(reach, height / 2 / abs(dy)) }
+            reach = max(reach, 1)
+            return CGPoint(x: corner.x + dx * reach, y: corner.y + dy * reach)
+        }
+        let topLeft = CGPoint(x: 0, y: 0), topRight = CGPoint(x: width, y: 0), bottomRight = CGPoint(x: width, y: height), bottomLeft = CGPoint(x: 0, y: height)
+        let inTL = along(topLeft, tL, tT), inTR = along(topRight, -tR, tT), inBR = along(bottomRight, -tR, -tB), inBL = along(bottomLeft, tL, -tB)
+        let sides: [(steps: [EdgeStep], wedge: Path)] = [
+            (edges.top, polygon([topLeft, topRight, inTR, inTL])),
+            (edges.leading, polygon([topLeft, inTL, inBL, bottomLeft])),
+            (edges.bottom, polygon([bottomLeft, bottomRight, inBR, inBL])),
+            (edges.trailing, polygon([topRight, bottomRight, inBR, inTR])),
+        ]
+        func box(_ level: Int) -> Path {
+            let rect = CGRect(x: lead[level], y: top[level], width: max(0, width - lead[level] - trail[level]), height: max(0, height - top[level] - bottom[level]))
+            let inset = min(lead[level], top[level], bottom[level], trail[level])
+            return Path(roundedRect: rect, cornerRadius: max(0, radius - inset), style: .continuous)
+        }
+        return Canvas { context, _ in
+            for level in stride(from: levels - 1, through: 0, by: -1) {
+                var ring = box(level)
+                ring.addPath(box(level + 1))
+                for side in sides where level < side.steps.count {
+                    context.drawLayer { layer in
+                        layer.clip(to: side.wedge)
+                        layer.fill(ring, with: .color(colours.color(side.steps[level].colour)), style: FillStyle(eoFill: true))
+                    }
+                }
+            }
+        }
+        .frame(width: width, height: height)
     }
 
     /// The view's content.
@@ -232,6 +303,7 @@ public struct RecipeSurface: View {
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .clipShape(outline)
+        .compositingGroup()
         .shadow(color: outer.first.map { colours.color($0.colour) } ?? .clear, radius: outer.first?.radius ?? 0, x: outer.first?.x ?? 0, y: outer.first?.y ?? 0)
     }
 }
