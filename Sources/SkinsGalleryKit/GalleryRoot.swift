@@ -27,12 +27,15 @@ public struct GalleryRoot: View {
             }
             .navigationSplitViewColumnWidth(min: 200, ideal: 240)
         } detail: {
-            switch page {
-            case .theme(let id): if let theme = Theme.named(id) { ThemeInspector(theme: theme) }
-            default: GlassCompareView()
+            Group {
+                switch page {
+                case .theme(let id): if let theme = Theme.named(id) { ThemeInspector(theme: theme) }
+                default: GlassCompareView()
+                }
             }
+            // sized here, not on the split view, which clips its own sidebar when the root is given a minimum
+            .frame(minWidth: 520, minHeight: 480)
         }
-        .frame(minWidth: 900, minHeight: 600)
     }
 }
 
@@ -51,6 +54,15 @@ public struct GlassCompareView: View {
 
     /// The view's content.
 
+    private var systemScene: some View {
+        VStack(alignment: .leading) { Text("System (the real material)").font(.headline); GlassScene(side: .system, backdrop: backdrop) }
+    }
+
+    private var oursScene: some View {
+        VStack(alignment: .leading) { Text("Ours (the model's recipe)").font(.headline); GlassScene(side: .ours, backdrop: backdrop) }
+    }
+
+    /// The view's content.
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -66,9 +78,9 @@ public struct GlassCompareView: View {
                     Picker("Appearance", selection: $dark) { Text("Light").tag(false); Text("Dark").tag(true) }
                         .pickerStyle(.segmented).frame(maxWidth: 180)
                 }
-                HStack(alignment: .top, spacing: 24) {
-                    VStack(alignment: .leading) { Text("System (the real material)").font(.headline); GlassScene(side: .system, backdrop: backdrop) }
-                    VStack(alignment: .leading) { Text("Ours (the model's recipe)").font(.headline); GlassScene(side: .ours, backdrop: backdrop) }
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: 24) { systemScene; oursScene }
+                    VStack(alignment: .leading, spacing: 24) { systemScene; oursScene }
                 }
                 .environment(\.colorScheme, dark ? .dark : .light)
                 if let problem { Text(problem).foregroundStyle(.red) }

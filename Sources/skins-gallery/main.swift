@@ -8,7 +8,7 @@ import SwiftUI
 if #available(macOS 14.0, *) {
     @MainActor
     struct SkinsGalleryApp: App {
-        var body: some Scene { WindowGroup("Skins gallery") { GalleryRoot() } }
+        var body: some Scene { WindowGroup("Skins gallery") { GalleryRoot() }.defaultSize(width: 1180, height: 780) }
     }
     MainActor.assumeIsolated {
         NSApplication.shared.setActivationPolicy(.regular)
