@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-11-29
+
 ### Added
 - **The SwiftUI skins gallery app** (`swift run skins-gallery`, macOS 14+; new targets `SkinsGalleryKit` and `skins-gallery`). *Glass compare* draws a panel, a capsule button and a field twice over a backdrop: the real system material (`glassEffect` on macOS 26+, a thin material before) beside the model's recipe drawn in SwiftUI (blurred and lifted backdrop, tint, edge line), in light or dark, with the fidelity ledger below. Backdrops: nine greys, a colour field, a detailed checker-and-stripes one, and **a picture you choose** (read from where it is, kept in memory only, never copied or remembered). A theme inspector shows any registered theme's palette and ledger. Core additions, pure and tested on any platform: `GlassSpec` (a glass role resolved to tint, blur, lift, edge, corner and solid fallback for one appearance) and `GalleryBackdrop.greys` (shared with the web gallery, with a test that the page draws exactly those). "Ours" has no lens, like the web version; the app says so. Proposal: `project/plans/proposals/2026-11-29_SkinsGalleryApp.md`.
 
@@ -752,6 +754,7 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
 [Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.18.0...HEAD
+[0.20.0]: https://github.com/jpurnell/DesignTokens/compare/0.19.0...0.20.0
 [0.19.0]: https://github.com/jpurnell/DesignTokens/compare/0.18.0...0.19.0
 [0.18.0]: https://github.com/jpurnell/DesignTokens/compare/0.17.0...0.18.0
 [0.17.0]: https://github.com/jpurnell/DesignTokens/compare/0.16.2...0.17.0
