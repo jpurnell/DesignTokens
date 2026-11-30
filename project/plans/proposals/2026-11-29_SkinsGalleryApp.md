@@ -32,3 +32,7 @@ Strict TDD. `GlassSpecTests`: expected numbers are the Phase 0 fits in `SkinMeas
 
 ## Addendum, 2026-11-29: the recipe renderer
 The owner saw that the theme pages showed only colours and asked for the elements. `RecipeSurface` (in `SkinsGalleryKit`) draws any `SurfaceRecipe` in SwiftUI, and each theme's page now shows every role and state over a chosen backdrop. Limits: no pulse animation, no shadow spread, whole-pixel edges are as drawn at the display's scale. A pixel-level test per feature against the measured numbers is in `RecipeSurfaceTests`.
+
+## Addendum, 2026-11-30: the pulse and the dock
+Owner's look at the running app (Platinum's corners, the per-stripe shadow) is fixed and released in 0.21.0. Then `PulsingSurface` (the pulse breathes between the gel and its peak, still under reduced motion) and `DockView` (shelf, icons drawn from their SVG, the hovered tile magnified from its foot by the theme's number). Limits: no shadow spread; only the hovered tile magnifies (the web's behaviour, not the real Dock's neighbour falloff); the dock's icon size inside a framed OPENSTEP tile and its label size are chosen, not measured.
+

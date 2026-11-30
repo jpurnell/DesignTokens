@@ -79,6 +79,53 @@ struct RecipeSurfaceTests {
         }
     }
 
+    // MARK: Pulse (the default button breathes between its gel and the peak gel)
+
+    private func rgb(_ rep: NSBitmapImageRep, _ x: Int, _ y: Int) throws -> [Double] {
+        let c = try #require(rep.colorAt(x: x, y: y))
+        return [Double(c.redComponent) * 255, Double(c.greenComponent) * 255, Double(c.blueComponent) * 255]
+    }
+
+    @Test("the pulse runs from 0 up to 1 over one period and back to 0 over the next, smoothly, and repeats")
+    func pulseCurve() {
+        #expect(abs(RecipeSurface.pulsePhase(at: 0, period: 1)) < 1e-12)
+        #expect(abs(RecipeSurface.pulsePhase(at: 0.5, period: 1) - 0.5) < 1e-12)
+        #expect(abs(RecipeSurface.pulsePhase(at: 1, period: 1) - 1) < 1e-12)
+        #expect(abs(RecipeSurface.pulsePhase(at: 2, period: 1)) < 1e-12)
+        #expect(abs(RecipeSurface.pulsePhase(at: 3, period: 1) - 1) < 1e-12)
+        #expect(abs(RecipeSurface.pulsePhase(at: 0.75, period: 1.5) - 0.5) < 1e-12)
+        #expect(abs(RecipeSurface.pulsePhase(at: 5, period: 0)) < 1e-12)
+        #expect(abs(RecipeSurface.pulsePhase(at: .nan, period: 1)) < 1e-12)
+        #expect(abs(RecipeSurface.pulsePhase(at: -1, period: 1)) < 1e-12)
+    }
+
+    @Test("Water's default button at the peak is the #B1E1FF gel band at 85%, at rest it is not, and half way it is half way")
+    func pulseColours() throws {
+        let recipe = try recipe(.water, .buttonDefault)
+        let size = CGSize(width: 100, height: 44)
+        func sample(_ phase: Double) throws -> [Double] {
+            let view = RecipeSurface(recipe: recipe, theme: .water, dark: false, size: size, backdrop: nil, pulsePhase: phase)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            return try rgb(NSBitmapImageRep(cgImage: try #require(renderer.cgImage)), 50, 37)
+        }
+        let still = try sample(0), half = try sample(0.5), peak = try sample(1)
+        #expect(zip(peak, [0xB1, 0xE1, 0xFF].map(Double.init)).allSatisfy { abs($0 - $1) <= 3 }, "peak \(peak)")
+        #expect(zip(still, peak).contains { abs($0 - $1) > 8 }, "the still gel \(still) differs from the peak \(peak)")
+        #expect(zip(half, zip(still, peak)).allSatisfy { abs($0 - ($1.0 + $1.1) / 2) <= 3 }, "half way \(half) between \(still) and \(peak)")
+    }
+
+    @Test("a recipe with no pulse draws the same whatever phase it is given")
+    func noPulse() throws {
+        let recipe = try recipe(.water, .button)
+        let a = try draw(recipe, size: CGSize(width: 100, height: 44))
+        let view = RecipeSurface(recipe: recipe, theme: .water, dark: false, size: CGSize(width: 100, height: 44), backdrop: nil, pulsePhase: 1)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let b = NSBitmapImageRep(cgImage: try #require(renderer.cgImage))
+        for y in stride(from: 2, to: 42, by: 5) { #expect(try near(level(a, 50, y), level(b, 50, y), 0.5), "row \(y)") }
+    }
+
     // MARK: Water push button (10.3)
 
     @Test("a Water button has a #6D6D6D outline on its top row and a hard step in its fill at 55% of the height")
