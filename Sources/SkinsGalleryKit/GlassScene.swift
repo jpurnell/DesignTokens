@@ -71,7 +71,6 @@ public struct GlassScene: View {
     }
 
     /// The view's content.
-
     public var body: some View {
         ZStack {
             BackdropView(backdrop).frame(width: Self.stage.width, height: Self.stage.height).clipped()

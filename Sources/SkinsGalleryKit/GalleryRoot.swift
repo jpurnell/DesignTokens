@@ -18,7 +18,6 @@ public struct GalleryRoot: View {
     public init() {}
 
     /// The view's content.
-
     public var body: some View {
         NavigationSplitView {
             List(selection: $page) {
@@ -53,7 +52,6 @@ public struct GlassCompareView: View {
     private var ledger: [FidelityEntry] { Theme.liquidGlass.fidelityLedger ?? [] }
 
     /// The view's content.
-
     private var systemScene: some View {
         VStack(alignment: .leading) { Text("System (the real material)").font(.headline); GlassScene(side: .system, backdrop: backdrop) }
     }

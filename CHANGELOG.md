@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **The gallery app draws every theme's surfaces.** New `RecipeSurface` turns a `SurfaceRecipe` into SwiftUI: flat fills, linear and radial gradients (the CSS angle convention), repeating pixel patterns (Water's pinstripe), outer and inset shadows (the glass rim), the gloss inset, per-side edge stripes outside in (an outline that follows a capsule's curve when the stripes match all round), corners (uniform, capsule, concentric), and, for glass, the backdrop blurred and lifted with the tint over it (the opaque fallback when no backdrop is given). Each theme's page in the app now shows every role in every state over a backdrop you pick, light or dark, above its palette. Not drawn: a pulse's animation and a shadow's spread. Tests (`RecipeSurfaceTests`) read pixels against Water's measured numbers (the #6D6D6D outline, the hard step at 55%, the pinstripe rows, the field's inner lines, the gloss compared with the same recipe without it) and the glass arithmetic (0.33*218 + 0.67*128 = 158); a break of the gradient direction and of the stripe offsets were each caught.
+
 ### Fixed
 - **Gallery app layout:** the window opens at 1180 x 780, the sidebar is no longer clipped (the minimum size moved from the split view to its detail pane), and the System and Ours scenes stack when the pane is too narrow for both (they ran off the right edge).
 

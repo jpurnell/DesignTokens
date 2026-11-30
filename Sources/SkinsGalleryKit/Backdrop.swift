@@ -23,7 +23,6 @@ public struct BackdropView: View {
     public init(_ kind: GlassBackdropKind) { self.kind = kind }
 
     /// The view's content.
-
     public var body: some View {
         switch kind {
         case .grey(let level):
