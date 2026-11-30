@@ -29,3 +29,6 @@ Strict TDD. `GlassSpecTests`: expected numbers are the Phase 0 fits in `SkinMeas
 
 ## Honest limits to state in the app
 "Ours" is the web recipe in SwiftUI, so it has no lens either; the real glass bends the backdrop at its rim and "Ours" does not. That difference is the point of the side-by-side, and the app says so.
+
+## Addendum, 2026-11-29: the recipe renderer
+The owner saw that the theme pages showed only colours and asked for the elements. `RecipeSurface` (in `SkinsGalleryKit`) draws any `SurfaceRecipe` in SwiftUI, and each theme's page now shows every role and state over a chosen backdrop. Limits: no pulse animation, no shadow spread, whole-pixel edges are as drawn at the display's scale. A pixel-level test per feature against the measured numbers is in `RecipeSurfaceTests`.

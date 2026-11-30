@@ -1,0 +1,142 @@
+#if canImport(SwiftUI) && canImport(AppKit)
+import AppKit
+import SwiftUI
+import Testing
+@testable import DesignTokens
+@testable import SkinsGalleryKit
+
+/// Expected values are the numbers written in `project/docs/technical/SkinMeasurements.md` for Water (a Mac OS X 10.3 push button, the 10.0
+/// pinstripe, the 10.3 field) and the glass fits, not what the renderer draws.
+@MainActor
+@Suite("RecipeSurface: a theme's recipes drawn in SwiftUI")
+struct RecipeSurfaceTests {
+    private func recipe(_ theme: Theme, _ role: SurfaceRole, _ state: ComponentState = .rest) throws -> SurfaceRecipe {
+        try #require(theme.surfaces?.recipes[role]?[state], "no \(role.rawValue) \(state.rawValue)")
+    }
+
+    private func draw(_ recipe: SurfaceRecipe, theme: Theme = .water, size: CGSize, dark: Bool = false, backdrop: RecipeBackdrop? = nil) throws -> NSBitmapImageRep {
+        let view = RecipeSurface(recipe: recipe, theme: theme, dark: dark, size: size, backdrop: backdrop)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        return NSBitmapImageRep(cgImage: try #require(renderer.cgImage, "no image"))
+    }
+
+    /// Red channel as stored, 0 to 255 (the surfaces under test are grey).
+    private func level(_ rep: NSBitmapImageRep, _ x: Int, _ y: Int) throws -> Double {
+        Double(try #require(rep.colorAt(x: x, y: y), "no pixel").redComponent) * 255
+    }
+
+    private func near(_ value: Double, _ wanted: Double, _ tolerance: Double = 3) -> Bool { abs(value - wanted) <= tolerance }
+
+    // MARK: Water push button (10.3)
+
+    @Test("a Water button has a #6D6D6D outline on its top row and a hard step in its fill at 55% of the height")
+    func button() throws {
+        let rep = try draw(recipe(.water, .button), size: CGSize(width: 100, height: 44))
+        #expect(try near(level(rep, 50, 0), 0x6D))
+        let above = try level(rep, 50, 22)
+        let below = try level(rep, 50, 26)
+        #expect(above - below > 10, "above the step \(above), below \(below)")
+        #expect(above > 225 && above < 245)
+    }
+
+    @Test("a held button is blue where the rest button is grey")
+    func pressed() throws {
+        let rest = try draw(recipe(.water, .button), size: CGSize(width: 100, height: 44))
+        let held = try draw(recipe(.water, .button, .active), size: CGSize(width: 100, height: 44))
+        let r = try #require(rest.colorAt(x: 50, y: 30))
+        let h = try #require(held.colorAt(x: 50, y: 30))
+        #expect(abs(r.redComponent - r.blueComponent) < 0.02, "rest is grey")
+        #expect(h.blueComponent - h.redComponent > 0.1, "held is blue")
+    }
+
+    @Test("the default button's gloss changes the top half and leaves the bottom half as it is without it")
+    func gloss() throws {
+        let with = try recipe(.water, .buttonDefault)
+        var without = with
+        without.layers = with.layers.filter { if case .inset = $0 { return false } else { return true } }
+        let size = CGSize(width: 100, height: 44)
+        let a = try draw(with, size: size)
+        let b = try draw(without, size: size)
+        #expect(try abs(level(a, 50, 8) - level(b, 50, 8)) > 8, "the gloss lightens the top half")
+        #expect(try near(level(a, 50, 36), level(b, 50, 36), 1), "the lower half is the same")
+    }
+
+    // MARK: Water window pinstripe (10.0)
+
+    @Test("the window's pinstripe repeats #F1F1F1 #FFFFFF #F1F1F1 #EAEAEA down the rows, inside a #7E7E7E outline")
+    func pinstripe() throws {
+        let rep = try draw(recipe(.water, .window, .rest), size: CGSize(width: 120, height: 60))
+        #expect(try near(level(rep, 60, 0), 0x7E))
+        #expect(try near(level(rep, 60, 9), 0xFF, 2), "row 9 is the second row of its tile")
+        #expect(try near(level(rep, 60, 11), 0xEA, 2), "row 11 is the fourth")
+        #expect(try near(level(rep, 60, 10), 0xF1, 2))
+    }
+
+    // MARK: Water field (10.3)
+
+    @Test("a field's top is #7C7C7C then #C3C3C3, and its foot #7C7C7C then #DDDDDD")
+    func field() throws {
+        let rep = try draw(recipe(.water, .field), size: CGSize(width: 120, height: 22))
+        #expect(try near(level(rep, 60, 0), 0x7C) && near(level(rep, 60, 1), 0xC3))
+        #expect(try near(level(rep, 60, 21), 0x7C) && near(level(rep, 60, 20), 0xDD))
+    }
+
+    @Test("three stripes all round run outside in: rows 0, 1 and 2 are the first, second and third, and the fill shows from row 3")
+    func stripesOutsideIn() throws {
+        let water = Theme.water
+        let stripes = try [("#000000", 1.0), ("#808080", 1.0), ("#FFFFFF", 1.0)].map { hexValue, width -> EdgeStep in
+            let name = "stripe" + hexValue.dropFirst()
+            return try EdgeStep(colour: ColourReference(source: name), width: width)
+        }
+        var theme = water
+        for (hexValue, _) in [("#000000", 1.0), ("#808080", 1.0), ("#FFFFFF", 1.0)] {
+            let value = try #require(ColorValue(hex: hexValue))
+            theme.palette.extras["stripe" + hexValue.dropFirst()] = Adaptive(light: value)
+        }
+        let edges = Edges(top: stripes, leading: stripes, bottom: stripes, trailing: stripes)
+        let flat = SurfaceRecipe(layers: [.fill(ColourReference(source: "stripe000000"))], edges: edges, radius: .uniform(0), backdropBlur: nil,
+                                 ink: ColourReference(source: "stripe000000"), scale: .free)
+        let rep = try draw(flat, theme: theme, size: CGSize(width: 40, height: 40))
+        #expect(try near(level(rep, 20, 0), 0, 1) && near(level(rep, 20, 1), 0x80, 1) && near(level(rep, 20, 2), 0xFF, 1))
+        #expect(try near(level(rep, 0, 20), 0, 1) && near(level(rep, 1, 20), 0x80, 1) && near(level(rep, 2, 20), 0xFF, 1))
+        #expect(try near(level(rep, 20, 39), 0, 1) && near(level(rep, 20, 38), 0x80, 1))
+        #expect(try near(level(rep, 20, 20), 0, 1), "the fill is the black stripe000000")
+    }
+
+    // MARK: Glass
+
+    @Test("liquid glass's field over a flat 128 reads 0.33*218 + 0.67*128 = 158 inside, and its backdrop outside is untouched")
+    func glassField() throws {
+        let stage = CGSize(width: 200, height: 100)
+        let at = CGPoint(x: 40, y: 20)
+        let size = CGSize(width: 120, height: 44)
+        let theme = Theme.liquidGlass
+        let glass = try recipe(theme, .field)
+        let view = ZStack(alignment: .topLeading) {
+            BackdropView(.grey(128)).frame(width: stage.width, height: stage.height)
+            RecipeSurface(recipe: glass, theme: theme, dark: false, size: size, backdrop: RecipeBackdrop(kind: .grey(128), stage: stage, origin: at)).offset(x: at.x, y: at.y)
+        }.frame(width: stage.width, height: stage.height)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let rep = NSBitmapImageRep(cgImage: try #require(renderer.cgImage))
+        #expect(try near(level(rep, 100, 40), 0.33 * 218 + 0.67 * 128, 3))
+        #expect(try near(level(rep, 5, 5), 128, 1))
+    }
+
+    // MARK: Every recipe
+
+    @Test("every recipe of every registered theme draws at its size without trapping")
+    func everything() throws {
+        for theme in Theme.all {
+            for (role, states) in theme.surfaces?.recipes ?? [:] {
+                for (state, recipe) in states {
+                    let size = RecipeSurface.defaultSize(for: role)
+                    let rep = try draw(recipe, theme: theme, size: size)
+                    #expect(rep.pixelsWide == Int(size.width) && rep.pixelsHigh == Int(size.height), Comment(rawValue: "\(theme.id) \(role.rawValue) \(state.rawValue)"))
+                }
+            }
+        }
+    }
+}
+#endif
