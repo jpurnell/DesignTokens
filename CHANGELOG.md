@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-11-29
+
+Two new skins: **Water** (the Mac OS X 10.0 look in the 10.3 refinement, light only, free scale) and **Liquid Glass** (macOS 27, light and dark), plus the model additions they need. Every addition is optional and absent from the JSON when unused, so the existing themes' generated files are byte-identical. Nothing in the real macOS menu bar, Dock or window chrome was measured; what is chosen, approximated or untested is labelled in `docs/SkinMeasurements.md` and in each theme's provenance and fidelity ledger.
+
 ### Added
 - **Liquid Glass, slice 5: the SwiftUI `GlassEmitter`** (`--format swiftui`, `themes/liquid-glass.glass.swift`). On macOS 26 and later the emitted code asks the system for the real glass (`glassEffect(.regular` or `.clear`), so the model's blur and tint are not used there (the file says so); the model supplies each surface's shape (capsules, rounded rectangles, a field's concentric corner), the solid fallback for reduced transparency in both appearances, and the look on an older system (a thin material and a half-point line). The availability check is in the emitted code, not the package. The fidelity ledger is carried into the file as comments. The source type-checks against the macOS 27 SDK (checked by hand with `swiftc -typecheck`, not in this package). New `GeneratedFormat.swiftui`, `GlassEmitter`, `GlassEmitError`.
 - **Liquid Glass, slice 4: the refraction demo** (`gallery/refraction-demo.html`, linked from the gallery): the theme's glass beside the same glass with an SVG displacement lens as its backdrop filter, over the detailed backdrop, labelled an experiment for Chromium and outside the theme's stylesheet; it reports what the spike found (Chrome bends the stripes near the rim; Firefox 161 headless drew no backdrop filter at all, inconclusive; Safari Technology Preview could not be tested because its driver would not start a session).
@@ -745,6 +749,7 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
 [Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.18.0...HEAD
+[0.19.0]: https://github.com/jpurnell/DesignTokens/compare/0.18.0...0.19.0
 [0.18.0]: https://github.com/jpurnell/DesignTokens/compare/0.17.0...0.18.0
 [0.17.0]: https://github.com/jpurnell/DesignTokens/compare/0.16.2...0.17.0
 [0.16.2]: https://github.com/jpurnell/DesignTokens/compare/0.16.1...0.16.2
