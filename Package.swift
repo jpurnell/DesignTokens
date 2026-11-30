@@ -77,6 +77,29 @@ let package = Package(
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],
         ),
+        // The views of the SwiftUI skins gallery app. Empty where SwiftUI and AppKit are unavailable.
+        .target(
+            name: "SkinsGalleryKit",
+            dependencies: ["DesignTokens"],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+            ],
+        ),
+        // The app: `swift run skins-gallery` opens a window that sets the real system glass beside the model's.
+        .executableTarget(
+            name: "skins-gallery",
+            dependencies: ["DesignTokens", "SkinsGalleryKit"],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+            ],
+        ),
+        .testTarget(
+            name: "SkinsGalleryKitTests",
+            dependencies: ["SkinsGalleryKit", "DesignTokens"],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+            ],
+        ),
         .testTarget(
             name: "DesignTokensTests",
             dependencies: [
