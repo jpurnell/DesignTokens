@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-11-30
+
 ### Added
 - **Gallery app: an outer shadow is drawn with its spread, offset and blur, and every outer shadow in the stack.** `RecipeSurface` drew only the first outer shadow and ignored its spread, so the focus rings of System 7, Platinum, OPENSTEP and Water (a zero-blur shadow spread 2 pt, or Water's 3 pt glow spread 1) and Platinum's spread -1 window edges were not shown. Each outer shadow is now the outline grown by the spread, moved, blurred and cut away under the surface (so a translucent surface shows nothing through it), listed first on top as in CSS. Tests: a 2 pt spread is a solid 2 pt ring and clear at 3 pt, a -1 pt spread shifted 2 pt right shows exactly one column past the right edge and none past the left (both seen to fail with the spread ignored).
 
@@ -773,7 +775,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.22.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.23.0...HEAD
+[0.23.0]: https://github.com/jpurnell/DesignTokens/compare/0.22.0...0.23.0
 [0.22.0]: https://github.com/jpurnell/DesignTokens/compare/0.21.0...0.22.0
 [0.21.0]: https://github.com/jpurnell/DesignTokens/compare/0.20.0...0.21.0
 [0.20.0]: https://github.com/jpurnell/DesignTokens/compare/0.19.0...0.20.0
