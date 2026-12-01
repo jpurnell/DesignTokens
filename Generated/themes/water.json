@@ -90,7 +90,7 @@
       "trailing" : 0
     },
     "menuWidth" : 160,
-    "separatorHeight" : 9
+    "separatorHeight" : 12
   },
   "name" : "Water (Mac OS X 10.0)",
   "palette" : {
@@ -346,7 +346,25 @@
         "light" : "#ACACAC"
       },
       "menuRule" : {
-        "light" : "#C8C8C8"
+        "light" : "#CDD0D2"
+      },
+      "menuRuleLight" : {
+        "light" : "#EEF0F2"
+      },
+      "menuStripeA" : {
+        "light" : "#EAEDEF"
+      },
+      "menuStripeB" : {
+        "light" : "#E9ECEF"
+      },
+      "menuStripeC" : {
+        "light" : "#E5E8EB"
+      },
+      "menuStripeD" : {
+        "light" : "#E6E9EB"
+      },
+      "menuTopLine" : {
+        "light" : "#838383"
       },
       "minimize0" : {
         "light" : "#D8A95D"
@@ -2436,40 +2454,22 @@
         "rest" : {
           "edges" : {
             "bottom" : [
-              {
-                "colour" : {
-                  "opacity" : 1,
-                  "source" : "menuLine"
-                },
-                "width" : 1
-              }
+
             ],
             "leading" : [
-              {
-                "colour" : {
-                  "opacity" : 1,
-                  "source" : "menuLine"
-                },
-                "width" : 1
-              }
+
             ],
             "top" : [
               {
                 "colour" : {
                   "opacity" : 1,
-                  "source" : "menuLine"
+                  "source" : "menuTopLine"
                 },
                 "width" : 1
               }
             ],
             "trailing" : [
-              {
-                "colour" : {
-                  "opacity" : 1,
-                  "source" : "menuLine"
-                },
-                "width" : 1
-              }
+
             ]
           },
           "ink" : {
@@ -2480,8 +2480,35 @@
             {
               "fill" : {
                 "_0" : {
-                  "opacity" : 0.96,
-                  "source" : "surface"
+                  "opacity" : 1,
+                  "source" : "menuStripeA"
+                }
+              }
+            },
+            {
+              "pattern" : {
+                "_0" : {
+                  "cells" : [
+                    {
+                      "opacity" : 1,
+                      "source" : "menuStripeA"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "menuStripeB"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "menuStripeC"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "menuStripeD"
+                    }
+                  ],
+                  "height" : 4,
+                  "smooth" : true,
+                  "width" : 1
                 }
               }
             },
@@ -2491,12 +2518,12 @@
                   "inset" : false,
                   "shadow" : {
                     "colour" : {
-                      "opacity" : 0.35,
+                      "opacity" : 0.74,
                       "source" : "ink"
                     },
-                    "radius" : 10,
+                    "radius" : 14,
                     "x" : 0,
-                    "y" : 4
+                    "y" : 8
                   },
                   "spread" : 0
                 }
@@ -2713,28 +2740,42 @@
                         "opacity" : 0,
                         "source" : "surface"
                       },
-                      "position" : 0.4444444444444444
+                      "position" : 0.4166666666666667
                     },
                     {
                       "colour" : {
                         "opacity" : 1,
                         "source" : "menuRule"
                       },
-                      "position" : 0.4444444444444444
+                      "position" : 0.4166666666666667
                     },
                     {
                       "colour" : {
                         "opacity" : 1,
                         "source" : "menuRule"
                       },
-                      "position" : 0.5555555555555556
+                      "position" : 0.5
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "menuRuleLight"
+                      },
+                      "position" : 0.5
+                    },
+                    {
+                      "colour" : {
+                        "opacity" : 1,
+                        "source" : "menuRuleLight"
+                      },
+                      "position" : 0.5833333333333334
                     },
                     {
                       "colour" : {
                         "opacity" : 0,
                         "source" : "surface"
                       },
-                      "position" : 0.5555555555555556
+                      "position" : 0.5833333333333334
                     },
                     {
                       "colour" : {

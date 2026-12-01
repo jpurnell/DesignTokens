@@ -36,11 +36,12 @@ public extension Theme {
     }
 
     /// The menus: the bar is 22 px with a 1 px foot line; a row is 19 px with 18 px before its text for a check mark and 12 px after; a
-    /// separator row is 9 px. The bar's height is chosen from the 10.3 menu bar's proportions; the open menu was not read (see the slice 4 choices).
+    /// separator row is 12 px. The bar's 22 px and the open menu's rows, separator and padding were read from a 2x screenshot of a live 10.3 Finder
+    /// menu (2026-12-01).
     private static var waterMenus: MenuMetrics {
         MenuMetrics(barHeight: 22, barInset: Insets(top: 0, leading: 0, bottom: 1, trailing: 0), itemHeight: 19, itemPadding: 8, menuWidth: 160,
                     menuInset: Insets(top: 4, leading: 0, bottom: 4, trailing: 0), itemInset: Insets(top: 0, leading: 18, bottom: 0, trailing: 12),
-                    separatorHeight: 9)
+                    separatorHeight: 12)
     }
 
     /// The title bar of a 10.0 or 10.3 window: 22 px high, the lights 14 px across and 6 px apart, the first 8 px in (read from a live 10.3
@@ -91,7 +92,7 @@ public extension Theme {
         }
         let lines: [String: UInt32] = [
             "btnOutline": 0x6D6D6D, "dockSlab": 0x7582A3, "dockTopLine": 0x1B3068, "menuLine": 0xACACAC, "grooveLine": 0xABABAB, "thumbBlue": 0x1538AC, "thumbDark": 0x5C5C5C, "thumbCapTop": 0x2655B2,
-            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xC8C8C8, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
+            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xCDD0D2, "menuRuleLight": 0xEEF0F2, "menuTopLine": 0x838383, "menuStripeA": 0xEAEDEF, "menuStripeB": 0xE9ECEF, "menuStripeC": 0xE5E8EB, "menuStripeD": 0xE6E9EB, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
             "fieldOutline": 0x7C7C7C, "fieldInner": 0xC3C3C3, "fieldFoot": 0xDDDDDD,
         ]
         for (name, value) in lines { extras[name] = B.adaptive(value) }
@@ -173,21 +174,27 @@ public extension Theme {
         let fieldSide = [step("fieldOutline"), step("fieldInner")]
         let fieldEdges = Edges(top: fieldSide, leading: fieldSide, bottom: [step("fieldOutline"), step("fieldFoot")], trailing: fieldSide)
         let fieldRest = SurfaceRecipe(layers: [.fill(ref("surface"))], edges: fieldEdges, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
-        // Menus. The bar and the lit row are read from 10.3 (the bar's gradient; the sidebar's selection blue, which a lit row borrows); the open
-        // menu's white box, its outline and shadow and the separator are chosen.
+        // Menus. The bar, the lit row and the open menu are read from 10.3: the bar's gradient, the sidebar's selection blue (a lit row borrows
+        // it), and (2026-12-01, a 2x screenshot of the Finder menu) the open menu's four-row blue-grey pinstripe, its one top line with no outline
+        // on the other sides, and its separator. The menu's shadow is a fit to the three sides that show (black, 0.74 peak, 8 down, 14 blur), not a
+        // reading.
         func gradientRecipe(_ name: String, _ positions: [Double], edges: Edges? = nil, ink: String = "ink") -> SurfaceRecipe {
             SurfaceRecipe(layers: [gel(name, positions)], edges: edges, radius: .uniform(0), backdropBlur: nil, ink: ref(ink), scale: .free)
         }
         let barFoot = Edges(top: [], leading: [], bottom: [step("menuLine")], trailing: [])
         let litRow = gradientRecipe("lit", [0, 1], ink: "surface")
         let dimRow = SurfaceRecipe(layers: [], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("muted"), scale: .free)
-        let menuShadow = ShadowLayer(shadow: ShadowSpec(colour: ColourReference(source: "ink", opacity: 0.35), radius: 10, x: 0, y: 4))
-        let menuBox = SurfaceRecipe(layers: [.fill(ColourReference(source: "surface", opacity: 0.96)), .shadow(menuShadow)], edges: ring("menuLine"),
+        let menuShadow = ShadowLayer(shadow: ShadowSpec(colour: ColourReference(source: "ink", opacity: 0.74), radius: 14, x: 0, y: 8))
+        let menuStripe = PatternSpec(literal: 1, 4, [ref("menuStripeA"), ref("menuStripeB"), ref("menuStripeC"), ref("menuStripeD")], smooth: true)
+        let menuBox = SurfaceRecipe(layers: [.fill(ref("menuStripeA")), .pattern(menuStripe), .shadow(menuShadow)],
+                                    edges: Edges(top: [step("menuTopLine")], leading: [], bottom: [], trailing: []),
                                     radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
-        // one pixel of a nine-pixel row, in the middle, over nothing
+        // a twelve-pixel row over nothing: a dark line at pixel 5 and a light line under it at pixel 6
         let clear = ColourReference(source: "surface", opacity: 0)
         let rule = ref("menuRule")
-        let ruleStops: [(ColourReference, Double)] = [(clear, 0), (clear, 4.0 / 9), (rule, 4.0 / 9), (rule, 5.0 / 9), (clear, 5.0 / 9), (clear, 1)]
+        let ruleLight = ref("menuRuleLight")
+        let ruleStops: [(ColourReference, Double)] = [(clear, 0), (clear, 5.0 / 12), (rule, 5.0 / 12), (rule, 6.0 / 12), (ruleLight, 6.0 / 12), (ruleLight, 7.0 / 12),
+                                                      (clear, 7.0 / 12), (clear, 1)]
         let separator = SurfaceRecipe(layers: [.gradient(GradientSpec(literalAngle: 180, ruleStops.map { GradientStop(colour: $0.0, position: $0.1) }))],
                                       edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
         // The scroll bar, written for a horizontal bar and turned for a vertical one. 10.3's vertical bar shades across its width, so here the

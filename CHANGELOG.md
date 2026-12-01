@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **Water's open menu is now read from Mac OS X 10.3, not chosen.** From the owner's 2x screenshots of the 10.3 Finder menu: the box is an opaque four-row blue-grey pinstripe (`#EAEDEF #E9ECEF #E5E8EB #E6E9EB`), not a translucent white one; it has a single `#838383` line along its top and no outline on the other three sides (it had a `#ACACAC` ring); a separator row is 12 px (it was 9) with a `#CDD0D2` line at pixel 5 and a `#EEF0F2` line under it (it was one `#C8C8C8` line); and its shadow is black at a 0.74 peak, 8 px down with a 14 px blur (it was 0.35, 4 px, 10 px), a fit to the three sides that show, labelled as a fit. The 19 px rows, 4 px of padding and 22 px bar were confirmed. The horizontal scroll bar was read too and agrees with the recipe (the outline and groove values exactly, the thumb bands within about nine levels), so it is unchanged. `SkinMeasurements.md` has the readings and what was not reconciled (the menu's text inset, 18 in the model against about 21 in this menu; its width, which follows its widest row); the gallery's provenance panel moves the open menu from chosen to measured and keeps the shadow, width and inset as chosen. Tests pin the new numbers (`WaterMenuTests`). Not read: a sheet, the pressed thumb, the Preferences window's controls, the window's drop shadow.
+
 ## [0.23.0] - 2026-11-30
 
 ### Added
