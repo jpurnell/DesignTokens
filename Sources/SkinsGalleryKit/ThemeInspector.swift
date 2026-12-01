@@ -78,7 +78,7 @@ public struct ThemeInspector: View {
                 BackdropView(backdrop).frame(width: stage.width, height: stage.height).clipped()
                 PulsingSurface(recipe: recipe, theme: theme, dark: dark, size: size,
                               backdrop: RecipeBackdrop(kind: backdrop, stage: stage, origin: CGPoint(x: pad, y: pad)),
-                              label: size.height >= 18 && size.width >= 60 ? role.rawValue : nil)
+                              label: size.height >= 18 && size.width >= 60 ? RecipeSurface.sampleTitle(for: role) : nil)
                     .offset(x: pad, y: pad)
             }
             .frame(width: stage.width, height: stage.height)

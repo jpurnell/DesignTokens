@@ -128,6 +128,15 @@ struct RecipeSurfaceTests {
         return [Double(c.redComponent) * 255, Double(c.greenComponent) * 255, Double(c.blueComponent) * 255]
     }
 
+    @Test("a button shows a real title (Cancel, Done for the default) and a field none; other roles keep their name only where they are large enough")
+    func sampleTitles() {
+        #expect(RecipeSurface.sampleTitle(for: .button) == "Cancel")
+        #expect(RecipeSurface.sampleTitle(for: .buttonDefault) == "Done")
+        #expect(RecipeSurface.sampleTitle(for: .field) == nil)
+        #expect(RecipeSurface.sampleTitle(for: .window) == "window")
+        #expect(RecipeSurface.sampleTitle(for: .scrollThumb) == nil)
+    }
+
     @Test("the pulse runs from 0 up to 1 over one period and back to 0 over the next, smoothly, and repeats")
     func pulseCurve() {
         #expect(abs(RecipeSurface.pulsePhase(at: 0, period: 1)) < 1e-12)
