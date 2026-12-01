@@ -37,7 +37,7 @@ struct SkinColours {
 
 /// One recipe of a theme drawn in SwiftUI: its layers (flat colours, gradients, repeating patterns, shadows, the gloss inset), its per-side
 /// edge stripes, its corner, and, for glass, the backdrop blurred, lifted and tinted. This view is still: a pulse is shown at the phase it is
-/// given (``PulsingSurface`` animates it), and a shadow's spread is not drawn.
+/// given (``PulsingSurface`` animates it), and an outer shadow is drawn with its spread, offset and blur.
 @available(macOS 14.0, *)
 public struct RecipeSurface: View {
     let recipe: SurfaceRecipe
@@ -298,7 +298,7 @@ public struct RecipeSurface: View {
     /// The view's content.
     public var body: some View {
         let outline = shape(for: nil)
-        let outer = recipe.layers.compactMap { layer -> ShadowSpec? in if case .shadow(let s) = layer, !s.inset { return s.shadow } else { return nil } }
+        let outer = recipe.layers.compactMap { layer -> ShadowLayer? in if case .shadow(let s) = layer, !s.inset { return s } else { return nil } }
         ZStack(alignment: .topLeading) {
             if recipe.backdropBlur != nil {
                 if let backdrop {
@@ -319,7 +319,23 @@ public struct RecipeSurface: View {
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .clipShape(outline)
         .compositingGroup()
-        .shadow(color: outer.first.map { colours.color($0.colour) } ?? .clear, radius: outer.first?.radius ?? 0, x: outer.first?.x ?? 0, y: outer.first?.y ?? 0)
+        .background(alignment: .topLeading) {
+            ZStack(alignment: .topLeading) {
+                // the first listed shadow is on top, as in CSS, so draw the list backwards
+                ForEach(Array(outer.enumerated().reversed()), id: \.offset) { _, layer in outerShadow(layer, outline: outline) }
+            }
+        }
+    }
+
+    /// An outer box shadow: the outline grown by the spread, moved, blurred, and cut away where the surface is, so it shows outside only.
+    private func outerShadow(_ layer: ShadowLayer, outline: AnyInsettableShape) -> some View {
+        let spec = layer.shadow
+        return outline.inset(by: -layer.spread).fill(colours.color(spec.colour))
+            .frame(width: size.width, height: size.height)
+            .offset(x: spec.x, y: spec.y)
+            .blur(radius: spec.radius / 2)
+            .overlay { outline.fill(Color.black).blendMode(.destinationOut) }
+            .compositingGroup()
     }
 }
 

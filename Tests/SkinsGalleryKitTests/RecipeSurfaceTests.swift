@@ -79,6 +79,48 @@ struct RecipeSurfaceTests {
         }
     }
 
+    // MARK: Shadow spread (the focus rings of System 7, Platinum, OPENSTEP and Water are spread shadows)
+
+    /// Draws with 8 pt of room all round, so a shadow outside the surface is not clipped by the layout frame; the surface starts at (8, 8).
+    private func drawPadded(_ recipe: SurfaceRecipe, theme: Theme = .platinum, size: CGSize) throws -> NSBitmapImageRep {
+        let view = RecipeSurface(recipe: recipe, theme: theme, dark: false, size: size, backdrop: nil).padding(8)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        return NSBitmapImageRep(cgImage: try #require(renderer.cgImage, "no image"))
+    }
+
+    private func ringed(spread: Double, x: Double = 0, y: Double = 0) -> SurfaceRecipe {
+        var recipe = SurfaceRecipe(layers: [.fill(ColourReference(source: "background"))], edges: nil, radius: .uniform(0), backdropBlur: nil,
+                                   ink: ColourReference(source: "ink"), scale: .integer)
+        recipe.layers.append(.shadow(ShadowLayer(shadow: ShadowSpec(colour: ColourReference(source: "ink"), radius: 0, x: x, y: y), spread: spread)))
+        return recipe
+    }
+
+    private func alpha(_ rep: NSBitmapImageRep, _ x: Int, _ y: Int) throws -> Double {
+        Double(try #require(rep.colorAt(x: x, y: y), "no pixel").alphaComponent)
+    }
+
+    @Test("a 2 pt spread shadow is a 2 pt ring outside the surface: solid at 1 and 2 pt out, clear at 3 pt out, and the inside is unchanged")
+    func spreadRing() throws {
+        let size = CGSize(width: 24, height: 24)
+        let rep = try drawPadded(ringed(spread: 2), size: size)
+        let plain = try drawPadded(ringed(spread: 0), size: size)
+        #expect(try alpha(rep, 7, 20) > 0.95, "1 pt left of the surface is ring")
+        #expect(try alpha(rep, 6, 20) > 0.95, "2 pt left of the surface is ring")
+        #expect(try alpha(rep, 5, 20) < 0.05, "3 pt left of the surface is clear")
+        #expect(try alpha(rep, 20, 6) > 0.95, "2 pt above the surface is ring")
+        #expect(try near(level(rep, 20, 20), level(plain, 20, 20), 1), "the inside is unchanged")
+    }
+
+    @Test("a -1 pt spread shifted 2 pt right shows a 1 pt strip beyond the right edge and nothing beyond the left (Platinum's window edge)")
+    func spreadNegative() throws {
+        let size = CGSize(width: 24, height: 24)
+        let rep = try drawPadded(ringed(spread: -1, x: 2), size: size)
+        #expect(try alpha(rep, 8 + 24, 20) > 0.95, "the first column past the right edge is the strip")
+        #expect(try alpha(rep, 8 + 25, 20) < 0.05, "the second column past it is clear")
+        #expect(try alpha(rep, 7, 20) < 0.05, "nothing past the left edge")
+    }
+
     // MARK: Pulse (the default button breathes between its gel and the peak gel)
 
     private func rgb(_ rep: NSBitmapImageRep, _ x: Int, _ y: Int) throws -> [Double] {

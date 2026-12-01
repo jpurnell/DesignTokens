@@ -38,7 +38,7 @@ public struct ThemeInspector: View {
                     Picker("Appearance", selection: $dark) { Text("Light").tag(false); Text("Dark").tag(true) }.pickerStyle(.segmented).frame(maxWidth: 160)
                 }
             }
-            Text("Every role and state, drawn from the recipes. A pulsing surface breathes (not with reduced motion); a shadow's spread is not drawn; translucent surfaces blur the backdrop behind them.")
+            Text("Every role and state, drawn from the recipes. A pulsing surface breathes (not with reduced motion); translucent surfaces blur the backdrop behind them.")
                 .foregroundStyle(.secondary)
             dock
             ForEach(roles, id: \.rawValue) { role in
