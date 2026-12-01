@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Gallery app: an outer shadow is drawn with its spread, offset and blur, and every outer shadow in the stack.** `RecipeSurface` drew only the first outer shadow and ignored its spread, so the focus rings of System 7, Platinum, OPENSTEP and Water (a zero-blur shadow spread 2 pt, or Water's 3 pt glow spread 1) and Platinum's spread -1 window edges were not shown. Each outer shadow is now the outline grown by the spread, moved, blurred and cut away under the surface (so a translucent surface shows nothing through it), listed first on top as in CSS. Tests: a 2 pt spread is a solid 2 pt ring and clear at 3 pt, a -1 pt spread shifted 2 pt right shows exactly one column past the right edge and none past the left (both seen to fail with the spread ignored).
+
 ### Fixed
 - **Gallery app: titles are set in the theme's own face.** A surface's title and a dock label were drawn in the system font at 12 pt whatever the theme. `ThemeFont` now resolves the theme's `structure.type.label` chain the way the web stylesheet's font stack does: the first named face that is installed (Lucida Grande for Water, Charcoal for Platinum, Chicago for System 7, Helvetica for OPENSTEP), then the next, then the system's, at the role's own size and weight. Nothing is bundled. Tests: the chain resolution with the installed check injected, the system families, that Water names Lucida Grande first, and that a Water title's ink is as wide as the same words in Lucida Grande and not as wide as in the system font (seen to fail with the system font put back).
 
