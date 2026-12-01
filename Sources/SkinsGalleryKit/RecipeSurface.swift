@@ -94,6 +94,17 @@ public struct RecipeSurface: View {
         }
     }
 
+    /// The text drawn on a role's sample: a real title for a push button ("Done" on the default one, the title measured on 10.3), the role's name on
+    /// a box large enough to hold it, and nothing on a small part (a thumb, a field, a grip).
+    public static func sampleTitle(for role: SurfaceRole) -> String? {
+        switch role {
+        case .button: "Cancel"
+        case .buttonDefault: "Done"
+        case .window, .desktop, .panel, .titleBar, .titleStripes, .menuBar, .menu, .menuItem, .selection, .menuTitle, .menuBarItem, .dockShelf, .dockTile: role.rawValue
+        default: nil
+        }
+    }
+
     /// The start and end of a CSS linear gradient (180 degrees runs top to bottom) across a box, as unit points.
     static func gradientPoints(angleDegrees: Double, size: CGSize) -> (start: UnitPoint, end: UnitPoint) {
         let radians = angleDegrees * .pi / 180
