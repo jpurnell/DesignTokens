@@ -116,8 +116,10 @@ enum SkinProvenance {
              anchor: "Slice 3 choices"),
         Item(kind: .measured, text: "The menu bar's gradient and foot line, and the sidebar's selection blue that a lit title or row borrows.",
              anchor: "**Menu bar (10.3).**"),
-        Item(kind: .chosen, text: "The open menu (its translucent white box, outline, shadow and square corners), the row and bar sizes, and the separator: the emulator would not open a menu.",
-             anchor: "Slice 4 choices"),
+        Item(kind: .measured, text: "The open menu: its four-row blue-grey pinstripe, the single line along its top with no outline on the other sides, square corners, 19 px rows, 4 px of padding, the 12 px separator row (a dark line and a light line), and the 22 px bar.",
+             anchor: "**Open menu (10.3, 2026-12-01).**"),
+        Item(kind: .chosen, text: "The open menu's shadow (a fit to the three sides that show: black, 0.74 peak, 8 px down, 14 px blur), its width (the model's 160 is a minimum) and the text inset (18 in the model, about 21 in the Finder menu).",
+             anchor: "*Shadow (fitted, not read):*"),
         Item(kind: .measured, text: "The scroll bar: 14 pt thick with both arrows together at the foot, the track's shading across its width, and the active and inactive thumb cylinders with their outlines.",
              anchor: "**Geometry.** The bar is about 14 pt wide"),
         Item(kind: .chosen, text: "The pressed thumb, the arrows' fill and their original triangle glyphs, the stops between the readings, the horizontal bar, and the thumb's faint pinstripe, which is not drawn.",
@@ -130,7 +132,7 @@ enum SkinProvenance {
              anchor: "Slice 7 choices"),
         Item(kind: .chosen, text: "Ten original icons in the manner of the era (a folder, a document, an application, a disk, mail, a calendar, a clock, a terminal, preferences, a trash can): made for this package, not traced from or copied from any system's artwork.",
              anchor: "Slice 8 choices"),
-        Item(kind: .notMeasured, text: "Several states were not read from the oracle: the open menu and a sheet.",
+        Item(kind: .notMeasured, text: "Several states were not read from the oracle: a sheet, the pressed thumb and the Preferences controls.",
              anchor: "the Aqua stripe pattern's phase and period"),
     ]
 

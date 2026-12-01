@@ -3,7 +3,8 @@ import Testing
 @testable import DesignTokens
 
 /// Expected colours are the numbers in `docs/SkinMeasurements.md`: the menu bar and the sidebar selection gradient read from
-/// a live Mac OS X 10.3. The open menu's box and separator are chosen there, so those tests pin the choice, not a reading.
+/// a live Mac OS X 10.3, and (2026-12-01) the open Finder menu read from a 2x screenshot of the same system: its pinstripe, its top line, its
+/// separator rows and a shadow fitted to the three sides that show. The shadow is a fit, not a reading, and its test says so.
 @Suite("Water theme: menus")
 struct WaterMenuTests {
     private var water: Theme { Theme.water }
@@ -52,32 +53,48 @@ struct WaterMenuTests {
         }
     }
 
-    @Test("the open menu is white, translucent, outlined in #ACACAC and shadowed")
+    @Test("the open menu is a blue-grey pinstripe of four rows, opaque, with a #838383 line along its top only")
     func menuBox() throws {
         let menu = try recipe(.menu)
         guard case .fill(let fill)? = menu.layers.first else { Issue.record("no fill"); return }
-        #expect(try hex(fill.source) == "#FFFFFF")
-        #expect(fill.opacity < 1 && fill.opacity > 0.8, "translucent, not see-through")
+        #expect(try hex(fill.source) == "#EAEDEF" && fill.opacity > 0.999, "the first stripe's colour, opaque")
+        let pattern = try #require(menu.layers.compactMap { layer -> PatternSpec? in if case .pattern(let p) = layer { return p } else { return nil } }.first, "no pinstripe")
+        #expect(pattern.width == 1 && pattern.height == 4)
+        #expect(try pattern.cells.map { try hex($0.source) } == ["#EAEDEF", "#E9ECEF", "#E5E8EB", "#E6E9EB"])
         let edges = try #require(menu.edges)
-        for side in [edges.top, edges.leading, edges.bottom, edges.trailing] { #expect(try hex(side[0].colour.source) == "#ACACAC") }
-        #expect(menu.layers.contains { if case .shadow(let s) = $0 { return !s.inset } else { return false } })
+        #expect(try edges.top.map { try hex($0.colour.source) } == ["#838383"])
+        #expect(edges.top.map(\.width) == [1])
+        #expect(edges.leading.isEmpty && edges.bottom.isEmpty && edges.trailing.isEmpty, "no outline on the other three sides")
     }
 
-    @Test("a separator is a one-pixel line in a nine-pixel row")
+    @Test("the open menu's shadow is black, peaks at 0.74, is not moved sideways, and falls 8 pt with a 14 pt blur (fitted to its three visible sides, not read)")
+    func menuShadow() throws {
+        let menu = try recipe(.menu)
+        let outer = menu.layers.compactMap { layer -> ShadowLayer? in if case .shadow(let s) = layer, !s.inset { return s } else { return nil } }
+        let shadow = try #require(outer.first, "no outer shadow").shadow
+        #expect(try hex(shadow.colour.source) == "#000000" && abs(shadow.colour.opacity - 0.74) < 1e-9)
+        #expect(abs(shadow.x) < 1e-12 && abs(shadow.y - 8) < 1e-12 && abs(shadow.radius - 14) < 1e-12)
+    }
+
+    @Test("a separator is a #CDD0D2 line with a #EEF0F2 line under it, in a twelve-pixel row, the dark line five pixels down")
     func separator() throws {
         let sep = try recipe(.menuSeparator)
         guard case .gradient(let spec)? = sep.layers.first else { Issue.record("no gradient"); return }
         let solid = spec.stops.filter { $0.colour.opacity > 0.99 }
-        #expect(solid.count == 2)
-        #expect(abs(solid[1].position - solid[0].position - 1.0 / 9) < 1e-9, "one pixel of nine")
-        #expect(try solid.allSatisfy { try hex($0.colour.source) == "#C8C8C8" })
+        #expect(solid.count == 4, "two lines, each a start and an end")
+        guard solid.count == 4 else { return }
+        #expect(try solid.map { try hex($0.colour.source) } == ["#CDD0D2", "#CDD0D2", "#EEF0F2", "#EEF0F2"])
+        #expect(abs(solid[0].position - 5.0 / 12) < 1e-9 && abs(solid[1].position - 6.0 / 12) < 1e-9, "the dark line is pixel 5 of 12")
+        #expect(abs(solid[2].position - 6.0 / 12) < 1e-9 && abs(solid[3].position - 7.0 / 12) < 1e-9, "the light line is pixel 6 of 12")
     }
 
-    @Test("the menu geometry: a 22 px bar, 19 px rows with room for a check mark, a 9 px separator")
+    @Test("the menu geometry: a 22 px bar, 19 px rows with room for a check mark, a 12 px separator, 4 px above and below the rows")
     func metrics() throws {
         let menus = try #require(water.menus)
-        #expect(menus.barHeight == 22 && menus.itemHeight == 19 && menus.separatorHeight == 9)
+        #expect(menus.barHeight == 22 && menus.itemHeight == 19 && menus.separatorHeight == 12)
         #expect(abs(menus.barInset.bottom - 1) < 1e-12, "the bar's foot line")
+        let inset = try #require(menus.menuInset)
+        #expect(abs(inset.top - 4) < 1e-12 && abs(inset.bottom - 4) < 1e-12)
         #expect(abs(try #require(menus.itemInset).leading - 18) < 1e-12)
     }
 
