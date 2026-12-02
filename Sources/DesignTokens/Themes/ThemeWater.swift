@@ -83,16 +83,17 @@ public extension Theme {
             ("thumb", [0x80A5DB, 0xA0BFE5, 0x96B9E6, 0x6495E0, 0x76A6EA, 0x99CBFA, 0xB1E5FC, 0xA9D9FB]),
             ("thumbHeld", [0x6E93CB, 0x88A8D3, 0x7FA1D6, 0x4F7FCB, 0x5F8DDB, 0x7FB0E5, 0x98D0EE, 0x90C4EB]),
             ("thumbOff", [0xE1E1E1, 0xF6F6F6, 0xDADADA, 0xE7E7E7, 0xEEEEEE, 0xF7F7F7]),
-            // the default button's pulse peak: each stop of the gel taken 30% of the way to white (chosen)
-            ("gelPeak", [0xA0BFE8, 0xB3CFEE, 0xB0CFEE, 0xA9CAF0, 0x80B2EB, 0x8EBEF3, 0x9AC9FE, 0xA7D6FF, 0xB1E1FF, 0xB8E9FF, 0xB3E2FF]),
-            ("gel", [0x77A3DE, 0x92BBE6, 0x8EBAE7, 0x84B4E9, 0x4A91E3, 0x5EA2EE, 0x6FB2FD, 0x81C4FF, 0x90D4FF, 0x9AE0FF, 0x93D5FF]),
+            // the default button, read from a live 10.3's Log Out dialog (a screen recording, 2026-12-02): the darkest and palest frames of its
+            // pulse, one stop per chosen guest row of the 20 px button (the step at 45% is the hard step between the bands)
+            ("gelPeak", [0xBCC6E6, 0xA7C4E6, 0x98BDE0, 0x8CB6E0, 0x8AB6E8, 0x61A1EA, 0x68AAEF, 0x7BBBFC, 0x87C9FB, 0x92D8FE, 0x9DE8FC, 0x9BEEF9]),
+            ("gel", [0xB7BDE0, 0xA3B7DE, 0x8EAFDE, 0x72A5DA, 0x6CA4E0, 0x3C87DA, 0x4591E3, 0x54A0F4, 0x60AFFE, 0x6ABDFE, 0x71CBFD, 0x70CDF7]),
         ]
         for (name, stops) in discs + controls {
             for (index, value) in stops.enumerated() { extras["\(name)\(index)"] = B.adaptive(value) }
         }
         let lines: [String: UInt32] = [
             "btnOutline": 0x6D6D6D, "dockSlab": 0x7582A3, "dockTopLine": 0x1B3068, "menuLine": 0xACACAC, "grooveLine": 0xABABAB, "thumbBlue": 0x1538AC, "thumbDark": 0x5C5C5C, "thumbCapTop": 0x2655B2,
-            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xCDD0D2, "menuRuleLight": 0xEEF0F2, "menuTopLine": 0x838383, "menuStripeA": 0xEAEDEF, "menuStripeB": 0xE9ECEF, "menuStripeC": 0xE5E8EB, "menuStripeD": 0xE6E9EB, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelOutline": 0x0039B3, "focusGlow": 0x849CB5,
+            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xCDD0D2, "menuRuleLight": 0xEEF0F2, "menuTopLine": 0x838383, "menuStripeA": 0xEAEDEF, "menuStripeB": 0xE9ECEF, "menuStripeC": 0xE5E8EB, "menuStripeD": 0xE6E9EB, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelTop": 0x24248E, "gelSide": 0x115EC8, "gelFoot": 0x555557, "focusGlow": 0x849CB5,
             "fieldOutline": 0x7C7C7C, "fieldInner": 0xC3C3C3, "fieldFoot": 0xDDDDDD,
         ]
         for (name, value) in lines { extras[name] = B.adaptive(value) }
@@ -161,15 +162,15 @@ public extension Theme {
         let buttonRest = capsule([gel("btn", greyBands)], ring("btnOutline"))
         let buttonOff = capsule([gel("btnOff", [0, 0.55, 0.55, 1])], ring("btnOffOutline"), ink: "muted")
         let buttonHeld = capsule([gel("btnHeld", heldBands)], ring("btnHeldOutline"))
-        // the default button is the 10.0 blue gel: hard step at the middle, with a white gloss over the top half (chosen: the gloss's fade)
-        let gloss = GradientSpec(literalAngle: 180, [GradientStop(colour: ColourReference(source: "surface", opacity: 0.6), position: 0),
-                                                     GradientStop(colour: ColourReference(source: "surface", opacity: 0.15), position: 1)])
-        let gelBands: [Double] = [0, 0.15, 0.3, 0.5, 0.5, 0.55, 0.65, 0.75, 0.85, 0.93, 1]
-        var defaultRest = capsule([gel("gel", gelBands),
-                                   .inset(by: Insets(top: 1, leading: 4, bottom: 0, trailing: 4), height: 0.5, radius: .uniform(9), paint: .gradient(gloss))],
-                                  ring("gelOutline"))
-        // the default button breathes between the gel and a paler gel, a second each way (chosen: 10.3's pulse was not measured)
-        defaultRest.pulse = PulseSpec(layer: 0, period: 1, alternate: GradientSpec(literalAngle: 180, gelBands.enumerated().map { GradientStop(colour: ref("gelPeak\($0.offset)"), position: $0.element) }))
+        // the default button is the 10.3 blue gel, read from a live Log Out dialog (2026-12-02): a navy top line, blue sides (one row read), a grey
+        // foot, and a hard step at 45% of the height. The highlight is already in the readings, so no gloss is laid over it. The soft shadow rows
+        // under the foot (#AAA9AA, #DCDBDC) are not drawn.
+        let gelBands: [Double] = [0.075, 0.175, 0.225, 0.325, 0.45, 0.45, 0.525, 0.625, 0.725, 0.825, 0.925, 0.975]
+        let gelEdges = Edges(top: [step("gelTop")], leading: [step("gelSide")], bottom: [step("gelFoot")], trailing: [step("gelSide")])
+        var defaultRest = capsule([gel("gel", gelBands)], gelEdges)
+        // the default button breathes between the darkest and palest frames of the recording: one full cycle per guest second, so half a second
+        // each way (the guest's own countdown ticked at the same rate as the pulse's cycle, so this is guest time, not the emulator's speed)
+        defaultRest.pulse = PulseSpec(layer: 0, period: 0.5, alternate: GradientSpec(literalAngle: 180, gelBands.enumerated().map { GradientStop(colour: ref("gelPeak\($0.offset)"), position: $0.element) }))
         // a text field: white, a #7C7C7C outline, a lighter line inside it, and a pale line under the foot (read from a live 10.3)
         let fieldSide = [step("fieldOutline"), step("fieldInner")]
         let fieldEdges = Edges(top: fieldSide, leading: fieldSide, bottom: [step("fieldOutline"), step("fieldFoot")], trailing: fieldSide)

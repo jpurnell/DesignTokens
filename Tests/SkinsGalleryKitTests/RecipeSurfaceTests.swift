@@ -150,7 +150,7 @@ struct RecipeSurfaceTests {
         #expect(abs(RecipeSurface.pulsePhase(at: -1, period: 1)) < 1e-12)
     }
 
-    @Test("Water's default button at the peak is the #B1E1FF gel band at 85%, at rest it is not, and half way it is half way")
+    @Test("Water's default button at the peak is the palest frame's gel at 72% (#86C8FB), at rest it is not, and half way it is half way")
     func pulseColours() throws {
         let recipe = try recipe(.water, .buttonDefault)
         let size = CGSize(width: 100, height: 44)
@@ -158,10 +158,10 @@ struct RecipeSurfaceTests {
             let view = RecipeSurface(recipe: recipe, theme: .water, dark: false, size: size, backdrop: nil, pulsePhase: phase)
             let renderer = ImageRenderer(content: view)
             renderer.scale = 1
-            return try rgb(NSBitmapImageRep(cgImage: try #require(renderer.cgImage)), 50, 37)
+            return try rgb(NSBitmapImageRep(cgImage: try #require(renderer.cgImage)), 50, 31)
         }
         let still = try sample(0), half = try sample(0.5), peak = try sample(1)
-        #expect(zip(peak, [0xB1, 0xE1, 0xFF].map(Double.init)).allSatisfy { abs($0 - $1) <= 3 }, "peak \(peak)")
+        #expect(zip(peak, [133.9, 199.7, 251.1]).allSatisfy { abs($0 - $1) <= 3 }, "peak \(peak)")
         #expect(zip(still, peak).contains { abs($0 - $1) > 8 }, "the still gel \(still) differs from the peak \(peak)")
         #expect(zip(half, zip(still, peak)).allSatisfy { abs($0 - ($1.0 + $1.1) / 2) <= 3 }, "half way \(half) between \(still) and \(peak)")
     }
@@ -199,16 +199,13 @@ struct RecipeSurfaceTests {
         #expect(h.blueComponent - h.redComponent > 0.1, "held is blue")
     }
 
-    @Test("the default button's gloss changes the top half and leaves the bottom half as it is without it")
-    func gloss() throws {
-        let with = try recipe(.water, .buttonDefault)
-        var without = with
-        without.layers = with.layers.filter { if case .inset = $0 { return false } else { return true } }
-        let size = CGSize(width: 100, height: 44)
-        let a = try draw(with, size: size)
-        let b = try draw(without, size: size)
-        #expect(try abs(level(a, 50, 8) - level(b, 50, 8)) > 8, "the gloss lightens the top half")
-        #expect(try near(level(a, 50, 36), level(b, 50, 36), 1), "the lower half is the same")
+    @Test("the default button at rest is the darkest frame of the live pulse: #24248E top row, a hard step at 45% from #6CA4E0 to #3C87DA")
+    func defaultGel() throws {
+        let rep = try draw(recipe(.water, .buttonDefault), size: CGSize(width: 100, height: 44))
+        #expect(try near(level(rep, 50, 0), 0x24, 2), "the navy top row")
+        // closed form: red between the stops either side of the row's position (row + 0.5) / 44
+        #expect(try near(level(rep, 50, 17), 110.5, 3), "above the step, between #72A5DA at 32.5% and #6CA4E0 at 45%")
+        #expect(try near(level(rep, 50, 22), 67.3, 3), "below the step, between #3C87DA at 45% and #4591E3 at 52.5%")
     }
 
     // MARK: Water window pinstripe (10.0)

@@ -47,28 +47,13 @@
   border-radius: 9999px;
   color: var(--ink);
 }
-[data-theme-name="water"] .dt-button--primary:not(:disabled).dt-force-active::before {
-  display: none;
-}
 [data-theme-name="water"] .dt-button--primary.dt-force-focus {
   border: 0;
   outline: 0;
-  background-image: linear-gradient(180deg, var(--extra-gel0) 0%, var(--extra-gel1) 15%, var(--extra-gel2) 30%, var(--extra-gel3) 50%, var(--extra-gel4) 50%, var(--extra-gel5) 55%, var(--extra-gel6) 65%, var(--extra-gel7) 75%, var(--extra-gel8) 85%, var(--extra-gel9) 93%, var(--extra-gel10) 100%);
-  box-shadow: inset 0 1px 0 0 var(--extra-gel-outline), inset 1px 0 0 0 var(--extra-gel-outline), inset 0 -1px 0 0 var(--extra-gel-outline), inset -1px 0 0 0 var(--extra-gel-outline), 0 0 3px 1px var(--extra-focus-glow);
+  background-image: linear-gradient(180deg, var(--extra-gel0) 7.5%, var(--extra-gel1) 17.5%, var(--extra-gel2) 22.5%, var(--extra-gel3) 32.5%, var(--extra-gel4) 45%, var(--extra-gel5) 45%, var(--extra-gel6) 52.5%, var(--extra-gel7) 62.5%, var(--extra-gel8) 72.5%, var(--extra-gel9) 82.5%, var(--extra-gel10) 92.5%, var(--extra-gel11) 97.5%);
+  box-shadow: inset 0 1px 0 0 var(--extra-gel-top), inset 1px 0 0 0 var(--extra-gel-side), inset 0 -1px 0 0 var(--extra-gel-foot), inset -1px 0 0 0 var(--extra-gel-side), 0 0 3px 1px var(--extra-focus-glow);
   border-radius: 9999px;
   color: var(--ink);
-}
-[data-theme-name="water"] .dt-button--primary.dt-force-focus::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  inset-block-start: 1px;
-  inset-inline-start: 4px;
-  inset-inline-end: 4px;
-  block-size: 50%;
-  border-radius: 9px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 60%, transparent) 0%, color-mix(in srgb, var(--surface) 15%, transparent) 100%);
 }
 [data-theme-name="water"] .dt-button--primary.dt-force-disabled {
   border: 0;
@@ -77,9 +62,6 @@
   box-shadow: inset 0 1px 0 0 var(--extra-btn-off-outline), inset 1px 0 0 0 var(--extra-btn-off-outline), inset 0 -1px 0 0 var(--extra-btn-off-outline), inset -1px 0 0 0 var(--extra-btn-off-outline);
   border-radius: 9999px;
   color: var(--muted);
-}
-[data-theme-name="water"] .dt-button--primary.dt-force-disabled::before {
-  display: none;
 }
 [data-theme-name="water"] .dt-input.dt-force-focus,
 [data-theme-name="water"] .dt-select.dt-force-focus,
