@@ -805,10 +805,12 @@
 <li data-kind="measured"><strong>Measured.</strong> The scroll bar: 14 pt thick with both arrows together at the foot, the track's shading across its width, and the active and inactive thumb cylinders with their outlines.</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The pressed thumb, the arrows' fill and their original triangle glyphs, the stops between the readings, the horizontal bar, and the thumb's faint pinstripe, which is not drawn.</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The pulse's curve between its two read ends (a straight crossfade). The gallery shows the two ends as still cells.</li>
+<li data-kind="measured"><strong>Measured.</strong> The checkbox (unchecked and checked), the popup button and the slider's track and thumb: their sizes, outlines, gel bands and steps, from a 2x screenshot of the General preferences.</li>
+<li data-kind="chosen"><strong>Chosen, not measured.</strong> The checkbox, popup and thumb corner radii, the checked box's and the popup's side outlines, the checked box's fourth row, and the popup stepper's flat fill (one row read). The tick, the thumb's pointed foot and the shadow rows under a foot are not drawn.</li>
 <li data-kind="measured"><strong>Measured.</strong> The dock shelf: a flat blue-grey slab with a darker line along its top.</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> The dock's tile size and look, the magnification of a hovered tile, the shelf's padding, and its opacity (translucent in the original, opaque here).</li>
 <li data-kind="chosen"><strong>Chosen, not measured.</strong> Ten original icons in the manner of the era (a folder, a document, an application, a disk, mail, a calendar, a clock, a terminal, preferences, a trash can): made for this package, not traced from or copied from any system's artwork.</li>
-<li data-kind="notMeasured"><strong>Not measured.</strong> Several states were not read from the oracle: a sheet, the pressed thumb and the Preferences controls.</li>
+<li data-kind="notMeasured"><strong>Not measured.</strong> Several states were not read from the oracle: a sheet, the pressed thumb, the tool-tab bar, and the pressed and disabled checkbox, popup and slider.</li>
 </ul></div>
 <div class="matrix__wrap"><p class="skin-scene__caption">Roles by states: a dash is a state this skin does not define for that role</p>
 <table class="matrix" aria-label="Surface roles by component states">
@@ -996,6 +998,46 @@
 <td class="matrix__gap" data-gap="windowBoxMinimize/active">&mdash;</td>
 <td class="matrix__gap" data-gap="windowBoxMinimize/focus">&mdash;</td>
 <td data-cell="windowBoxMinimize/disabled" data-written="true"><div class="dt-titlebar" aria-disabled="true"><span class="dt-titlebar__box dt-titlebar__box--minimize"></span></div></td>
+</tr>
+<tr>
+<th scope="row">checkbox</th>
+<td data-cell="checkbox/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="checkbox/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="checkbox/active">&mdash;</td>
+<td class="matrix__gap" data-gap="checkbox/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="checkbox/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">checkboxChecked</th>
+<td data-cell="checkboxChecked/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="checkboxChecked/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="checkboxChecked/active">&mdash;</td>
+<td class="matrix__gap" data-gap="checkboxChecked/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="checkboxChecked/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">popupButton</th>
+<td data-cell="popupButton/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="popupButton/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="popupButton/active">&mdash;</td>
+<td class="matrix__gap" data-gap="popupButton/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="popupButton/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">sliderTrack</th>
+<td data-cell="sliderTrack/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="sliderTrack/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="sliderTrack/active">&mdash;</td>
+<td class="matrix__gap" data-gap="sliderTrack/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="sliderTrack/disabled">&mdash;</td>
+</tr>
+<tr>
+<th scope="row">sliderThumb</th>
+<td data-cell="sliderThumb/rest" data-written="true"><span class="matrix__note">no web element</span></td>
+<td class="matrix__gap" data-gap="sliderThumb/hover">&mdash;</td>
+<td class="matrix__gap" data-gap="sliderThumb/active">&mdash;</td>
+<td class="matrix__gap" data-gap="sliderThumb/focus">&mdash;</td>
+<td class="matrix__gap" data-gap="sliderThumb/disabled">&mdash;</td>
 </tr>
 </tbody>
 </table>

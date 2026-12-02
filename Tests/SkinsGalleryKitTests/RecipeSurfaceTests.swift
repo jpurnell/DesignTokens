@@ -137,6 +137,26 @@ struct RecipeSurfaceTests {
         #expect(RecipeSurface.sampleTitle(for: .scrollThumb) == nil)
     }
 
+    @Test("the new control roles have their measured sizes: a 14 px checkbox, a 120 by 21 popup, a 5 px slider groove and a 16 by 19 thumb; only the popup has a title")
+    func controlRoles() {
+        #expect(RecipeSurface.defaultSize(for: .checkbox) == CGSize(width: 14, height: 14))
+        #expect(RecipeSurface.defaultSize(for: .checkboxChecked) == CGSize(width: 14, height: 14))
+        #expect(RecipeSurface.defaultSize(for: .popupButton) == CGSize(width: 120, height: 21))
+        #expect(RecipeSurface.defaultSize(for: .sliderTrack) == CGSize(width: 120, height: 5))
+        #expect(RecipeSurface.defaultSize(for: .sliderThumb) == CGSize(width: 16, height: 19))
+        #expect(RecipeSurface.sampleTitle(for: .popupButton) == "Home")
+        #expect(RecipeSurface.sampleTitle(for: .checkbox) == nil && RecipeSurface.sampleTitle(for: .sliderThumb) == nil)
+    }
+
+    @Test("a checked Water checkbox draws a #000058 top row and a #353535 foot row at its measured 14 px size, and an unchecked one a #666666 top")
+    func checkboxPixels() throws {
+        let on = try draw(recipe(.water, .checkboxChecked), size: RecipeSurface.defaultSize(for: .checkboxChecked))
+        let off = try draw(recipe(.water, .checkbox), size: RecipeSurface.defaultSize(for: .checkbox))
+        #expect(try near(level(on, 7, 0), 0x00, 2) && near(level(on, 7, 13), 0x35, 2), "checked: navy top, grey foot")
+        #expect(try near(level(off, 7, 0), 0x66, 2) && near(level(off, 7, 13), 0x34, 2), "unchecked: grey top, dark foot")
+        #expect(try level(on, 7, 8) < level(off, 7, 8) - 40, "the checked gel is blue where the unchecked one is light")
+    }
+
     @Test("the pulse runs from 0 up to 1 over one period and back to 0 over the next, smoothly, and repeats")
     func pulseCurve() {
         #expect(abs(RecipeSurface.pulsePhase(at: 0, period: 1)) < 1e-12)

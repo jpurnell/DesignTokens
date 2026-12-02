@@ -113,6 +113,8 @@ public enum ThemeCSSEmitter {
         case .dockTile, .dockLabel, .dockShelf: []
         // drawn by scrollBarRules, which lays a scroll bar out and turns a vertical one about its diagonal
         case .scrollBar, .scrollTrack, .scrollThumb, .scrollGrip, .scrollArrowStart, .scrollArrowEnd: []
+        // no web component yet (the components stylesheet has no checkbox, popup or slider), so no selector
+        case .checkbox, .checkboxChecked, .popupButton, .sliderTrack, .sliderThumb: []
         }
     }
 

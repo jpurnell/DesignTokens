@@ -600,6 +600,16 @@ public enum SurfaceRole: String, Sendable, Hashable, Codable, CaseIterable {
     case windowBoxZoom
     /// The minimize (windowshade) box, at rest; it differs from the other boxes by what is drawn in it.
     case windowBoxMinimize
+    /// A checkbox that is not checked. The mark in a checked one is a glyph, which a recipe cannot draw.
+    case checkbox
+    /// A checked checkbox (a role, not a state, as ``buttonDefault`` is: a state says how a control is being used, not what it holds).
+    case checkboxChecked
+    /// A pop-up button: a button body that opens a menu, with a stepper cell at its right when a theme draws one.
+    case popupButton
+    /// A slider's track, the groove the thumb slides along (authored for a horizontal slider).
+    case sliderTrack
+    /// A slider's thumb (authored for a horizontal slider). A pointed foot cannot be drawn by a recipe, so a theme draws its straight part.
+    case sliderThumb
 }
 
 /// A state a control can be in.

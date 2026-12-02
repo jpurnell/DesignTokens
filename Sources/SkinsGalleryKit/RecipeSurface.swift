@@ -91,6 +91,10 @@ public struct RecipeSurface: View {
         case .scrollArrowStart, .scrollArrowEnd, .windowBox, .windowBoxZoom, .windowBoxMinimize: CGSize(width: 14, height: 14)
         case .field: CGSize(width: 140, height: 22)
         case .button, .buttonDefault: CGSize(width: 110, height: 28)
+        case .checkbox, .checkboxChecked: CGSize(width: 14, height: 14)
+        case .popupButton: CGSize(width: 120, height: 21)
+        case .sliderTrack: CGSize(width: 120, height: 5)
+        case .sliderThumb: CGSize(width: 16, height: 19)
         }
     }
 
@@ -100,6 +104,7 @@ public struct RecipeSurface: View {
         switch role {
         case .button: "Cancel"
         case .buttonDefault: "Done"
+        case .popupButton: "Home"
         case .window, .desktop, .panel, .titleBar, .titleStripes, .menuBar, .menu, .menuItem, .selection, .menuTitle, .menuBarItem, .dockShelf, .dockTile: role.rawValue
         default: nil
         }
