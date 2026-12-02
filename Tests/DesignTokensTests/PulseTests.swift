@@ -71,7 +71,7 @@ struct PulseModelTests {
 struct WaterPulseTests {
     private var water: Theme { Theme.water }
 
-    @Test("only the resting default button pulses, once every second and a half or so, on its gel")
+    @Test("only the resting default button pulses, once a second (half a second each way), on its gel")
     func onlyTheDefault() throws {
         var pulsing: [String] = []
         for (role, states) in try #require(water.surfaces).recipes {
@@ -80,8 +80,8 @@ struct WaterPulseTests {
         #expect(pulsing == ["buttonDefault/rest"])
         let pulse = try #require(water.surfaces?.recipes[.buttonDefault]?[.rest]?.pulse)
         #expect(pulse.layer == 0)
-        #expect(pulse.period >= 0.5 && pulse.period <= 2)
-        #expect(pulse.alternate.stops.count == 11)
+        #expect(abs(pulse.period - 0.5) < 1e-12)
+        #expect(pulse.alternate.stops.count == 12)
     }
 
     @Test("the stylesheet crossfades under no-preference motion only: an ::after carrying the paler gel, and not on a pressed, focused or disabled button")
@@ -93,7 +93,7 @@ struct WaterPulseTests {
         let block = css[media.upperBound...]
         #expect(block.contains("animation: dt-pulse-water-buttonDefault"))
         #expect(block.contains("::after {") && block.contains(":not(:active)") && block.contains(":not(:focus-visible)") && block.contains(":not(:disabled)"))
-        #expect(block.lowercased().contains("#b3e2ff"), "the paler gel's last stop")
+        #expect(block.lowercased().contains("#9beef9"), "the paler gel's last stop")
         // the animation appears nowhere outside the media query
         #expect(!css[..<media.lowerBound].contains("animation:"))
     }

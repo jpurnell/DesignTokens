@@ -313,7 +313,7 @@ The scroll bar is built from the 10.3 readings above: 14 pt thick, both arrows t
 
 ### Water, slice 6 choices (2026-11-28)
 
-**Slice 6 choices.** The default button's pulse is chosen, not measured. The emulator could not show 10.3's pulse in a way that could be sampled (no pointer, a running screen saver, and a guest clock that runs fast), so the numbers here are design choices: the button crossfades between its blue gel and a paler gel (each of the gel's eleven stops taken 30% of the way to white), one second each way with ease-in-out, alternating. The crossfade is the alternate gradient on the control's `::after`, behind the gloss and inside the outline, with its opacity animated; it is written only for a reader who has not asked for reduced motion, and not for a control that is pressed, focused, hovered or disabled. The gallery holds its stage motionless and shows the two ends as two still cells.
+**Slice 6 choices.** ~~The default button's pulse is chosen, not measured.~~ Superseded 2026-12-02: the pulse and the gel were read from a live recording (see the Log Out section). What follows is the history. The emulator could not show 10.3's pulse in a way that could be sampled (no pointer, a running screen saver, and a guest clock that runs fast), so the numbers here are design choices: the button crossfades between its blue gel and a paler gel (each of the gel's eleven stops taken 30% of the way to white), one second each way with ease-in-out, alternating. The crossfade is the alternate gradient on the control's `::after`, behind the gloss and inside the outline, with its opacity animated; it is written only for a reader who has not asked for reduced motion, and not for a control that is pressed, focused, hovered or disabled. The gallery holds its stage motionless and shows the two ends as two still cells.
 
 ### Water, slice 7 choices (2026-11-28)
 
@@ -322,6 +322,19 @@ The dock shelf is the 10.3 reading: a flat #7582A3 slab with a #1B3068 line alon
 ### Water, slice 8 choices (2026-11-29)
 
 **Slice 8 choices.** Water's ten icons (a folder, a document, an application, a disk, mail, a calendar, a clock, a terminal, preferences and a trash can) are original drawings made for this package, in the manner of the era: a glossy gel body, a white highlight across the top, a soft round shadow beneath, on a 56-unit grid. Nothing was traced from, or copied from, any system's artwork, and none draws a logo or the face of an Apple product, so the real dock's Finder, Safari and other applications are not pictured. The colours and shapes are chosen, not read. The dock's tile is bare: the icon is the tile.
+
+### Water, the default button and its pulse (live Mac OS X 10.3, 2026-12-02)
+
+**Default button and its pulse (10.3, 2026-12-02).** Read from a 3.2 s screen recording the owner took of the 10.3 Log Out dialog (Cmd+Shift+Q in Infinite Mac), 950 by 586 px, 2 video px per guest px, 145 frames. The dialog holds a plain button (Cancel) and the default one (Log Out, pulsing). The recording is kept in the scratchpad only, not committed. Frames were split with `ffmpeg` and sampled with PIL; the button is 40 video rows (20 guest px) high.
+
+- **Pulse.** The lower half's red level swings between 99 and 140 and back nine times in 3.2 s of video: minima every 0.364 s (0.350 to 0.383). The dialog's own countdown ("automatically in 70 seconds") ticked at the same 0.364 s, so a full cycle is one guest second and the model's `period` (one way) is 0.5 s. The top half barely moves; the lower half carries the pulse.
+- **Darkest frame (the resting gel), a column of 8 px read at x 660 to 668, one value per guest row from the top:** outline `#24248E`; then `#B7BDE0 #B2BFE3 #A3B7DE #8EAFDE #7BA9DA #72A5DA #72A6DE #6CA4E0`; the hard step at 45% of the height to `#3C87DA`; then `#4591E3 #4B98EB #54A0F4 #5AA7FC #60AFFE #64B6FD #6ABDFE #6EC3FE #71CBFD #70CDF7`; the foot `#555557`, then `#AAA9AA` and `#DCDBDC` under it.
+- **Palest frame (the pulse's peak):** `#BCC6E6 #B4C9E8 #A7C4E6 #98BDE0 #90BAE2 #8CB6E0 #8AB7E4 #8AB6E8`, the step to `#61A1EA`, then `#68AAEF #74B0F7 #7BBBFC #81C1FE #87C9FB #8FD1FE #92D8FE #97DEFB #9DE8FC #9BEEF9`. Outline and foot do not change.
+- **Sides.** Read on one row (y 367): a grey outer pixel `#5D5D62`, then blue `#115EC8` on the left. The right side's reading differs by a sub-pixel (`#2F76D1`), so `#115EC8` is one row, not a fit.
+- **What the model takes.** Twelve stops per frame (rows 1, 3, 4, 6, 8, the step, rows 10, 12, 14, 16, 18, 19), positions at (row + 0.5) / 20 and a pair at 0.45; the top, side and foot outlines as read. No separate gloss is laid over it, because the highlight is already in the readings.
+- **Not drawn.** The two soft shadow rows under the foot, and the grey outer pixel beside the blue side.
+- **The plain button (Cancel), frame 1:** `#888888` top line, `#A7A7A7` under it, a flat `#E8E8E8` upper half, a step at 45% to `#CECECE` rising to `#FCFCFC`, then `#B0B0B0` and `#727272` at the foot. Not yet compared with the recipe (`btn0...5`, outline `#6D6D6D` read earlier); a different video scale and compression, so left alone.
+- **Title.** Plain `#000000`, centred, no emboss (read from the Customize Toolbar sheet on 2026-12-01).
 
 ### Liquid Glass, Phase 0 re-measure (macOS 27.2.1, 2026-11-29, this machine)
 

@@ -3,7 +3,7 @@ import Testing
 @testable import DesignTokens
 
 /// Expected colours are the numbers written in `docs/SkinMeasurements.md`: the push button, pressed, disabled, focus and
-/// text field readings from a live Mac OS X 10.3, and the blue gel of the Mac OS X 10.0 captures for the default button. Not the theme's output.
+/// text field readings from a live Mac OS X 10.3, and, for the default button, the Log Out dialog of the same 10.3 (a screen recording, 2026-12-02). Not the theme's output.
 @Suite("Water theme: buttons, the default button, fields and selection")
 struct WaterControlTests {
     private var water: Theme { Theme.water }
@@ -77,19 +77,26 @@ struct WaterControlTests {
 
     // MARK: Default button
 
-    @Test("the default button is the 10.0 blue gel: a hard step, a pale lower band, and a gloss inset over the top half")
+    @Test("the default button is the 10.3 blue gel read from a live Log Out dialog: a hard step at 45%, no separate gloss, a navy top, blue sides and a grey foot")
     func defaultButton() throws {
         let button = try recipe(.buttonDefault)
         #expect(button.radius == .capsule && button.scale == .free)
-        let blue = try stops(button)
-        #expect(blue.first?.0 == "#77A3DE" && blue.last?.0 == "#93D5FF")
-        let step = blue.enumerated().first { $0.offset > 0 && abs($0.element.1 - blue[$0.offset - 1].1) < 1e-12 }
-        #expect(step?.element.0 == "#4A91E3", "the lower band begins at the hard step #4A91E3")
-        let gloss = button.layers.compactMap { layer -> (Insets, Double?)? in if case .inset(let by, let height, _, _) = layer { return (by, height) } else { return nil } }
-        #expect(gloss.count == 1)
-        let height = try #require(gloss.first?.1, "the gloss has a height")
-        #expect(abs(height - 0.5) < 1e-12, "the gloss covers the top half")
+        // the darkest frame of the pulse, one row per guest pixel of a 20 px button (position is (row + 0.5) / 20)
+        expect(try stops(button), [("#B7BDE0", 0.075), ("#A3B7DE", 0.175), ("#8EAFDE", 0.225), ("#72A5DA", 0.325), ("#6CA4E0", 0.45), ("#3C87DA", 0.45),
+                                   ("#4591E3", 0.525), ("#54A0F4", 0.625), ("#60AFFE", 0.725), ("#6ABDFE", 0.825), ("#71CBFD", 0.925), ("#70CDF7", 0.975)], "the resting gel")
+        let gloss = button.layers.filter { if case .inset = $0 { return true } else { return false } }
+        #expect(gloss.isEmpty, "the measured gel already includes its highlight, so no gloss is laid over it")
+        #expect(try outline(button) == ["#24248E", "#115EC8", "#555557", "#115EC8"], "top, sides (one row read), foot")
         try button.validate()
+    }
+
+    @Test("the default button pulses once a second, half a second each way, between the darkest and palest frames of a live recording")
+    func defaultPulse() throws {
+        let pulse = try #require(try recipe(.buttonDefault).pulse)
+        #expect(abs(pulse.period - 0.5) < 1e-12, "a full cycle was 0.364 s of video while the guest's own clock ticked at the same rate: one guest second")
+        expect(try pulse.alternate.stops.map { (try hex($0.colour.source), $0.position) },
+               [("#BCC6E6", 0.075), ("#A7C4E6", 0.175), ("#98BDE0", 0.225), ("#8CB6E0", 0.325), ("#8AB6E8", 0.45), ("#61A1EA", 0.45),
+                ("#68AAEF", 0.525), ("#7BBBFC", 0.625), ("#87C9FB", 0.725), ("#92D8FE", 0.825), ("#9DE8FC", 0.925), ("#9BEEF9", 0.975)], "the palest frame")
     }
 
     @Test("every default-button state draws: pressed is the held blue, disabled is the grey button's, focus adds the glow")
@@ -144,11 +151,11 @@ struct WaterControlTests {
         }
     }
 
-    @Test("the stylesheet draws the default button's gloss as a ::before and the focus glow as a box-shadow")
+    @Test("the stylesheet draws the focus glow as a box-shadow and no longer lays a gloss over the default button")
     func stylesheet() throws {
         let css = try ThemeCSSEmitter.emit(water)
         let scope = "[data-theme-name=\"water\"]"
-        #expect(css.contains("\(scope) .dt-button--primary::before"), "the gloss is the default (primary) button's ::before")
+        #expect(!css.contains("\(scope) .dt-button--primary::before"), "no gloss ::before: the measured gel has the highlight in it")
         #expect(css.lowercased().contains("#849cb5"), "the focus glow")
     }
 }
