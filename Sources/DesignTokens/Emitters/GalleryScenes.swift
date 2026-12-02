@@ -375,6 +375,8 @@ static let sharedScene = """
         case .windowBoxZoom: return bar("dt-titlebar__box dt-titlebar__box--zoom", "")
         case .windowBoxMinimize: return bar("dt-titlebar__box dt-titlebar__box--minimize", "")
         case .selection: return nil
+        // no web component draws these yet, so the page has no cell for them (the gallery app draws them)
+        case .checkbox, .checkboxChecked, .popupButton, .sliderTrack, .sliderThumb: return nil
         case .menuBar: return ok("dt-menubar") ? "<div class=\"dt-menubar\(h.cls)\"\(h.attrs)><span class=\"dt-menubar__item\">File</span></div>" : nil
         case .menuBarItem: return ok("dt-menubar") ? "<div class=\"dt-menubar\"><span class=\"dt-menubar__item\(h.cls)\"\(h.attrs)>File</span></div>" : nil
         case .menu: return styled.hasBlock("dt-menu") ? "<div class=\"dt-menu\(h.cls)\"\(h.attrs)><div class=\"dt-menu__item\">Item</div></div>" : nil

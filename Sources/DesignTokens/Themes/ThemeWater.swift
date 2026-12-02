@@ -86,6 +86,12 @@ public extension Theme {
             // the default button, read from a live 10.3's Log Out dialog (a screen recording, 2026-12-02): the darkest and palest frames of its
             // pulse, one stop per chosen guest row of the 20 px button (the step at 45% is the hard step between the bands)
             ("gelPeak", [0xBCC6E6, 0xA7C4E6, 0x98BDE0, 0x8CB6E0, 0x8AB6E8, 0x61A1EA, 0x68AAEF, 0x7BBBFC, 0x87C9FB, 0x92D8FE, 0x9DE8FC, 0x9BEEF9]),
+            // the General Preferences controls (a 2x screenshot of a live 10.3, read 2026-12-02), one stop per chosen guest row
+            ("chk", [0xF9F9F9, 0xF3F3F3, 0xEFEFEF, 0xECECEC, 0xE9E9E9, 0xE9E9E9, 0xDADADA, 0xDFDFDF, 0xE6E6E6, 0xEDEDED, 0xF7F7F7, 0xFFFFFF, 0xFFFFFF]),
+            ("chkOn", [0xC9D5EC, 0xA4C1E3, 0x9AB9E0, 0x87ADDD, 0x87ADDD, 0x5F93DC, 0x6EA3E9, 0x7EB2F8, 0x8EC1FA, 0x9CD3FB, 0xB3EFFD, 0xC4FDFE]),
+            ("popup", [0xFCFCFC, 0xF0F0F0, 0xEDEDED, 0xECECEC, 0xECECEC, 0xE1E1E1, 0xE6E6E6, 0xECECEC, 0xF3F3F3, 0xF8F8F8, 0xFFFFFF, 0xFFFFFF]),
+            ("sliderTrack", [0x565656, 0x767676, 0x929292, 0xA6A6A6, 0xB0B0B0]),
+            ("sliderThumb", [0xCDD5EA, 0x9DBADE, 0x82A7D6, 0x7BA3D3, 0x719BD3, 0x719BD3, 0x5386CE, 0x6295DA, 0x75A7E8, 0x85B5F7, 0x93C4FA, 0xA4D5FB, 0xB4E4FC, 0xBDF0FD, 0xC8F9FE, 0xD0FDFE, 0xD9FEFE, 0xE5FEFF]),
             ("gel", [0xB7BDE0, 0xA3B7DE, 0x8EAFDE, 0x72A5DA, 0x6CA4E0, 0x3C87DA, 0x4591E3, 0x54A0F4, 0x60AFFE, 0x6ABDFE, 0x71CBFD, 0x70CDF7]),
         ]
         for (name, stops) in discs + controls {
@@ -93,7 +99,7 @@ public extension Theme {
         }
         let lines: [String: UInt32] = [
             "btnOutline": 0x6D6D6D, "dockSlab": 0x7582A3, "dockTopLine": 0x1B3068, "menuLine": 0xACACAC, "grooveLine": 0xABABAB, "thumbBlue": 0x1538AC, "thumbDark": 0x5C5C5C, "thumbCapTop": 0x2655B2,
-            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xCDD0D2, "menuRuleLight": 0xEEF0F2, "menuTopLine": 0x838383, "menuStripeA": 0xEAEDEF, "menuStripeB": 0xE9ECEF, "menuStripeC": 0xE5E8EB, "menuStripeD": 0xE6E9EB, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "gelTop": 0x24248E, "gelSide": 0x115EC8, "gelFoot": 0x555557, "focusGlow": 0x849CB5,
+            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xCDD0D2, "menuRuleLight": 0xEEF0F2, "menuTopLine": 0x838383, "menuStripeA": 0xEAEDEF, "menuStripeB": 0xE9ECEF, "menuStripeC": 0xE5E8EB, "menuStripeD": 0xE6E9EB, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "chkTop": 0x666666, "chkLeft": 0xABABAB, "chkFoot": 0x343434, "chkRight": 0xA6A6A6, "chkOnTop": 0x000058, "chkOnSide": 0x115EC8, "chkOnFoot": 0x353535, "popupTop": 0x8B8B8B, "popupSide": 0x8B8B8B, "popupFoot": 0x505050, "popupCell": 0x7BAEF0, "sliderThumbTop": 0x000061, "sliderThumbSide": 0x4075C2, "sliderThumbFoot": 0x7C7C7C, "gelTop": 0x24248E, "gelSide": 0x115EC8, "gelFoot": 0x555557, "focusGlow": 0x849CB5,
             "fieldOutline": 0x7C7C7C, "fieldInner": 0xC3C3C3, "fieldFoot": 0xDDDDDD,
         ]
         for (name, value) in lines { extras[name] = B.adaptive(value) }
@@ -171,6 +177,29 @@ public extension Theme {
         // the default button breathes between the darkest and palest frames of the recording: one full cycle per guest second, so half a second
         // each way (the guest's own countdown ticked at the same rate as the pulse's cycle, so this is guest time, not the emulator's speed)
         defaultRest.pulse = PulseSpec(layer: 0, period: 0.5, alternate: GradientSpec(literalAngle: 180, gelBands.enumerated().map { GradientStop(colour: ref("gelPeak\($0.offset)"), position: $0.element) }))
+        // The General Preferences controls (a 2x screenshot of a live 10.3, 2026-12-01, read 2026-12-02). A checkbox is 14 guest rows with a step at
+        // row 6; the checked one is the default button's blue gel, the unchecked one the grey button's. The corner radius, the checked box's sides, the
+        // popup's sides, a thumb's radius and the checked box's row 4 (the tick covers it, so it takes row 3's neighbour) are chosen. Not drawn: the
+        // tick, the thumb's pointed foot, the soft shadow rows under a foot, and the popup stepper's left edge line and any gradient in its cell.
+        func box(_ name: String, _ positions: [Double], _ edges: Edges, radius: CornerRadius, extra: [SurfaceLayer] = []) -> SurfaceRecipe {
+            SurfaceRecipe(layers: [gel(name, positions)] + extra, edges: edges, radius: radius, backdropBlur: nil, ink: ref("ink"), scale: .free)
+        }
+        func sides(_ top: String, _ left: String, _ foot: String, _ right: String) -> Edges {
+            Edges(top: [step(top)], leading: [step(left)], bottom: [step(foot)], trailing: [step(right)])
+        }
+        let step14 = 6.0 / 14
+        let checkbox = box("chk", [1, 2, 3, 4, 5].map { (Double($0) + 0.5) / 14 } + [step14, step14] + [7, 8, 9, 10, 11, 12].map { (Double($0) + 0.5) / 14 },
+                           sides("chkTop", "chkLeft", "chkFoot", "chkRight"), radius: .uniform(2))
+        let checkboxOn = box("chkOn", [1, 2, 3, 5].map { (Double($0) + 0.5) / 14 } + [step14, step14] + [7, 8, 9, 10, 11, 12].map { (Double($0) + 0.5) / 14 },
+                             sides("chkOnTop", "chkOnSide", "chkOnFoot", "chkOnSide"), radius: .uniform(2))
+        let step21 = 9.0 / 21
+        let popupCell = SurfaceLayer.inset(by: Insets(top: 1, leading: 99, bottom: 1, trailing: 1), height: nil, radius: .uniform(3), paint: .fill(ref("popupCell")))
+        let popup = box("popup", [1, 3, 5, 8].map { (Double($0) + 0.5) / 21 } + [step21, step21] + [10, 12, 14, 16, 18, 19].map { (Double($0) + 0.5) / 21 },
+                        sides("popupTop", "popupSide", "popupFoot", "popupSide"), radius: .uniform(4), extra: [popupCell])
+        let sliderTrack = SurfaceRecipe(layers: [gel("sliderTrack", (0..<5).map { (Double($0) + 0.5) / 5 })], edges: nil, radius: .capsule, backdropBlur: nil, ink: ref("ink"), scale: .free)
+        let step19 = 6.0 / 19
+        let sliderThumb = box("sliderThumb", [1, 2, 3, 4, 5].map { (Double($0) + 0.5) / 19 } + [step19, step19] + [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map { (Double($0) + 0.5) / 19 },
+                              sides("sliderThumbTop", "sliderThumbSide", "sliderThumbFoot", "sliderThumbSide"), radius: .uniform(3))
         // a text field: white, a #7C7C7C outline, a lighter line inside it, and a pale line under the foot (read from a live 10.3)
         let fieldSide = [step("fieldOutline"), step("fieldInner")]
         let fieldEdges = Edges(top: fieldSide, leading: fieldSide, bottom: [step("fieldOutline"), step("fieldFoot")], trailing: fieldSide)
@@ -243,6 +272,8 @@ public extension Theme {
             .windowBoxZoom: [.rest: light("zoom", rim: "zoomRim"), .disabled: dim],
             .button: [.rest: buttonRest, .active: buttonHeld, .disabled: buttonOff, .focus: glowing(buttonRest)],
             .buttonDefault: [.rest: defaultRest, .active: buttonHeld, .disabled: buttonOff, .focus: glowing(defaultRest)],
+            .checkbox: [.rest: checkbox], .checkboxChecked: [.rest: checkboxOn], .popupButton: [.rest: popup],
+            .sliderTrack: [.rest: sliderTrack], .sliderThumb: [.rest: sliderThumb],
             .field: [.rest: fieldRest, .disabled: fieldOff, .focus: glowing(fieldRest)],
             .menuBar: [.rest: gradientRecipe("menuBar", [0, 2.0 / 3, 1], edges: barFoot)],
             .menu: [.rest: menuBox],

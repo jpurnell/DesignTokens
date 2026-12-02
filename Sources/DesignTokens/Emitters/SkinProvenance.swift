@@ -128,13 +128,17 @@ enum SkinProvenance {
              anchor: "Slice 5 choices"),
         Item(kind: .chosen, text: "The pulse's curve between its two read ends (a straight crossfade). The gallery shows the two ends as still cells.",
              anchor: "Slice 6 choices"),
+        Item(kind: .measured, text: "The checkbox (unchecked and checked), the popup button and the slider's track and thumb: their sizes, outlines, gel bands and steps, from a 2x screenshot of the General preferences.",
+             anchor: "**Preferences controls (10.3, 2026-12-01).**"),
+        Item(kind: .chosen, text: "The checkbox, popup and thumb corner radii, the checked box's and the popup's side outlines, the checked box's fourth row, and the popup stepper's flat fill (one row read). The tick, the thumb's pointed foot and the shadow rows under a foot are not drawn.",
+             anchor: "**Not read.** The tick's exact shape"),
         Item(kind: .measured, text: "The dock shelf: a flat blue-grey slab with a darker line along its top.",
              anchor: "**Dock (10.3).**"),
         Item(kind: .chosen, text: "The dock's tile size and look, the magnification of a hovered tile, the shelf's padding, and its opacity (translucent in the original, opaque here).",
              anchor: "Slice 7 choices"),
         Item(kind: .chosen, text: "Ten original icons in the manner of the era (a folder, a document, an application, a disk, mail, a calendar, a clock, a terminal, preferences, a trash can): made for this package, not traced from or copied from any system's artwork.",
              anchor: "Slice 8 choices"),
-        Item(kind: .notMeasured, text: "Several states were not read from the oracle: a sheet, the pressed thumb and the Preferences controls.",
+        Item(kind: .notMeasured, text: "Several states were not read from the oracle: a sheet, the pressed thumb, the tool-tab bar, and the pressed and disabled checkbox, popup and slider.",
              anchor: "the Aqua stripe pattern's phase and period"),
     ]
 
