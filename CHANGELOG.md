@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-03
+
 ### Added
 - **A new theme, `princeton2000` ("Princeton 2000").** The Class of 2000's look for the reunions site and for its charts and other digital work. It recreates the live site as it is, light and dark: the neutrals read from its Ignite theme blocks (ink `#212529`, page white, surface `#F8F9FA`, rule `#DEE2E6`; dark `#DEE2E6`, `#212529`, `#2B3035`, `#495057`), the brand orange `#EE7F2D` (`#FF9F4D` in dark; lighter than Princeton's own `#E77500` because the logo needs it), the site's hover orange and near-black as extras, and its type (Libre Franklin and TAY Lennon, each behind the system sans). Departures, for accessibility: `link` is a darker orange (`#B1530E`, 5.11:1 on white; the site's orange links are 2.72:1), and `onAccent` is `#212529`. Eight series with authored dark values and grey-to-orange ramps with dark versions for the site's lighter dark page. The ledger holds the validator's 18 exact findings. Registered after `princeton`; `Generated/` has its files. Design: `project/plans/proposals/2026-12-03_ReunionsSite.md`.
 
@@ -785,7 +787,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.23.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.24.0...HEAD
+[0.24.0]: https://github.com/jpurnell/DesignTokens/compare/0.23.0...0.24.0
 [0.23.0]: https://github.com/jpurnell/DesignTokens/compare/0.22.0...0.23.0
 [0.22.0]: https://github.com/jpurnell/DesignTokens/compare/0.21.0...0.22.0
 [0.21.0]: https://github.com/jpurnell/DesignTokens/compare/0.20.0...0.21.0
