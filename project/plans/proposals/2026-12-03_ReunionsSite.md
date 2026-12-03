@@ -1,6 +1,6 @@
 # Design Proposal: the Princeton 2000 reunions site on DesignTokens
 
-**Status:** Approved by the owner 2026-12-03 with the decisions below. Step 1 done: the `princeton2000` theme is in the package (unreleased). Nothing in the site has been changed yet. **Master Plan Reference:** Phase 2, "Ignite site adopts it" (the first site to do so was justinpurnell.com; this is the second, and the first one many people other than the owner will see).
+**Status:** Approved by the owner 2026-12-03. Phase A built and deployed to staging (`staging.princeton2000.org`, 2026-12-03); production not yet deployed. Phase B decided: links stay the logo orange (see "Phase B outcome"). Theme released in 0.25.0. **Master Plan Reference:** Phase 2, "Ignite site adopts it" (the first site to do so was justinpurnell.com; this is the second, and the first one many people other than the owner will see).
 
 ## Problem
 `reunions.princeton2000.org` will be read by the whole class for several years. Its look lives in three unrelated places, none of them the design system, and it sits on top of a framework the owner may leave:
@@ -74,3 +74,23 @@ Changing the site's content or structure; replacing Bootstrap before Phase D; bu
 
 ## Step 1 as built (2026-12-03)
 `Theme.princeton2000` (registered after `princeton`): the site's light and dark neutrals read from its live `[data-bs-theme]` blocks (ink `#212529` / `#DEE2E6`, page `#FFFFFF` / `#212529`, surface `#F8F9FA` / `#2B3035`, rule `#DEE2E6` / `#495057`), the accent `#EE7F2D` / `#FF9F4D`, extras `accentHover`, `linkHover` and `secondary`, a text-safe `link` (`#B1530E`, 5.11:1; dark `#FF9F4D`), eight series with authored dark values, grey-to-orange ramps with dark versions for the site's page, and the site's type (Libre Franklin 16 px at 1.15 for text, TAY Lennon for headings and display). The ledger holds the 18 findings the validator makes (the site's own light marks under 3:1, inherited ramp end, the dark orange outside the band, two colour-vision pairs). Tests: `Princeton2000ThemeTests`.
+
+## Phase A as built and verified (2026-12-03)
+Site repo `Princeton2000/ReunionsCode` (local `Princeton/Website/ExampleSite`), commits `b540187c8` (the work) and `98f43d50a` (the staging build). DesignTokens 0.25.0 supplies the theme, the `:root` scope (`ThemeCSSEmitter.emit(_:scope:)`, `--scope`), and the `brand` extra (the logo orange, the same in both appearances: the old CSS hard-coded it for links and navigation in dark mode too, which `accent` does not give).
+- **Files:** generated `Assets/css/tokens.css`; hand-written `Assets/css/site.css` (208 lines) replacing `theme.css` and `layout.css`; `STYLE.md`; `scripts/sync-tokens.sh`; `Sources/Themes/ClassPalette.swift` (theme colours as hex strings, no Ignite import because both have a `Theme`), `BrandColors.swift` (Apple Music and Spotify), the Ignite theme structs and `NavBar` reading the tokens.
+- **Why `:root`:** Ignite has no public way to put an attribute on `<html>` or `<body>` (its `CoreAttributes` are internal), so a `[data-theme-name]` scope could not be wired in.
+- **Tests (13, `Tests/SiteTests`):** `tokens.css` equals a fresh emit; `site.css` has no colour literal, no font name or `@font-face`, no Ignite selector, no vendor-prefixed animation, only defined variables, no redefined token; the layout links `tokens.css` first and not the old files; no colour literal in `Sources` or `Includes` (third-party brand colours in one file); link contrast in the generated file. Each rule was broken once and the test failed.
+- **Fidelity evidence:** Ignite's generated `ignite-core.min.css` is byte-identical before and after; the page HTML differs only by the removed injected `<script>` and two inline styles turned into classes; 72 screenshots (12 pages, 3 widths, light and dark) compared with the old build of the same sources, with a measured noise floor of 8 per channel (22 at worst) on identical content. Above it: the FAQ question order differs (see open items), one badge, and 31 pixels of anti-aliasing on the library page.
+- **Known deviations:** the `.text-bg-primary` badge (letters page) is the brand orange at half strength, a pale peach; the old rule was a literal gold, `#D89523` at half strength, which the theme does not hold. The active dropdown item is the theme's near-black (was `#444`). Dropped as a no-op: `padding-left: 5` (no unit).
+- **Staging deploy:** `deploy.sh` always runs `git add -A` and pushes `origin main` (it only warns off `main`), so the branch was fast-forwarded into `main` first; the build was inspected before committing (141 files, all under `docs/`).
+
+## Phase B outcome (owner, 2026-12-03)
+Phase B switched links, navigation and open accordion headings to the theme's `link` (`#B1530E`, 5.1:1; dark `#FF9F4D`) and gave the badge ink text. Built, tested (4 new tests) and looked at, then **rejected as the baseline: "way off brand"**. The logo orange stays for links. Decision: the accessible colours are an option to offer, not the default; the owner suggested a toggle. The tested CSS is on the site repo's `accessible-links` branch (unmerged).
+Open design for that option: a no-JS hook first (`@media (prefers-contrast: more)` switches `a`, `.nav-link`, `.accordion-button` and the badge text to `--link` and `--ink`), and an in-page toggle (a button, a `data-contrast` attribute, remembered in `localStorage`) if wanted. Either is portable to Ghost.
+
+## Open items
+- **Badge colour:** match the old gold exactly by adding a `highlight` colour (`#D89523`) to the theme (0.25.1), or keep the peach.
+- **Dark mode links:** the dark `link` is `#FF9F4D`; the old links were `#EE7F2D`, which also passes 4.5:1 on the dark page (5.66) and surface (4.89). Matters only for the accessible option.
+- **Production:** not deployed; staging is awaiting the owner's look.
+- **Pre-existing, found on the way, not changed:** the FAQ questions come out in a different order on every build (probably unordered collections in the Swift); the repo tracks an Emacs autosave, `Resources/#library.json#`; `deploy.sh` commits with `git add -A` and pushes `main` regardless of branch.
+- **Accessibility, for the option:** the badge's white text on its pale fill is about 1.8:1.
