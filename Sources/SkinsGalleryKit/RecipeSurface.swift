@@ -95,6 +95,7 @@ public struct RecipeSurface: View {
         case .popupButton: CGSize(width: 120, height: 21)
         case .sliderTrack: CGSize(width: 120, height: 5)
         case .sliderThumb: CGSize(width: 16, height: 19)
+        case .sheet: CGSize(width: 240, height: 120)
         }
     }
 

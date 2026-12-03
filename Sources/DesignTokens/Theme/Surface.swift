@@ -610,6 +610,9 @@ public enum SurfaceRole: String, Sendable, Hashable, Codable, CaseIterable {
     case sliderTrack
     /// A slider's thumb (authored for a horizontal slider). A pointed foot cannot be drawn by a recipe, so a theme draws its straight part.
     case sliderThumb
+    /// A sheet: the panel that slides down from a window's title bar (Customize Toolbar, Save). It has a pinstripe body, a top edge and a shadow at
+    /// its sides; the button bar along its foot is not modelled.
+    case sheet
 }
 
 /// A state a control can be in.
