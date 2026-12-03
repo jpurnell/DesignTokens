@@ -12,10 +12,14 @@ import Foundation
 public enum ThemeEmitError: Error, Equatable, Sendable, CustomStringConvertible {
     /// The id is not a slug (see ``ThemeIdentity/isValidID(_:)``). Carries the id as given.
     case invalidID(String)
+    /// The CSS scope is empty or could end the rule early (a brace, comma, semicolon, comment marker or line break). Carries the scope as given.
+    case invalidScope(String)
 
     /// A sentence saying what was wrong with the id and what an id may be.
     public var description: String {
         switch self {
+        case .invalidScope(let scope):
+            "CSS scope \(String(reflecting: String(scope.prefix(40)))) is not one selector: it must not be empty or contain '{', '}', ',', ';', '/*' or a line break"
         case .invalidID(let id):
             "theme id \(String(reflecting: String(id.prefix(40)))) is not a slug: 1 to 64 lower-case letters, digits, '-', '_' or '+', starting with a letter or digit, with no '--'"
         }
@@ -142,6 +146,14 @@ public enum ThemeIdentity {
     /// One code point as a CSS hex escape. NUL, which CSS does not allow, becomes the replacement character's escape.
     private static func cssEscape(_ scalar: Unicode.Scalar) -> String {
         "\\" + String(scalar.value == 0 ? 0xFFFD : scalar.value, radix: 16, uppercase: true) + " "
+    }
+
+    /// Throws ``ThemeEmitError/invalidScope(_:)`` unless `scope` is one plain selector (so it cannot close the rule it is written into).
+    static func requireValidScope(_ scope: String) throws -> String {
+        let trimmed = scope.trimmingCharacters(in: .whitespaces)
+        let forbidden = ["{", "}", ",", ";", "/*", "*/", "\n", "\r"]
+        guard !trimmed.isEmpty, !forbidden.contains(where: trimmed.contains) else { throw ThemeEmitError.invalidScope(scope) }
+        return trimmed
     }
 
     /// Throws ``ThemeEmitError/invalidID(_:)`` unless `theme.id` is a slug. Every emitter that writes the id calls this first.

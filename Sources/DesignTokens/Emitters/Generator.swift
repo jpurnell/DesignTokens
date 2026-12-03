@@ -52,6 +52,8 @@ public enum GeneratorError: Error, Sendable, Equatable {
     case unknownFormat(String)
     /// A flag that needs a value has none.
     case missingValue(String)
+    /// `--scope` without `--theme`: it would rewrite every theme's CSS, which is never what is wanted.
+    case scopeNeedsTheme
 }
 
 /// The generator behind `design-tokens`: plans the files, writes them, and answers `list`.
@@ -74,8 +76,9 @@ public enum Generator {
     ///   - themes: The themes to emit.
     ///   - includeDefaults: Whether to include `tokens.css` and `tokens.json`.
     ///   - formats: The kinds of file to keep, or `nil` for all of them.
+    ///   - scope: The selector the themes' CSS custom properties are written under, or `nil` for each theme's `[data-theme-name]` attribute.
     public static func files(for themes: [Theme] = Theme.all, includeDefaults: Bool = true,
-                             formats: Set<GeneratedFormat>? = nil) throws -> [GeneratedFile] {
+                             formats: Set<GeneratedFormat>? = nil, scope: String? = nil) throws -> [GeneratedFile] {
         var files: [(GeneratedFormat, GeneratedFile)] = []
         if includeDefaults {
             files.append((.css, GeneratedFile(path: "tokens.css", contents: CSSEmitter.emit())))
@@ -83,7 +86,7 @@ public enum Generator {
             files.append((.components, GeneratedFile(path: "components.css", contents: ComponentsCSSEmitter.emit())))
         }
         for theme in themes {
-            files.append((.css, GeneratedFile(path: "themes/\(theme.id).css", contents: try ThemeCSSEmitter.emit(theme))))
+            files.append((.css, GeneratedFile(path: "themes/\(theme.id).css", contents: try ThemeCSSEmitter.emit(theme, scope: scope))))
             files.append((.json, GeneratedFile(path: "themes/\(theme.id).json", contents: try ThemeJSONEmitter.emit(theme))))
             if theme.id == tumblrThemeID {
                 files.append((.tumblr, GeneratedFile(path: "themes/\(theme.id).tumblr.css", contents: try TumblrEmitter.emit(theme))))
@@ -119,7 +122,9 @@ public enum Generator {
         return files.filter { formats?.contains($0.0) ?? true }.map(\.1)
     }
 
-    /// Runs the command line: `[emit] [--all | --theme <id>] [--components] [--format <name>[,<name>]]... [directory]`, or `list`.
+    /// Runs the command line: `[emit] [--all | --theme <id> [--scope <selector>]] [--components] [--format <name>[,<name>]]... [directory]`, or `list`.
+    ///
+    /// `--scope <selector>` (with `--theme`) writes that theme's CSS under the selector instead of its `[data-theme-name]` attribute, e.g. `--scope :root`.
     ///
     /// `--components` keeps `components.css` (alone, or with the kinds `--format` names); `--all`, the default, includes it.
     ///
@@ -138,6 +143,7 @@ public enum Generator {
         var themeID: String?
         var directory: String?
         var formats: Set<GeneratedFormat>?
+        var scope: String?
         var index = 0
         while index < arguments.count {
             let argument = arguments[index]
@@ -148,6 +154,10 @@ public enum Generator {
                 guard index + 1 < arguments.count else { throw GeneratorError.missingValue("--theme") }
                 index += 1
                 themeID = arguments[index]
+            case "--scope":
+                guard index + 1 < arguments.count else { throw GeneratorError.missingValue("--scope") }
+                index += 1
+                scope = arguments[index]
             case "--components":
                 formats = (formats ?? []).union([.components])
             case "--format":
@@ -166,10 +176,11 @@ public enum Generator {
             }
             index += 1
         }
+        if scope != nil, themeID == nil { throw GeneratorError.scopeNeedsTheme }
         let files: [GeneratedFile]
         if let themeID {
             guard let theme = Theme.named(themeID) else { throw GeneratorError.unknownTheme(themeID) }
-            files = try Self.files(for: [theme], includeDefaults: false, formats: formats)
+            files = try Self.files(for: [theme], includeDefaults: false, formats: formats, scope: scope)
         } else {
             files = try Self.files(formats: formats)
         }
