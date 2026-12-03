@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **`ThemeCSSEmitter.emit(_:scope:)` and `design-tokens emit --theme <id> --scope <selector>`.** A theme's CSS is still scoped to `[data-theme-name="<id>"]` by default; a site that cannot put an attribute on its own `<html>` (Ignite exposes none) asks for `:root` and gets the same declarations, dark and contrast blocks and surface rules under it. The scope must be one plain selector (no brace, comma, semicolon, comment or line break), or `ThemeEmitError.invalidScope` is thrown; `--scope` needs `--theme` (`GeneratorError.scopeNeedsTheme`). Needed by the reunions site, whose `tokens.css` is the `princeton2000` theme under `:root`.
+
 ## [0.24.0] - 2026-12-03
 
 ### Added
