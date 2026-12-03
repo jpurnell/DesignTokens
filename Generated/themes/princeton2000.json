@@ -193,6 +193,10 @@
         "light" : "#B04A00",
         "lightIncreased" : "#8F3B00"
       },
+      "brand" : {
+        "dark" : "#EE7F2D",
+        "light" : "#EE7F2D"
+      },
       "linkHover" : {
         "dark" : "#FFBF7D",
         "light" : "#8B420B"
