@@ -235,6 +235,7 @@
       }
     },
     "marks" : {
+      "annotationBackingOpacity" : 0.75,
       "areaOpacity" : 0.22,
       "bandOpacity" : 0.14,
       "barCornerRadius" : 3,

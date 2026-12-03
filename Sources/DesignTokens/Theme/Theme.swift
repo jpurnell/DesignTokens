@@ -103,7 +103,7 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
     /// Required keys: everything, including `conformance`, `extras`, `colourOverrides` and `rampOverrides`
     /// (added in 0.5.0). Only the fields added after 0.5.0 default when absent: `layout.annotationRadius`
     /// (0), `marks.areaOpacity` (0.22), `marks.fillOpacity` (0.35) and `marks.detailLineWidth` (1.5), all
-    /// 0.6.0; and the optionals `shadow`, `tagMark`, `platformStyle`, `system` and the increased-contrast
+    /// 0.6.0; `marks.annotationBackingOpacity` (0.75), added after 0.23.0; and the optionals `shadow`, `tagMark`, `platformStyle`, `system` and the increased-contrast
     /// colours, whose absence means "none".
     public init(from decoder: any Decoder) throws {
         let raw = try RawJSON(from: decoder)

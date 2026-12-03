@@ -700,7 +700,11 @@ public struct MarkSpec: Sendable, Hashable, Codable {
     public var defaultEmphasis: EmphasisDefault
     /// The colour role of an emphasised mark. Added in 0.6.0; ``ColorRole/accent`` for every theme.
     public var emphasisFill: ColorRole
+    /// Opacity of the backing behind an annotation drawn over a plot, so that what is under it still shows.
+    public var annotationBackingOpacity: Double
 
+    /// The backing opacity unless a theme chooses another.
+    public static let defaultAnnotationBackingOpacity = 0.75
     /// The area opacity a UI package draws today.
     public static let defaultAreaOpacity = 0.22
     /// The box and slice fill opacity a UI package draws today.
@@ -711,6 +715,7 @@ public struct MarkSpec: Sendable, Hashable, Codable {
     private enum CodingKeys: String, CodingKey {
         case lineWidth, pointSize, bandOpacity, selectedLineWidth, barFill, barWidthRatio, barCornerRadius
         case lineEnd, tagMark, areaOpacity, fillOpacity, detailLineWidth, defaultFill, defaultEmphasis, emphasisFill
+        case annotationBackingOpacity
     }
 
     /// Decodes mark settings; the fields added in 0.6.0 take a UI package's current behaviour when absent.
@@ -731,6 +736,8 @@ public struct MarkSpec: Sendable, Hashable, Codable {
         defaultFill = try c.decodeIfPresent(MarkFill.self, forKey: .defaultFill) ?? .series
         defaultEmphasis = try c.decodeIfPresent(EmphasisDefault.self, forKey: .defaultEmphasis) ?? EmphasisDefault.none
         emphasisFill = try c.decodeIfPresent(ColorRole.self, forKey: .emphasisFill) ?? .accent
+        annotationBackingOpacity = try c.decodeIfPresent(Double.self, forKey: .annotationBackingOpacity)
+            ?? Self.defaultAnnotationBackingOpacity
     }
 
     /// Creates mark settings.
@@ -739,7 +746,9 @@ public struct MarkSpec: Sendable, Hashable, Codable {
                 tagMark: TagMark? = nil, areaOpacity: Double = MarkSpec.defaultAreaOpacity,
                 fillOpacity: Double = MarkSpec.defaultFillOpacity,
                 detailLineWidth: Double = MarkSpec.defaultDetailLineWidth, defaultFill: MarkFill = .series,
-                defaultEmphasis: EmphasisDefault = .none, emphasisFill: ColorRole = .accent) {
+                defaultEmphasis: EmphasisDefault = .none, emphasisFill: ColorRole = .accent,
+                annotationBackingOpacity: Double = MarkSpec.defaultAnnotationBackingOpacity) {
+        self.annotationBackingOpacity = annotationBackingOpacity
         self.defaultFill = defaultFill
         self.defaultEmphasis = defaultEmphasis
         self.emphasisFill = emphasisFill
