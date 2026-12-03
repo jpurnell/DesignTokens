@@ -18,8 +18,8 @@ public extension Theme {
     /// seen. That makes this theme a different one from ``princeton``.
     ///
     /// **The deliberate departures (accessibility):** `link` is `#B1530E` (5.11:1 on the page, 4.84 on the surface), because the site's own
-    /// orange links are 2.72:1 on white and fail WCAG AA for text. The brand orange stays as `accent` and the site's hover orange as the
-    /// `accentHover` extra, so the site can look as it does until it chooses to use `link`. `onAccent` is `#212529` (the orange with white
+    /// orange links are 2.72:1 on white and fail WCAG AA for text. The brand orange stays as `accent`; the `brand` extra is the same orange in
+    /// both appearances (the site hard-codes it, in dark too) and `accentHover` is the site's hover orange, so the site can look as it does until it chooses to use `link`. `onAccent` is `#212529` (the orange with white
     /// on it is 2.72:1). `positive`, `negative`, `warning` and `muted` are Swiss's, which are already text-safe.
     ///
     /// **Chosen, not read from the site:** the dark values of the series other than the orange; the dark red; the ramps (grey to the brand orange, the dark ones for the lighter page); the chart structure, which is Swiss's (a rule
@@ -65,6 +65,9 @@ public extension Theme {
         palette.extraRamps = [:]
         palette.extras = [
             ThemePalette.alertName: swiss.palette.extras[ThemePalette.alertName] ?? B.adaptive(0xB04A00, dark: 0xFF7A3D),
+            // The logo's orange, the same in both appearances. The site sets its links, navigation and name in this orange in dark as well
+            // as light (the dark accent, #FF9F4D, is for the site's own Bootstrap theme), so it needs a colour that does not follow `accent`.
+            "brand": B.adaptive(0xEE7F2D, dark: 0xEE7F2D),
             "accentHover": B.adaptive(0xCC6B26, dark: 0xFFBF7D),
             "linkHover": B.adaptive(0x8B420B, dark: 0xFFBF7D),
             "secondary": B.adaptive(0x2D2C2F, dark: 0x4D4C4F),

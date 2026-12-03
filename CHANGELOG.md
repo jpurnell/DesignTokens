@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **`princeton2000` gains a `brand` extra: the logo's orange, `#EE7F2D` in both appearances.** The reunions site sets its links, navigation and name in that orange in dark mode as well as light, while the theme's dark `accent` is the brighter `#FF9F4D` (the site's Bootstrap theme), so a site that must look as it does needs a colour that does not follow `accent`. Emitted as `--extra-brand`. Tests: `Princeton2000ThemeTests.brand`.
 - **`ThemeCSSEmitter.emit(_:scope:)` and `design-tokens emit --theme <id> --scope <selector>`.** A theme's CSS is still scoped to `[data-theme-name="<id>"]` by default; a site that cannot put an attribute on its own `<html>` (Ignite exposes none) asks for `:root` and gets the same declarations, dark and contrast blocks and surface rules under it. The scope must be one plain selector (no brace, comma, semicolon, comment or line break), or `ThemeEmitError.invalidScope` is thrown; `--scope` needs `--theme` (`GeneratorError.scopeNeedsTheme`). Needed by the reunions site, whose `tokens.css` is the `princeton2000` theme under `:root`.
 
 ## [0.24.0] - 2026-12-03

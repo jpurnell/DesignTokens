@@ -47,6 +47,14 @@ struct Princeton2000ThemeTests {
         #expect(secondary.light.hex == "#2D2C2F" && secondary.dark?.hex == "#4D4C4F")
     }
 
+    @Test("the logo's orange is an extra, #EE7F2D in both appearances: the site hard-codes it for links, the nav and the site name, light and dark")
+    func brand() throws {
+        let brand = try extra("brand")
+        #expect(brand.light.hex == "#EE7F2D" && brand.dark?.hex == "#EE7F2D")
+        #expect(brand.light.hex == light(.accent), "it is the light accent")
+        #expect(try brand.dark?.hex != dark(.accent), "the dark accent is the brighter #FF9F4D; the brand does not follow it")
+    }
+
     @Test("link text is at least 4.5:1 on the page and the surface in both appearances, and its hover is darker (lighter in dark)")
     func linkContrast() throws {
         let link = theme.palette.link, hover = try extra("linkHover")
