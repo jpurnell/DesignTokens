@@ -81,7 +81,7 @@ Site repo `Princeton2000/ReunionsCode` (local `Princeton/Website/ExampleSite`), 
 - **Why `:root`:** Ignite has no public way to put an attribute on `<html>` or `<body>` (its `CoreAttributes` are internal), so a `[data-theme-name]` scope could not be wired in.
 - **Tests (13, `Tests/SiteTests`):** `tokens.css` equals a fresh emit; `site.css` has no colour literal, no font name or `@font-face`, no Ignite selector, no vendor-prefixed animation, only defined variables, no redefined token; the layout links `tokens.css` first and not the old files; no colour literal in `Sources` or `Includes` (third-party brand colours in one file); link contrast in the generated file. Each rule was broken once and the test failed.
 - **Fidelity evidence:** Ignite's generated `ignite-core.min.css` is byte-identical before and after; the page HTML differs only by the removed injected `<script>` and two inline styles turned into classes; 72 screenshots (12 pages, 3 widths, light and dark) compared with the old build of the same sources, with a measured noise floor of 8 per channel (22 at worst) on identical content. Above it: the FAQ question order differs (see open items), one badge, and 31 pixels of anti-aliasing on the library page.
-- **Known deviations:** the `.text-bg-primary` badge (letters page) is the brand orange at half strength, a pale peach; the old rule was a literal gold, `#D89523` at half strength, which the theme does not hold. The active dropdown item is the theme's near-black (was `#444`). Dropped as a no-op: `padding-left: 5` (no unit).
+- **Known deviations:** the `.text-bg-primary` badge (letters page) is the brand orange at half strength, a pale peach (accepted by the owner, 2026-12-03); the old rule was a literal gold, `#D89523` at half strength, which the theme does not hold. The active dropdown item is the theme's near-black (was `#444`). Dropped as a no-op: `padding-left: 5` (no unit).
 - **Staging deploy:** `deploy.sh` always runs `git add -A` and pushes `origin main` (it only warns off `main`), so the branch was fast-forwarded into `main` first; the build was inspected before committing (141 files, all under `docs/`).
 
 ## Phase B outcome (owner, 2026-12-03)
@@ -89,7 +89,7 @@ Phase B switched links, navigation and open accordion headings to the theme's `l
 Open design for that option: a no-JS hook first (`@media (prefers-contrast: more)` switches `a`, `.nav-link`, `.accordion-button` and the badge text to `--link` and `--ink`), and an in-page toggle (a button, a `data-contrast` attribute, remembered in `localStorage`) if wanted. Either is portable to Ghost.
 
 ## Open items
-- **Badge colour:** match the old gold exactly by adding a `highlight` colour (`#D89523`) to the theme (0.25.1), or keep the peach.
+- ~~**Badge colour:** match the old gold exactly by adding a `highlight` colour (`#D89523`) to the theme (0.25.1), or keep the peach.~~ **Decided (owner, 2026-12-03): the peach is fine as it is.** No `highlight` colour, no 0.25.1 for this.
 - **Dark mode links:** the dark `link` is `#FF9F4D`; the old links were `#EE7F2D`, which also passes 4.5:1 on the dark page (5.66) and surface (4.89). Matters only for the accessible option.
 - **Production:** not deployed; staging is awaiting the owner's look.
 - **Pre-existing, found on the way, not changed:** the FAQ questions come out in a different order on every build (probably unordered collections in the Swift); the repo tracks an Emacs autosave, `Resources/#library.json#`; `deploy.sh` commits with `git add -A` and pushes `main` regardless of branch.
