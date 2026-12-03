@@ -99,7 +99,7 @@ public extension Theme {
         }
         let lines: [String: UInt32] = [
             "btnOutline": 0x6D6D6D, "dockSlab": 0x7582A3, "dockTopLine": 0x1B3068, "menuLine": 0xACACAC, "grooveLine": 0xABABAB, "thumbBlue": 0x1538AC, "thumbDark": 0x5C5C5C, "thumbCapTop": 0x2655B2,
-            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xCDD0D2, "menuRuleLight": 0xEEF0F2, "menuTopLine": 0x838383, "menuStripeA": 0xEAEDEF, "menuStripeB": 0xE9ECEF, "menuStripeC": 0xE5E8EB, "menuStripeD": 0xE6E9EB, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "chkTop": 0x666666, "chkLeft": 0xABABAB, "chkFoot": 0x343434, "chkRight": 0xA6A6A6, "chkOnTop": 0x000058, "chkOnSide": 0x115EC8, "chkOnFoot": 0x353535, "popupTop": 0x8B8B8B, "popupSide": 0x8B8B8B, "popupFoot": 0x505050, "popupCell": 0x7BAEF0, "sliderThumbTop": 0x000061, "sliderThumbSide": 0x4075C2, "sliderThumbFoot": 0x7C7C7C, "gelTop": 0x24248E, "gelSide": 0x115EC8, "gelFoot": 0x555557, "focusGlow": 0x849CB5,
+            "thumbCapFoot": 0x676767, "thumbOffEdge": 0x8C8C8C, "thumbOffCap": 0xADADAD, "arrowLine": 0x9E9E9E, "arrowGlyph": 0x434343, "menuRule": 0xCDD0D2, "menuRuleLight": 0xEEF0F2, "menuTopLine": 0x838383, "menuStripeA": 0xEAEDEF, "menuStripeB": 0xE9ECEF, "menuStripeC": 0xE5E8EB, "menuStripeD": 0xE6E9EB, "btnOffOutline": 0xACACAC, "btnHeldOutline": 0x758DC3, "chkTop": 0x666666, "chkLeft": 0xABABAB, "chkFoot": 0x343434, "chkRight": 0xA6A6A6, "chkOnTop": 0x000058, "chkOnSide": 0x115EC8, "chkOnFoot": 0x353535, "popupTop": 0x8B8B8B, "popupSide": 0x8B8B8B, "popupFoot": 0x505050, "popupCell": 0x7BAEF0, "sliderThumbTop": 0x000061, "sliderThumbSide": 0x4075C2, "sliderThumbFoot": 0x7C7C7C, "gelTop": 0x24248E, "gelSide": 0x115EC8, "gelFoot": 0x555557, "focusGlow": 0x849CB5, "sheetStripeA": 0xECECEC, "sheetStripeB": 0xF0F0F0, "sheetTop0": 0xE7E7E7, "sheetTop1": 0xCACACA, "sheetTop2": 0x989898,
             "fieldOutline": 0x7C7C7C, "fieldInner": 0xC3C3C3, "fieldFoot": 0xDDDDDD,
         ]
         for (name, value) in lines { extras[name] = B.adaptive(value) }
@@ -204,6 +204,13 @@ public extension Theme {
         let fieldSide = [step("fieldOutline"), step("fieldInner")]
         let fieldEdges = Edges(top: fieldSide, leading: fieldSide, bottom: [step("fieldOutline"), step("fieldFoot")], trailing: fieldSide)
         let fieldRest = SurfaceRecipe(layers: [.fill(ref("surface"))], edges: fieldEdges, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
+        // The sheet (10.3 Customize Toolbar, 2026-12-01 screenshot): a four-row grey pinstripe (two rows #ECECEC, two #F0F0F0), three rows along the
+        // top, and a shadow at the sides. The shadow is a fit to the seven guest pixels read over white (0.24 at the edge down to nothing), not a reading.
+        let sheetShadow = ShadowLayer(shadow: ShadowSpec(colour: ColourReference(source: "ink", opacity: 0.55), radius: 6, x: 0, y: 0))
+        let sheetStripe = PatternSpec(literal: 1, 4, [ref("sheetStripeA"), ref("sheetStripeA"), ref("sheetStripeB"), ref("sheetStripeB")], smooth: true)
+        let sheetBox = SurfaceRecipe(layers: [.fill(ref("sheetStripeA")), .pattern(sheetStripe), .shadow(sheetShadow)],
+                                     edges: Edges(top: [step("sheetTop0"), step("sheetTop1"), step("sheetTop2")], leading: [], bottom: [], trailing: []),
+                                     radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
         // Menus. The bar, the lit row and the open menu are read from 10.3: the bar's gradient, the sidebar's selection blue (a lit row borrows
         // it), and (2026-12-01, a 2x screenshot of the Finder menu) the open menu's four-row blue-grey pinstripe, its one top line with no outline
         // on the other sides, and its separator. The menu's shadow is a fit to the three sides that show (black, 0.74 peak, 8 down, 14 blur), not a
@@ -277,6 +284,7 @@ public extension Theme {
             .field: [.rest: fieldRest, .disabled: fieldOff, .focus: glowing(fieldRest)],
             .menuBar: [.rest: gradientRecipe("menuBar", [0, 2.0 / 3, 1], edges: barFoot)],
             .menu: [.rest: menuBox],
+            .sheet: [.rest: sheetBox],
             .menuSeparator: [.rest: separator],
             .menuItem: [.hover: litRow, .disabled: dimRow],
             .menuBarItem: [.hover: litRow, .disabled: dimRow],

@@ -552,6 +552,21 @@
       "selection" : {
         "light" : "#4873D0"
       },
+      "sheetStripeA" : {
+        "light" : "#ECECEC"
+      },
+      "sheetStripeB" : {
+        "light" : "#F0F0F0"
+      },
+      "sheetTop0" : {
+        "light" : "#E7E7E7"
+      },
+      "sheetTop1" : {
+        "light" : "#CACACA"
+      },
+      "sheetTop2" : {
+        "light" : "#989898"
+      },
       "sliderThumb0" : {
         "light" : "#CDD5EA"
       },
@@ -5745,6 +5760,108 @@
                 "_0" : {
                   "opacity" : 1,
                   "source" : "selection"
+                }
+              }
+            }
+          ],
+          "radius" : {
+            "uniform" : {
+              "_0" : 0
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "sheet" : {
+        "rest" : {
+          "edges" : {
+            "bottom" : [
+
+            ],
+            "leading" : [
+
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "sheetTop0"
+                },
+                "width" : 1
+              },
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "sheetTop1"
+                },
+                "width" : 1
+              },
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "sheetTop2"
+                },
+                "width" : 1
+              }
+            ],
+            "trailing" : [
+
+            ]
+          },
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "sheetStripeA"
+                }
+              }
+            },
+            {
+              "pattern" : {
+                "_0" : {
+                  "cells" : [
+                    {
+                      "opacity" : 1,
+                      "source" : "sheetStripeA"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "sheetStripeA"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "sheetStripeB"
+                    },
+                    {
+                      "opacity" : 1,
+                      "source" : "sheetStripeB"
+                    }
+                  ],
+                  "height" : 4,
+                  "smooth" : true,
+                  "width" : 1
+                }
+              }
+            },
+            {
+              "shadow" : {
+                "_0" : {
+                  "inset" : false,
+                  "shadow" : {
+                    "colour" : {
+                      "opacity" : 0.55,
+                      "source" : "ink"
+                    },
+                    "radius" : 6,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "spread" : 0
                 }
               }
             }
