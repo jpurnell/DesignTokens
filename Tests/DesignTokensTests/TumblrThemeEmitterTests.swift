@@ -137,7 +137,7 @@ struct TumblrThemeEmitterTests {
     @Test("the colour-scheme meta follows the theme's appearances")
     func colourSchemeMeta() throws {
         #expect(try TumblrThemeEmitter.emit(.swiss).contains("<meta name=\"color-scheme\" content=\"light dark\"/>"))
-        #expect(try TumblrThemeEmitter.emit(.princeton).contains("<meta name=\"color-scheme\" content=\"light\"/>"))
+        #expect(try TumblrThemeEmitter.emit(.water).contains("<meta name=\"color-scheme\" content=\"light\"/>"))
         #expect(try TumblrThemeEmitter.emit(.legacyDark).contains("<meta name=\"color-scheme\" content=\"dark\"/>"))
     }
 

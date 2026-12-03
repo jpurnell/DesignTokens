@@ -235,7 +235,7 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
     ///   supplies (its accent, each series entry, its background and surface, and each text role) has a dark value. If any lacks one, the result is
     ///   ``AppearanceSupport/lightOnly`` and every dark value is removed, the receiver's included: a theme with
     ///   some dark colours and some light fallbacks is the half-dark state ``appearanceIssues`` rejects, and no
-    ///   dark value is invented. This is how ``Theme/princeton`` is built (Swiss with a light-only palette).
+    ///   dark value is invented. ``Theme/princeton`` was built this way until 2026-12-03, when its palette gained dark values.
     /// - A receiver that is already ``AppearanceSupport/lightOnly`` or ``AppearanceSupport/fixedDark`` keeps its
     ///   appearance, and any dark values the app palette brings are dropped, because that appearance has no
     ///   `dark` slot.

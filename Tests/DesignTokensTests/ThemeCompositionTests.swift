@@ -13,15 +13,23 @@ struct ThemeCompositionTests {
                  NamedAdaptive(name: "white", color: Adaptive(light: ColorValue(RGB(rgb: 0xE9D98B)), dark: ColorValue(RGB(rgb: 0xE9D98B))))],
         seriesOrder: .validatedOrder)
 
+    /// A palette with no dark values: what Princeton was until 2026-12-03, kept here as the light-only case.
+    private let lightOnlyOrange = AppPalette(
+        id: "lightorange",
+        accent: Adaptive(light: ColorValue(RGB(rgb: 0xE77500))),
+        series: [NamedAdaptive(name: "orange", color: Adaptive(light: ColorValue(RGB(rgb: 0xE77500)))),
+                 NamedAdaptive(name: "sky", color: Adaptive(light: ColorValue(RGB(rgb: 0x03B9FC))))],
+        seriesOrder: .validatedOrder)
+
     @Test("a light-only app palette on a both-appearance theme gives a valid, light-only theme, not nine issues")
     func lightOnlyPaletteOnBothTheme() {
-        let composed = Theme.swiss.composed(with: Theme.princetonPalette)
+        let composed = Theme.swiss.composed(with: lightOnlyOrange)
         #expect(composed.appearanceIssues.isEmpty, "\(composed.appearanceIssues.map(\.subject))")
         #expect(composed.appearances == .lightOnly)
         #expect(composed.palette.ink.dark == nil)
         #expect(composed.palette.series.allSatisfy { $0.color.dark == nil && $0.color.darkIncreased == nil })
         #expect(composed.palette.sequential.dark == nil)
-        #expect(composed.palette.series.map(\.color.light.hex) == Theme.princetonPalette.series?.map(\.color.light.hex))
+        #expect(composed.palette.series.map(\.color.light.hex) == lightOnlyOrange.series?.map(\.color.light.hex))
         #expect(composed.palette.background.light == Theme.swiss.palette.background.light, "surfaces keep their light values")
         #expect(composed.conformance == .strict)
     }
@@ -90,7 +98,7 @@ struct ThemeCompositionTests {
         }
     }
 
-    @Test("Theme.princeton is the supported light-only composition, with the same palette as composing it")
+    @Test("Theme.princeton is the composition of Swiss with princetonPalette, in both appearances, with the same palette as composing it")
     func princetonIsTheComposedPath() {
         // Princeton follows Swiss fully (owner decision 2026-11-09): nothing is overridden after composing
         let composed = Theme.swiss.composed(with: Theme.princetonPalette)
@@ -99,6 +107,8 @@ struct ThemeCompositionTests {
         #expect(princeton.structure == composed.structure)
         #expect(princeton.appearances == composed.appearances)
         #expect(princeton.id == "princeton")
+        #expect(princeton.appearances == .both)
+        #expect(princeton.appearanceIssues.isEmpty)
     }
 
     // MARK: encode accepts exactly what decode accepts

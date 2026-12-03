@@ -233,7 +233,7 @@ struct TumblrEmitterTests {
 
     @Test("a light-only theme has no dark block and declares color-scheme: light")
     func lightOnlyTheme() throws {
-        let princeton = Theme.princeton
+        let princeton = Theme.water  // Water is light only
         try #require(princeton.appearances == .lightOnly)
         let text = try data(princeton)
         #expect(!text.contains("prefers-color-scheme: dark"))

@@ -131,13 +131,13 @@ struct ChartStyleAlignmentTests {
 
     @Test("the halo is the surface the text sits on: a light-only theme in a dark context has its own light background as halo, and the ink paired with it")
     func haloMatchesTheSurfaceBehindTheText() {
-        let princeton = style(.princeton, dark: true)
-        // Princeton declares no dark values, so a dark context shows its light colours: halo, background and ink stay a pair
-        #expect(princeton.valueHaloValue() == ChartStyle(theme: .princeton, appearance: .light, defersToSystemColors: false).value(.background))
-        #expect(princeton.valueHaloValue().hex == "#FAFAFA")
+        let princeton = style(.water, dark: true)  // Water is light only (Princeton was until 2026-12-03)
+        // Water declares no dark values, so a dark context shows its light colours: halo, background and ink stay a pair
+        #expect(princeton.valueHaloValue() == ChartStyle(theme: .water, appearance: .light, defersToSystemColors: false).value(.background))
         #expect(Contrast.ratio(princeton.value(.ink).rgb, princeton.valueHaloValue().rgb) >= 4.5)
         #expect(princeton.paintsOwnSurface, "dark context, light-only theme: the chart must paint its own background or the halo shows as a white shadow")
-        #expect(!style(.princeton).paintsOwnSurface)
+        #expect(!style(.water).paintsOwnSurface)
+        #expect(!style(.princeton, dark: true).paintsOwnSurface, "Princeton has dark values now, so its dark halo is the dark background")
         #expect(!style(.swiss, dark: true).paintsOwnSurface, "Swiss has dark values, so its dark halo is the dark background")
         #expect(style(.swiss, dark: true).valueHaloValue().hex == "#101112")
         #expect(style(.swiss).valueHaloValue().hex == "#FAFAFA")

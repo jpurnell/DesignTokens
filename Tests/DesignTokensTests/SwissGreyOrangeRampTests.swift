@@ -133,8 +133,10 @@ struct SwissGreyOrangeRampTests {
         #expect(Theme.princetonPalette.diverging == nil)
         #expect(princeton.sequential.light == swiss.palette.sequential.light)
         #expect(princeton.diverging.light == swiss.palette.diverging.light)
+        #expect(princeton.sequential.dark == swiss.palette.sequential.dark)
+        #expect(princeton.diverging.dark == swiss.palette.diverging.dark)
         #expect(Set(princeton.extraRamps.keys) == ["sequentialBlue", "divergingBlueOrange"])
-        #expect(princeton.extraRamps.values.allSatisfy { $0.dark == nil }, "light only")
+        #expect(princeton.extraRamps == swiss.palette.extraRamps, "the alternates are Swiss's, dark ones included")
     }
 
     // MARK: Scatter
