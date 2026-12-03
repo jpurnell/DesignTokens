@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+- **`Theme.princeton` has a dark appearance.** `princetonPalette` (the BusinessMath-UI mirror) gains dark values, so `Swiss.composed(with:)` keeps the theme `both` instead of stripping it to light only: the accent and orange series are `#DF6E00` (OKLCH lightness 0.66, 5.7:1 on Swiss's dark page, inside the dark band), and the other seven series are the `princeton2000` dark series (lightness 0.63 at the light hue). Page, surface, rule, text, `positive`, `negative`, `muted` and the ramps are Swiss's dark ones. The ledger gains four dark rows (crimson / teal 6.6 and teal / violet 6.7 under colour-vision simulation, and Swiss's dark muted 2.34 and 2.20). The dark values were chosen here, not read from BusinessMath-UI, whose old reference values were never measured.
+
+### Changed
+- `Theme.princeton` was the package's example of a light-only composition; tests that needed one now use a small light-only `AppPalette` fixture or `Theme.water`. A consumer that read `Theme.princeton.appearances == .lightOnly` now gets `.both`, and `themes/princeton.css` gains the dark blocks.
+
 ## [0.25.0] - 2026-12-03
 
 ### Added

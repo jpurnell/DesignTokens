@@ -62,7 +62,7 @@ The design system's values, held once as typed Swift and generated for every sur
   negative rule weight, a ramp whose dark and light steps differ in number, a strict theme with ledger entries and dark values that
   contradict the declared appearances are all errors, for a plain `JSONDecoder` as much as for `ThemeCodec`), and `ThemeCodec.encode`
   refuses what decode would refuse. `Theme.composed(with:)` always returns a valid theme: an app palette without dark values makes
-  the result light only (how `Theme.princeton` is built). Hex parsing takes ASCII hex digits only. `ThemeValidator.measure(hexes:)`
+  the result light only (what `Theme.princeton` was until it gained dark values). Hex parsing takes ASCII hex digits only. `ThemeValidator.measure(hexes:)`
   throws on a bad hex. Theme JSON written by 0.4.0 (no `conformance`, `extras`, `colourOverrides` or `rampOverrides`) no longer
   decodes; nothing emitted theme JSON before 0.6.0.
 

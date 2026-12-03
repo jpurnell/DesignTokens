@@ -200,8 +200,11 @@ struct ThemeEmitterTests {
 
     @Test("a light-only theme has no dark or increased-dark blocks and says color-scheme: light")
     func lightOnlyTheme() throws {
-        let css = try ThemeCSSEmitter.emit(Theme.princeton)
-        #expect(Theme.princeton.appearances == .lightOnly)
+        let lightOnly = Theme.swiss.composed(with: AppPalette(id: "lightorange", accent: Adaptive(light: ColorValue(RGB(rgb: 0xE77500))),
+                                                             series: [NamedAdaptive(name: "orange", color: Adaptive(light: ColorValue(RGB(rgb: 0xE77500))))],
+                                                             seriesOrder: .validatedOrder))
+        let css = try ThemeCSSEmitter.emit(lightOnly)
+        #expect(lightOnly.appearances == .lightOnly)
         #expect(!css.contains("prefers-color-scheme: dark"))
         #expect(!css.contains("[data-theme=\"dark\"]"))
         #expect(css.contains("  color-scheme: light;"))

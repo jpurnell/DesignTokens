@@ -1,5 +1,5 @@
 {
-  "appearances" : "lightOnly",
+  "appearances" : "both",
   "conformance" : {
     "entries" : [
       {
@@ -89,6 +89,38 @@
         "severity" : "fail",
         "subject" : "sequential",
         "threshold" : 2
+      },
+      {
+        "appearance" : "dark",
+        "check" : "cvdSeparation",
+        "measured" : 6.6,
+        "severity" : "warn",
+        "subject" : "crimson / teal",
+        "threshold" : 8
+      },
+      {
+        "appearance" : "dark",
+        "check" : "cvdSeparation",
+        "measured" : 6.7,
+        "severity" : "warn",
+        "subject" : "teal / violet",
+        "threshold" : 8
+      },
+      {
+        "appearance" : "dark",
+        "check" : "markContrast",
+        "measured" : 2.34,
+        "severity" : "warn",
+        "subject" : "muted on background",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "dark",
+        "check" : "markContrast",
+        "measured" : 2.2,
+        "severity" : "warn",
+        "subject" : "muted on surface",
+        "threshold" : 3
       }
     ],
     "kind" : "ledger"
@@ -97,15 +129,24 @@
   "name" : "Princeton",
   "palette" : {
     "accent" : {
+      "dark" : "#DF6E00",
       "light" : "#E77500"
     },
     "background" : {
+      "dark" : "#101112",
       "light" : "#FAFAFA"
     },
     "colourOverrides" : {
 
     },
     "diverging" : {
+      "dark" : [
+        "#4E5053",
+        "#66686A",
+        "#7E8082",
+        "#C78859",
+        "#FF9230"
+      ],
       "light" : [
         "#6A6D72",
         "#A6A8AA",
@@ -116,6 +157,13 @@
     },
     "extraRamps" : {
       "divergingBlueOrange" : {
+        "dark" : [
+          "#0091FF",
+          "#246BB1",
+          "#414344",
+          "#AB6224",
+          "#FF9230"
+        ],
         "light" : [
           "#0088FF",
           "#8ABBF8",
@@ -125,6 +173,13 @@
         ]
       },
       "sequentialBlue" : {
+        "dark" : [
+          "#064E8B",
+          "#0167B8",
+          "#1382E1",
+          "#449FFA",
+          "#7FBCFE"
+        ],
         "light" : [
           "#6AB0FF",
           "#2E92F5",
@@ -136,28 +191,39 @@
     },
     "extras" : {
       "alert" : {
+        "dark" : "#FF7A3D",
+        "darkIncreased" : "#FF9A70",
         "light" : "#B04A00",
         "lightIncreased" : "#8F3B00"
       }
     },
     "ink" : {
+      "dark" : "#F2F2EF",
       "light" : "#111214"
     },
     "link" : {
+      "dark" : "#7BA3FF",
       "light" : "#1F57D6"
     },
     "muted" : {
+      "dark" : "#4E5053",
+      "darkIncreased" : "#6F7176",
       "light" : "#B9BBBD",
       "lightIncreased" : "#8E9196"
     },
     "negative" : {
+      "dark" : "#FF4245",
+      "darkIncreased" : "#FF6165",
       "light" : "#DB2C2C",
       "lightIncreased" : "#B81D1D"
     },
     "onAccent" : {
+      "dark" : "#111214",
       "light" : "#111214"
     },
     "positive" : {
+      "dark" : "#30D158",
+      "darkIncreased" : "#4AD968",
       "light" : "#268053",
       "lightIncreased" : "#0E6B3A"
     },
@@ -165,12 +231,19 @@
 
     },
     "rule" : {
+      "dark" : "#2E3033",
       "light" : "#D6D8DB"
     },
     "secondaryInk" : {
+      "dark" : "#9A9DA2",
       "light" : "#6A6D72"
     },
     "sequential" : {
+      "dark" : [
+        "#4E5053",
+        "#A6714A",
+        "#FF9230"
+      ],
       "light" : [
         "#D6D8DB",
         "#F0B58B",
@@ -180,57 +253,67 @@
     "series" : [
       {
         "color" : {
+          "dark" : "#DF6E00",
           "light" : "#E77500"
         },
         "name" : "orange"
       },
       {
         "color" : {
+          "dark" : "#0096D7",
           "light" : "#03B9FC"
         },
         "name" : "sky"
       },
       {
         "color" : {
+          "dark" : "#DB5374",
           "light" : "#AD274F"
         },
         "name" : "crimson"
       },
       {
         "color" : {
+          "dark" : "#00A199",
           "light" : "#03C4BB"
         },
         "name" : "teal"
       },
       {
         "color" : {
+          "dark" : "#BA5FC2",
           "light" : "#A34AAC"
         },
         "name" : "violet"
       },
       {
         "color" : {
+          "dark" : "#3EA140",
           "light" : "#007912"
         },
         "name" : "green"
       },
       {
         "color" : {
+          "dark" : "#787FD9",
           "light" : "#98A1FF"
         },
         "name" : "periwinkle"
       },
       {
         "color" : {
+          "dark" : "#9B8A27",
           "light" : "#867500"
         },
         "name" : "olive"
       }
     ],
     "surface" : {
+      "dark" : "#17181A",
       "light" : "#FFFFFF"
     },
     "warning" : {
+      "dark" : "#F2C14E",
       "light" : "#9A6A00"
     }
   },

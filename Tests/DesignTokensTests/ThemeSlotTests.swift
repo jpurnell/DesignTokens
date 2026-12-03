@@ -11,8 +11,8 @@ struct ThemeSlotTests {
 
     @Test("a light-only theme has two, a fixed-dark theme has two named dark")
     func single() {
-        #expect(Theme.princeton.appearances == .lightOnly)
-        #expect(ThemeSlot.slots(for: Theme.princeton).map(\.name) == ["light", "light-increased"])
+        #expect(Theme.water.appearances == .lightOnly)
+        #expect(ThemeSlot.slots(for: Theme.water).map(\.name) == ["light", "light-increased"])
         #expect(Theme.legacyDark.appearances == .fixedDark)
         #expect(ThemeSlot.slots(for: Theme.legacyDark).map(\.name) == ["dark", "dark-increased"])
     }

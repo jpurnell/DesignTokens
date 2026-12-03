@@ -58,7 +58,7 @@ extension Theme {
         ])
     }
 
-    /// Princeton's ledger: the exact findings on the composed palette. Its one failing check is the light end of Swiss's grey-to-orange sequential ramp, which it inherits (printed values carry those cells); every other finding is a mark that needs a direct label or printed value. Its `positive` and `negative` are Swiss's text-safe pair, so they have no rows.
+    /// Princeton's ledger: the exact findings on the composed palette. Dark (added 2026-12-03): crimson / teal and teal / violet are 6.6 and 6.7 under colour-vision simulation (above the 6 floor, under the 8 target), and the neutral mark grey is Swiss's dark muted, 2.34:1 and 2.20 (the same printed-value relief as in light). Its one failing check is the light end of Swiss's grey-to-orange sequential ramp, which it inherits (printed values carry those cells); every other finding is a mark that needs a direct label or printed value. Its `positive` and `negative` are Swiss's text-safe pair, so they have no rows.
     static var princetonConformance: Conformance {
         Conformance(kind: .ledger, entries: [
             ledgerWarn(.markContrast, .light, "orange on background", 2.9, 3.0),
@@ -72,6 +72,10 @@ extension Theme {
             ledgerWarn(.markContrast, .light, "muted on background", 1.84, 3.0),
             ledgerWarn(.markContrast, .light, "muted on surface", 1.93, 3.0),
             ledgerFail(.rampLightEnd, .light, "sequential", 1.37, 2.0),
+            ledgerWarn(.cvdSeparation, .dark, "crimson / teal", 6.6, 8.0),
+            ledgerWarn(.cvdSeparation, .dark, "teal / violet", 6.7, 8.0),
+            ledgerWarn(.markContrast, .dark, "muted on background", 2.34, 3.0),
+            ledgerWarn(.markContrast, .dark, "muted on surface", 2.2, 3.0),
         ])
     }
 

@@ -92,13 +92,15 @@ struct ThemeRegistryTests {
         #expect(composed.palette.series.map(\.color.light.hex)
             == ["#E77500", "#03B9FC", "#AD274F", "#03C4BB", "#A34AAC", "#007912", "#98A1FF", "#867500"])
         #expect(composed.palette.background.light == Theme.swiss.palette.background.light)
-        #expect(composed.palette.background.dark == nil, "a light-only palette makes the result light only")
+        #expect(composed.palette.background.dark == Theme.swiss.palette.background.dark, "the dark page is Swiss's")
         #expect(composed.conformance == .strict, "composition drops the receiver's ledger; the result must be measured on its own")
         let princeton = Theme.princeton
         #expect(princeton.id == "princeton")
         #expect(princeton.structure == Theme.swiss.structure)
-        #expect(princeton.appearances == .lightOnly)
-        #expect(princeton.palette.series.allSatisfy { $0.color.dark == nil })
+        #expect(princeton.appearances == .both)
+        #expect(princeton.palette.series.map { $0.color.dark?.hex }
+            == ["#DF6E00", "#0096D7", "#DB5374", "#00A199", "#BA5FC2", "#3EA140", "#787FD9", "#9B8A27"])
+        #expect(princeton.palette.accent.dark?.hex == "#DF6E00")
     }
 
     @Test("the entity-order mode: every failing pair must be listed, and listing is not suppression")

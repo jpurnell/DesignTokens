@@ -130,17 +130,17 @@ struct ChartStyleColourTests {
 
     @Test("a light-only theme keeps its light values in a dark context, even where a role names a system colour")
     func lightOnlyDoesNotDefer() {
-        // Princeton follows Swiss and names no system colour any more (owner decision 2026-11-09), so give a light-only
-        // copy one: the guard against deferring to the system's dark green is what is under test.
-        var theme = Theme.princeton
+        // Water is light only (Princeton was until 2026-12-03). Give it a role that names a system colour: the guard against
+        // deferring to the system's dark green is what is under test.
+        var theme = Theme.water
         theme.palette.positive = Adaptive(token: .success, system: .green).strippingDark()
         #expect(theme.appearances == .lightOnly)
         #expect(theme.palette.positive.system == .green)
-        #expect(Theme.princeton.palette.positive.system == nil)
+        #expect(Theme.water.palette.positive.system == nil)
         let style = ChartStyle(theme: theme, appearance: .dark)
         for role in ColorRole.allCases {
             let expected = theme.palette[role].light
-            #expect(matches(resolve(style.color(role), dark: true, increased: false), expected), "princeton \(role.rawValue)")
+            #expect(matches(resolve(style.color(role), dark: true, increased: false), expected), "water \(role.rawValue)")
         }
     }
 

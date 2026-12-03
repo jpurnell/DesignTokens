@@ -154,7 +154,7 @@ struct SwissTextSafeStatusTests {
         #expect(String(decoding: json, as: UTF8.self) == JSONEmitter.emit())
     }
 
-    @Test("Princeton follows Swiss (owner decision 2026-11-09): it has Swiss's text-safe gain and loss, light only; House keeps its own")
+    @Test("Princeton follows Swiss (owner decision 2026-11-09): it has Swiss's text-safe gain and loss, in light and dark; House keeps its own")
     func princetonFollowsSwiss() {
         let princeton = Theme.princeton.palette
         #expect(princeton.positive.light == Theme.swiss.palette.positive.light)
@@ -162,7 +162,7 @@ struct SwissTextSafeStatusTests {
         #expect(princeton.positive.light.hex == "#268053" && princeton.negative.light.hex == "#DB2C2C")
         #expect(princeton.positive.lightIncreased?.hex == "#0E6B3A" && princeton.negative.lightIncreased?.hex == "#B81D1D")
         #expect(princeton.positive.system == nil && princeton.negative.system == nil)
-        #expect(princeton.positive.dark == nil && princeton.negative.dark == nil)
+        #expect(princeton.positive.dark == Theme.swiss.palette.positive.dark && princeton.negative.dark == Theme.swiss.palette.negative.dark)
         #expect(Theme.house.palette.positive.light == hex("#1F9D55"))
         #expect(Theme.house.palette.negative.light == hex("#D64545"))
     }

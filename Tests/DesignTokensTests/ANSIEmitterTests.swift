@@ -75,7 +75,7 @@ struct ANSIEmitterTests {
 
     @Test("only the slots the theme supports have a block")
     func blocks() throws {
-        let princeton = try ANSIEmitter.emit(Theme.princeton)
+        let princeton = try ANSIEmitter.emit(Theme.water)  // Water is light only
         #expect(princeton.contains("[light]") && princeton.contains("[light-increased]"))
         #expect(!princeton.contains("[dark]") && !princeton.contains("[dark-increased]"))
         let legacy = try ANSIEmitter.emit(Theme.legacyDark)
