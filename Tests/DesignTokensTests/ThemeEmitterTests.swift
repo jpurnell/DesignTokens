@@ -83,7 +83,7 @@ struct ThemeEmitterTests {
         expected += ["gallery/index.html", "gallery/gallery.css", "gallery/gallery.js", "gallery/refraction-demo.html"]
         expected += ["gallery/states/components.css"] + Theme.all.filter { $0.surfaces != nil }.map { "gallery/states/\($0.id).css" }
         #expect(paths == expected)
-        #expect(paths.count == 3 + 15 * 5 + 2 + 4 + 1 + Theme.all.filter { $0.surfaces != nil }.count + slotCount + Theme.all.filter { $0.windowControls != nil }.count
+        #expect(paths.count == 3 + 16 * 5 + 2 + 4 + 1 + Theme.all.filter { $0.surfaces != nil }.count + slotCount + Theme.all.filter { $0.windowControls != nil }.count
                 + Theme.all.reduce(0) { $0 + ($1.icons?.icons.count ?? 0) } + Theme.all.filter { GlassEmitter.hasGlass($0) }.count)
     }
 

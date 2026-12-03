@@ -6,7 +6,7 @@ import Testing
 struct ThemeRegistryTests {
     @Test("the registry has a stable order and unique ids")
     func registryOrderIsStable() {
-        #expect(Theme.all.map(\.id) == ["swiss", "house", "princeton", "ft", "economist",
+        #expect(Theme.all.map(\.id) == ["swiss", "house", "princeton", "princeton2000", "ft", "economist",
                                         "legacy-default", "legacy-dark", "legacy-financial", "legacy-accessible", "console", "system7", "platinum", "openstep", "water", "liquid-glass"])
         #expect(Set(Theme.all.map(\.id)).count == Theme.all.count)
         #expect(Theme.all.map(\.id) == Theme.all.map(\.id))

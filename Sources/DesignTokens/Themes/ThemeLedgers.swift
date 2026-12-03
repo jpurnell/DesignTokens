@@ -75,6 +75,34 @@ extension Theme {
         ])
     }
 
+    /// Princeton 2000's ledger: the exact findings. Light: the site's own colours are kept as they are, so the orange, sky, teal and periwinkle
+    /// marks and the neutral mark grey are under the 3:1 mark floor (the orange is the logo's, chosen for visibility, 2.72:1 on white), and the
+    /// grey end of the sequential ramp is 1.43:1 (a grey lighter than orange has to be that light for the steps to stay apart). Dark: the orange
+    /// is the site's dark accent, #FF9F4D, outside the lightness band (Swiss's is too); crimson / teal and teal / violet are 6.6 and 6.7 under
+    /// colour-vision simulation, above the 6 floor and under the 8 target; the neutral mark grey is the printed Swiss grey.
+    static var princeton2000Conformance: Conformance {
+        Conformance(kind: .ledger, entries: [
+            ledgerWarn(.markContrast, .light, "orange on background", 2.72, 3.0),
+            ledgerWarn(.markContrast, .light, "sky on background", 2.25, 3.0),
+            ledgerWarn(.markContrast, .light, "teal on background", 2.18, 3.0),
+            ledgerWarn(.markContrast, .light, "periwinkle on background", 2.37, 3.0),
+            ledgerWarn(.markContrast, .light, "orange on surface", 2.58, 3.0),
+            ledgerWarn(.markContrast, .light, "sky on surface", 2.13, 3.0),
+            ledgerWarn(.markContrast, .light, "teal on surface", 2.07, 3.0),
+            ledgerWarn(.markContrast, .light, "periwinkle on surface", 2.24, 3.0),
+            ledgerWarn(.markContrast, .light, "accent on background", 2.72, 3.0),
+            ledgerWarn(.markContrast, .light, "accent on surface", 2.58, 3.0),
+            ledgerWarn(.markContrast, .light, "muted on background", 1.93, 3.0),
+            ledgerWarn(.markContrast, .light, "muted on surface", 1.83, 3.0),
+            ledgerFail(.rampLightEnd, .light, "sequential", 1.43, 2.0),
+            ledgerFail(.lightnessBand, .dark, "orange", 0.786, 0.67),
+            ledgerWarn(.cvdSeparation, .dark, "crimson / teal", 6.6, 8.0),
+            ledgerWarn(.cvdSeparation, .dark, "teal / violet", 6.7, 8.0),
+            ledgerWarn(.markContrast, .dark, "muted on background", 1.91, 3.0),
+            ledgerWarn(.markContrast, .dark, "muted on surface", 1.65, 3.0),
+        ])
+    }
+
     /// FT's ledger: the exact findings on the FT's own light colours (kept as they are) and on our authored dark variant.
     static var ftConformance: Conformance {
         Conformance(kind: .ledger, entries: [
