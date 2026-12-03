@@ -2,9 +2,14 @@
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-03
+
 ### Added
 - **`princeton2000` gains a `brand` extra: the logo's orange, `#EE7F2D` in both appearances.** The reunions site sets its links, navigation and name in that orange in dark mode as well as light, while the theme's dark `accent` is the brighter `#FF9F4D` (the site's Bootstrap theme), so a site that must look as it does needs a colour that does not follow `accent`. Emitted as `--extra-brand`. Tests: `Princeton2000ThemeTests.brand`.
 - **`ThemeCSSEmitter.emit(_:scope:)` and `design-tokens emit --theme <id> --scope <selector>`.** A theme's CSS is still scoped to `[data-theme-name="<id>"]` by default; a site that cannot put an attribute on its own `<html>` (Ignite exposes none) asks for `:root` and gets the same declarations, dark and contrast blocks and surface rules under it. The scope must be one plain selector (no brace, comma, semicolon, comment or line break), or `ThemeEmitError.invalidScope` is thrown; `--scope` needs `--theme` (`GeneratorError.scopeNeedsTheme`). Needed by the reunions site, whose `tokens.css` is the `princeton2000` theme under `:root`.
+- `marks.annotationBackingOpacity` (default 0.75, `ChartStyle.annotationBackingOpacity`, CSS
+  `mark-annotation-backing-opacity`): how solid the backing behind an annotation over a plot is. Themes written
+  before it take the default.
 
 ## [0.24.0] - 2026-12-03
 
@@ -791,7 +796,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.24.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.25.0...HEAD
+[0.25.0]: https://github.com/jpurnell/DesignTokens/compare/0.24.0...0.25.0
 [0.24.0]: https://github.com/jpurnell/DesignTokens/compare/0.23.0...0.24.0
 [0.23.0]: https://github.com/jpurnell/DesignTokens/compare/0.22.0...0.23.0
 [0.22.0]: https://github.com/jpurnell/DesignTokens/compare/0.21.0...0.22.0

@@ -82,6 +82,7 @@ struct ChartStyleStructureTests {
             #expect(near(style.pointSize, s.marks.pointSize), "\(theme.id)")
             #expect(near(style.bandOpacity, s.marks.bandOpacity), "\(theme.id)")
             #expect(near(style.areaOpacity, s.marks.areaOpacity), "\(theme.id)")
+            #expect(near(style.annotationBackingOpacity, s.marks.annotationBackingOpacity), "\(theme.id)")
             #expect(near(style.fillOpacity, s.marks.fillOpacity), "\(theme.id)")
             #expect(near(style.detailLineWidth, s.marks.detailLineWidth), "\(theme.id)")
             #expect(near(style.selectedLineWidth, s.marks.selectedLineWidth), "\(theme.id)")

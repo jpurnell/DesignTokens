@@ -353,6 +353,8 @@ public struct ChartStyle: Sendable {
     public var bandOpacity: Double { theme.structure.marks.bandOpacity }
     /// Opacity of an area fill.
     public var areaOpacity: Double { theme.structure.marks.areaOpacity }
+    /// Opacity of the backing behind an annotation drawn over a plot.
+    public var annotationBackingOpacity: Double { theme.structure.marks.annotationBackingOpacity }
     /// Opacity of box and slice fills.
     public var fillOpacity: Double { theme.structure.marks.fillOpacity }
     /// Line width of detail strokes.

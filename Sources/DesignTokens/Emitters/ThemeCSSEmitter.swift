@@ -660,6 +660,7 @@ public enum ThemeCSSEmitter {
         add("mark-band-opacity", number(marks.bandOpacity))
         add("mark-selected-line-width", px(marks.selectedLineWidth))
         add("mark-area-opacity", number(marks.areaOpacity))
+        add("mark-annotation-backing-opacity", number(marks.annotationBackingOpacity))
         add("mark-fill-opacity", number(marks.fillOpacity))
         add("mark-detail-line-width", px(marks.detailLineWidth))
         add("mark-bar-fill", kebab(marks.barFill.rawValue))
