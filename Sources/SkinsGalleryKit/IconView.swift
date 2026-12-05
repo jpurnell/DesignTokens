@@ -1,6 +1,7 @@
 #if canImport(SwiftUI) && canImport(AppKit)
 import AppKit
 import DesignTokens
+import DesignTokensSwiftUI
 import SwiftUI
 
 /// One of a theme's icons, drawn from its SVG at a given side. An icon whose markup the system cannot read draws as an empty square.

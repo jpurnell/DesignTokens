@@ -1,35 +1,47 @@
-#if canImport(SwiftUI) && canImport(AppKit)
+#if canImport(SwiftUI)
 import DesignTokens
 import SwiftUI
 
-/// The backdrop a translucent recipe blurs: what it is, how big the stage is and where this surface sits in it (top-left, in points).
+/// The backdrop a translucent recipe blurs: a view that draws it, how big the stage is and where this surface sits in it (top-left, in
+/// points). An app that wants the real look of glass passes the view it has put behind the control; without one a translucent recipe draws
+/// its opaque fallback.
+@available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
 public struct RecipeBackdrop {
-    /// The backdrop.
-    public var kind: GlassBackdropKind
+    /// The view that draws the backdrop, at the size of `stage`.
+    public var content: AnyView
     /// The stage's size.
     public var stage: CGSize
     /// Where the surface's top-left corner sits in the stage.
     public var origin: CGPoint
 
     /// Creates a backdrop context.
-    public init(kind: GlassBackdropKind, stage: CGSize, origin: CGPoint) {
-        self.kind = kind
+    public init(content: AnyView, stage: CGSize, origin: CGPoint) {
+        self.content = content
         self.stage = stage
         self.origin = origin
     }
 }
 
 /// Resolves a theme's colour references for one appearance.
-struct SkinColours {
+@available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
+public struct SkinColours {
     let theme: Theme
     let dark: Bool
 
-    func value(_ reference: ColourReference) -> ColorValue? {
+    /// Creates a resolver for `theme` in one appearance.
+    public init(theme: Theme, dark: Bool) {
+        self.theme = theme
+        self.dark = dark
+    }
+
+    /// The value a reference names (a palette role or an extra) in this appearance, or `nil` if the theme has no such colour.
+    public func value(_ reference: ColourReference) -> ColorValue? {
         guard let adaptive = ColorRole(rawValue: reference.source).map({ theme.palette[$0] }) ?? theme.palette.extras[reference.source] else { return nil }
         return dark ? (adaptive.dark ?? adaptive.light) : adaptive.light
     }
 
-    func color(_ reference: ColourReference) -> Color {
+    /// The SwiftUI colour a reference names, with its opacity; clear if the theme has no such colour.
+    public func color(_ reference: ColourReference) -> Color {
         guard let v = value(reference) else { return .clear }
         return Color(.sRGB, red: Double(v.rgb.red) / 255, green: Double(v.rgb.green) / 255, blue: Double(v.rgb.blue) / 255, opacity: v.alpha * reference.opacity)
     }
@@ -38,7 +50,7 @@ struct SkinColours {
 /// One recipe of a theme drawn in SwiftUI: its layers (flat colours, gradients, repeating patterns, shadows, the gloss inset), its per-side
 /// edge stripes, its corner, and, for glass, the backdrop blurred, lifted and tinted. This view is still: a pulse is shown at the phase it is
 /// given (``PulsingSurface`` animates it), and an outer shadow is drawn with its spread, offset and blur.
-@available(macOS 14.0, *)
+@available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
 public struct RecipeSurface: View {
     let recipe: SurfaceRecipe
     let theme: Theme
@@ -319,7 +331,7 @@ public struct RecipeSurface: View {
         ZStack(alignment: .topLeading) {
             if recipe.backdropBlur != nil {
                 if let backdrop {
-                    BackdropView(backdrop.kind).frame(width: backdrop.stage.width, height: backdrop.stage.height).clipped()
+                    backdrop.content.frame(width: backdrop.stage.width, height: backdrop.stage.height).clipped()
                         .offset(x: -backdrop.origin.x, y: -backdrop.origin.y)
                         .blur(radius: recipe.backdropBlur ?? 0).saturation(recipe.backdropSaturation ?? 1)
                 } else if let fallback = recipe.opaqueFallback {
@@ -372,7 +384,7 @@ struct AnyInsettableShape: InsettableShape {
 
 /// A ``RecipeSurface`` that breathes: a recipe with a pulse fades to its alternate gradient and back over twice the pulse's period, forever. A
 /// recipe with no pulse, or a reader who has asked for reduced motion, gets the still surface.
-@available(macOS 14.0, *)
+@available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
 public struct PulsingSurface: View {
     let recipe: SurfaceRecipe
     let theme: Theme

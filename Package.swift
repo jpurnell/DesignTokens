@@ -83,7 +83,7 @@ let package = Package(
         // The views of the SwiftUI skins gallery app. Empty where SwiftUI and AppKit are unavailable.
         .target(
             name: "SkinsGalleryKit",
-            dependencies: ["DesignTokens"],
+            dependencies: ["DesignTokens", "DesignTokensSwiftUI"],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],

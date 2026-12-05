@@ -4,6 +4,7 @@ import SwiftUI
 import Testing
 @testable import DesignTokens
 @testable import SkinsGalleryKit
+import DesignTokensSwiftUI
 
 /// Expected values are the numbers written in `docs/SkinMeasurements.md` for Water (a Mac OS X 10.3 push button, the 10.0
 /// pinstripe, the 10.3 field) and the glass fits, not what the renderer draws.

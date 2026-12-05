@@ -1,13 +1,18 @@
-#if canImport(SwiftUI) && canImport(AppKit)
-import AppKit
+#if canImport(SwiftUI)
 import DesignTokens
 import SwiftUI
+#if canImport(AppKit)
+import AppKit
+#elseif canImport(UIKit)
+import UIKit
+#endif
 
 /// A theme's text face in SwiftUI: the first face of its family chain that is installed, else the system's. Nothing is bundled; a face the
 /// machine lacks falls to the chain's next entry, as the web stylesheet's font stack does.
-enum ThemeFont {
+@available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
+public enum ThemeFont {
     /// What a family chain resolves to on a machine.
-    enum Resolved: Equatable {
+    public enum Resolved: Equatable {
         /// An installed face, by name.
         case face(String)
         /// The system sans.
@@ -19,10 +24,18 @@ enum ThemeFont {
     }
 
     /// Whether a face is installed on this machine.
-    static func isInstalled(_ name: String) -> Bool { NSFont(name: name, size: 12) != nil }
+    public static func isInstalled(_ name: String) -> Bool {
+        #if canImport(AppKit)
+        NSFont(name: name, size: 12) != nil
+        #elseif canImport(UIKit)
+        UIFont(name: name, size: 12) != nil
+        #else
+        false
+        #endif
+    }
 
     /// The first entry of `family` that `installed` accepts; a system family needs no lookup.
-    static func resolve(_ family: FontFamilyRef, installed: (String) -> Bool = ThemeFont.isInstalled) -> Resolved {
+    public static func resolve(_ family: FontFamilyRef, installed: (String) -> Bool = ThemeFont.isInstalled) -> Resolved {
         switch family {
         case .sans: .system
         case .mono: .monospaced
@@ -32,7 +45,7 @@ enum ThemeFont {
     }
 
     /// The SwiftUI font for a text role, at its own size unless `size` is given.
-    static func font(for spec: TextSpec, size: Double? = nil, installed: (String) -> Bool = ThemeFont.isInstalled) -> Font {
+    public static func font(for spec: TextSpec, size: Double? = nil, installed: (String) -> Bool = ThemeFont.isInstalled) -> Font {
         let points = CGFloat(size ?? spec.size)
         let weight = Font.Weight(cssWeight: spec.weight)
         switch resolve(spec.family, installed: installed) {
@@ -44,6 +57,7 @@ enum ThemeFont {
     }
 }
 
+@available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
 extension Font.Weight {
     /// The nearest SwiftUI weight to a CSS weight, 100 to 900.
     init(cssWeight: Int) {

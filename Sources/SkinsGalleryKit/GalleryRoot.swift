@@ -1,6 +1,7 @@
 #if canImport(SwiftUI) && canImport(AppKit)
 import AppKit
 import DesignTokens
+import DesignTokensSwiftUI
 import SwiftUI
 import UniformTypeIdentifiers
 

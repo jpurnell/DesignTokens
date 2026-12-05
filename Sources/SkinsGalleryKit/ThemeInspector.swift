@@ -1,5 +1,6 @@
 #if canImport(SwiftUI) && canImport(AppKit)
 import DesignTokens
+import DesignTokensSwiftUI
 import SwiftUI
 
 /// A theme's palette, light and dark, and its fidelity ledger.

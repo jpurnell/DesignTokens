@@ -4,6 +4,7 @@ import SwiftUI
 import Testing
 @testable import DesignTokens
 @testable import SkinsGalleryKit
+import DesignTokensSwiftUI
 
 @MainActor
 @Suite("ThemeFont: a theme's named face first, the honest fallback after")

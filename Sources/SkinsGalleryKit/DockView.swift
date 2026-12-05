@@ -1,5 +1,6 @@
 #if canImport(SwiftUI) && canImport(AppKit)
 import DesignTokens
+import DesignTokensSwiftUI
 import SwiftUI
 
 /// The numbers of a dock drawn from a theme's ``DockMetrics``, the same ones the web stylesheet uses: a shelf padding of a sixth of a tile, a

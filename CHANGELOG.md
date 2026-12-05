@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-05
+
+### Added
+- **`ThemedButtonStyle`: a push button in the theme's own ornament, from `DesignTokensSwiftUI`.** `Button("Done") {}.buttonStyle(.themed)` and `.themed(isDefault: true)` read the theme from `@Environment(\.theme)` and light or dark from `colorScheme`; `.themed(theme:dark:isDefault:)` fixes both (galleries, tests). A theme that defines `button` / `buttonDefault` recipes (System 7, Platinum, OPENSTEP, Water, Liquid Glass) draws the recipe for the button's state: disabled, then pressed, then keyboard focus, then pointer hover, then rest, each falling to the next state the theme defines (Liquid Glass has only rest and disabled). A default button's box is the ordinary one grown by the theme's ring (`SurfaceSet.defaultRingExtra`) on every side; a recipe with a pulse pulses unless Reduce Motion is on. A theme with no recipe draws a flat button from its palette (accent and `onAccent` for a default button, `surface` and `ink` for an ordinary one, a `rule` outline, the control radius), dimmed when disabled. The label stays the app's own view in the recipe's ink and the theme's label face, so words and glyphs carry status, never the ornament. The pure rules are public and tested on their own: `states(isEnabled:isPressed:isFocused:isHovered:)`, `recipe(in:isDefault:states:)`, `ringExtra(in:isDefault:)`, `flatAppearance(in:dark:isDefault:)`.
+- **`RecipeSurface`, `PulsingSurface`, `RecipeBackdrop`, `SkinColours` and `ThemeFont` are library API.** They moved from `SkinsGalleryKit` (not a product) into `DesignTokensSwiftUI`, with the same names and drawing (the gallery's render tests pass unchanged), and now build for iOS, tvOS, watchOS and visionOS as well as macOS (the AppKit gate is gone; `ThemeFont.isInstalled` asks `UIFont` where there is no `NSFont`). `RecipeBackdrop` carries a SwiftUI view instead of the gallery's `GlassBackdropKind`; the gallery adds `RecipeBackdrop(kind:stage:origin:)` back as an extension.
+
+### Changed
+- `SkinsGalleryKit` depends on `DesignTokensSwiftUI`. Not a product, so nothing for consumers.
+- Banner and chip surface roles, and themed panel, field, popup, checkbox and selection, are not in this release (proposal `project/plans/proposals/2026-12-05_ThemedControls.md`, banner and chip planned for 0.28.0).
+
 ## [0.26.0] - 2026-12-05
 
 ### Added
@@ -809,7 +819,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.26.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.27.0...HEAD
+[0.27.0]: https://github.com/jpurnell/DesignTokens/compare/0.26.0...0.27.0
 [0.26.0]: https://github.com/jpurnell/DesignTokens/compare/0.25.1...0.26.0
 [0.25.1]: https://github.com/jpurnell/DesignTokens/compare/0.25.0...0.25.1
 [0.25.0]: https://github.com/jpurnell/DesignTokens/compare/0.24.0...0.25.0

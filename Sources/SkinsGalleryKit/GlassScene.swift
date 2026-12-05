@@ -1,5 +1,6 @@
 #if canImport(SwiftUI) && canImport(AppKit)
 import DesignTokens
+import DesignTokensSwiftUI
 import SwiftUI
 
 /// Which glass a scene draws.
