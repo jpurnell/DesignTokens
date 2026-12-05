@@ -8,6 +8,11 @@
 ### Changed
 - `Theme.princeton` was the package's example of a light-only composition; tests that needed one now use a small light-only `AppPalette` fixture or `Theme.water`. A consumer that read `Theme.princeton.appearances == .lightOnly` now gets `.both`, and `themes/princeton.css` gains the dark blocks.
 
+## [0.25.1] - 2026-12-05
+
+### Fixed
+- **The package builds on toolchains older than Xcode 27.** `Package.swift` declared no `platforms:`, so a consumer's build compiled `DesignTokens` at the toolchain's default (macOS 10.13 under Xcode 26.6), where `JSONEncoder.OutputFormatting.withoutEscapingSlashes` does not exist (`ThemeCodec.swift`; 0.16.0 to 0.25.0). Floors are now macOS 10.15, iOS 13, tvOS 13 and watchOS 6. Xcode 27 raises the default to macOS 12, which hid it. Checked by type-checking the core with `swiftc -target` at each floor. Test: `PlatformFloorTests`.
+
 ## [0.25.0] - 2026-12-03
 
 ### Added
@@ -802,7 +807,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.25.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.25.1...HEAD
+[0.25.1]: https://github.com/jpurnell/DesignTokens/compare/0.25.0...0.25.1
 [0.25.0]: https://github.com/jpurnell/DesignTokens/compare/0.24.0...0.25.0
 [0.24.0]: https://github.com/jpurnell/DesignTokens/compare/0.23.0...0.24.0
 [0.23.0]: https://github.com/jpurnell/DesignTokens/compare/0.22.0...0.23.0

@@ -5,6 +5,9 @@ import PackageDescription
 
 let package = Package(
     name: "DesignTokens",
+    // The lowest versions the core compiles for (`JSONEncoder.OutputFormatting.withoutEscapingSlashes`). A consumer's
+    // floor does not apply to this package, so without these an older toolchain builds it at macOS 10.13 and fails.
+    platforms: [.macOS(.v10_15), .iOS(.v13), .tvOS(.v13), .watchOS(.v6)],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
