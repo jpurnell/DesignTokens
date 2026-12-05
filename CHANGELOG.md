@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-05
+
 ### Added
 - **`Theme.princeton` has a dark appearance.** `princetonPalette` (the BusinessMath-UI mirror) gains dark values, so `Swiss.composed(with:)` keeps the theme `both` instead of stripping it to light only: the accent and orange series are `#DF6E00` (OKLCH lightness 0.66, 5.7:1 on Swiss's dark page, inside the dark band), and the other seven series are the `princeton2000` dark series (lightness 0.63 at the light hue). Page, surface, rule, text, `positive`, `negative`, `muted` and the ramps are Swiss's dark ones. The ledger gains four dark rows (crimson / teal 6.6 and teal / violet 6.7 under colour-vision simulation, and Swiss's dark muted 2.34 and 2.20). The dark values were chosen here, not read from BusinessMath-UI, whose old reference values were never measured.
 
@@ -807,7 +809,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.25.1...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.26.0...HEAD
+[0.26.0]: https://github.com/jpurnell/DesignTokens/compare/0.25.1...0.26.0
 [0.25.1]: https://github.com/jpurnell/DesignTokens/compare/0.25.0...0.25.1
 [0.25.0]: https://github.com/jpurnell/DesignTokens/compare/0.24.0...0.25.0
 [0.24.0]: https://github.com/jpurnell/DesignTokens/compare/0.23.0...0.24.0
