@@ -105,7 +105,6 @@ private struct ThemedButtonBody: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.isFocused) private var isFocused
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isHovered = false
 
     private var theme: Theme { fixed?.theme ?? environmentTheme }
@@ -137,13 +136,7 @@ private struct ThemedButtonBody: View {
     @ViewBuilder
     private func ornament(recipe: SurfaceRecipe?, flat: ThemedButtonStyle.FlatAppearance) -> some View {
         if let recipe {
-            GeometryReader { geometry in
-                if reduceMotion || recipe.pulse == nil {
-                    RecipeSurface(recipe: recipe, theme: theme, dark: dark, size: geometry.size)
-                } else {
-                    PulsingSurface(recipe: recipe, theme: theme, dark: dark, size: geometry.size)
-                }
-            }
+            RecipeBackground(recipe: recipe, theme: theme, dark: dark)
         } else {
             RoundedRectangle(cornerRadius: flat.radius)
                 .fill(Self.color(flat.fill))

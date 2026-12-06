@@ -33,6 +33,11 @@
       "topic" : "specular rim"
     },
     {
+      "note" : "The system has no status banner or chip to measure: the banner is a panel-glass strip with a 14 pt corner and the chip is clear glass as a capsule.",
+      "status" : "assumed",
+      "topic" : "banner and chip"
+    },
+    {
       "note" : "Only the plain glass button was measured; the accent tint at 80% is chosen.",
       "status" : "assumed",
       "topic" : "tinted default button"
@@ -491,6 +496,92 @@
   },
   "surfaces" : {
     "recipes" : {
+      "banner" : {
+        "rest" : {
+          "backdropBlur" : 9,
+          "backdropSaturation" : 1.8,
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "glassEdge"
+                },
+                "width" : 0.5
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "glassEdge"
+                },
+                "width" : 0.5
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "glassEdge"
+                },
+                "width" : 0.5
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "glassEdge"
+                },
+                "width" : 0.5
+              }
+            ]
+          },
+          "fidelity" : "assumed",
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "glassTint"
+                }
+              }
+            },
+            {
+              "shadow" : {
+                "_0" : {
+                  "inset" : true,
+                  "shadow" : {
+                    "colour" : {
+                      "opacity" : 1,
+                      "source" : "glassRim"
+                    },
+                    "radius" : 0,
+                    "x" : 0,
+                    "y" : 1
+                  },
+                  "spread" : 0
+                }
+              }
+            }
+          ],
+          "opaqueFallback" : {
+            "opacity" : 1,
+            "source" : "glassSolid"
+          },
+          "radius" : {
+            "uniform" : {
+              "_0" : 14
+            }
+          },
+          "scale" : "free"
+        }
+      },
       "button" : {
         "disabled" : {
           "backdropBlur" : 9,
@@ -719,6 +810,92 @@
           "opaqueFallback" : {
             "opacity" : 1,
             "source" : "accent"
+          },
+          "radius" : {
+            "capsule" : {
+
+            }
+          },
+          "scale" : "free"
+        }
+      },
+      "chip" : {
+        "rest" : {
+          "backdropBlur" : 6,
+          "backdropSaturation" : 1.3,
+          "edges" : {
+            "bottom" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "glassEdge"
+                },
+                "width" : 0.5
+              }
+            ],
+            "leading" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "glassEdge"
+                },
+                "width" : 0.5
+              }
+            ],
+            "top" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "glassEdge"
+                },
+                "width" : 0.5
+              }
+            ],
+            "trailing" : [
+              {
+                "colour" : {
+                  "opacity" : 1,
+                  "source" : "glassEdge"
+                },
+                "width" : 0.5
+              }
+            ]
+          },
+          "fidelity" : "assumed",
+          "ink" : {
+            "opacity" : 1,
+            "source" : "ink"
+          },
+          "layers" : [
+            {
+              "fill" : {
+                "_0" : {
+                  "opacity" : 1,
+                  "source" : "glassClearTint"
+                }
+              }
+            },
+            {
+              "shadow" : {
+                "_0" : {
+                  "inset" : true,
+                  "shadow" : {
+                    "colour" : {
+                      "opacity" : 1,
+                      "source" : "glassRim"
+                    },
+                    "radius" : 0,
+                    "x" : 0,
+                    "y" : 1
+                  },
+                  "spread" : 0
+                }
+              }
+            }
+          ],
+          "opaqueFallback" : {
+            "opacity" : 1,
+            "source" : "glassSolid"
           },
           "radius" : {
             "capsule" : {

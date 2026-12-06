@@ -21,7 +21,9 @@ public extension Theme {
     static var system7: Theme {
         Theme(id: "system7", name: "System 7 (1-bit)", structure: classicMacStructure(family: system7Family, monospace: macMonospace), palette: system7Palette,
               appearances: .lightOnly, conformance: system7Conformance, surfaces: system7Surfaces,
-              windowControls: WindowControls(leading: [.close], trailing: [.zoom]), menus: system7Menus)
+              windowControls: WindowControls(leading: [.close], trailing: [.zoom]), menus: system7Menus,
+              fidelityLedger: [FidelityEntry(topic: "banner and chip", status: .assumed,
+                                           note: "System 7 drew no status banner or chip, so the recipes are chosen to look right in its idiom: the banner is the panel's chrome and the chip is a flat box that does not look pressable.")])
     }
 
     /// Measured from the menu bar of the System 7.0 desktop capture: 20 rows, 19 of white and a black one under them, titles 43 px in after the
@@ -119,10 +121,18 @@ public extension Theme {
         let fieldRest = recipe(fill: "background", ink: "ink", edges: outline, radius: 0)
         let menuDim = SurfaceRecipe(layers: [], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("dim"), scale: .integer)
         let checkerboard = PatternSpec(literal: 2, 2, [ref("ink"), ref("background"), ref("background"), ref("ink")])
+        func assumed(_ recipe: SurfaceRecipe) -> SurfaceRecipe {
+            var recipe = recipe
+            recipe.fidelity = .assumed
+            return recipe
+        }
         return SurfaceSet(recipes: [
             .desktop: [.rest: recipe(fill: "background", ink: "ink", edges: nil, radius: 0, layers: [.fill(ref("background")), .pattern(checkerboard)])],
             .window: [.rest: recipe(fill: "background", ink: "ink", edges: outline, radius: 0)],
             .panel: [.rest: recipe(fill: "surface", ink: "ink", edges: outline, radius: 0)],
+            // no System 7 banner or chip exists; each is the plain outlined box the OS draws everything else with (assumed), square so a chip does not look like a button
+            .banner: [.rest: assumed(recipe(fill: "surface", ink: "ink", edges: outline, radius: 0))],
+            .chip: [.rest: assumed(recipe(fill: "background", ink: "ink", edges: outline, radius: 0))],
             .button: [.rest: buttonRest, .active: recipe(fill: "ink", ink: "background", edges: outline, radius: 3),
                       .disabled: recipe(fill: "background", ink: "dim", edges: outline, radius: 3), .focus: focused(buttonRest)],
             .buttonDefault: [.rest: buttonDefaultRest, .active: recipe(fill: "ink", ink: "background", edges: defaultRing, radius: 7),

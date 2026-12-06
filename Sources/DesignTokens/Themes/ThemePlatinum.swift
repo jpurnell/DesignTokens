@@ -26,7 +26,9 @@ public extension Theme {
         Theme(id: "platinum", name: "Platinum (Mac OS 8)", structure: classicMacStructure(family: platinumFamily, monospace: macMonospace),
               palette: platinumPalette, appearances: .lightOnly, conformance: platinumConformance, surfaces: platinumSurfaces,
               windowControls: WindowControls(leading: [.close], trailing: [.zoom, .minimize], titleBar: platinumTitleBar),
-              scrollBar: platinumScrollBar, menus: platinumMenus)
+              scrollBar: platinumScrollBar, menus: platinumMenus,
+              fidelityLedger: [FidelityEntry(topic: "banner and chip", status: .assumed,
+                                           note: "Platinum drew no status banner or chip, so the recipes are chosen to look right in its idiom: the banner is the panel's chrome and the chip is a flat box that does not look pressable.")])
     }
 
     /// Measured from the menu bar of the Mac OS 8.0 desktop capture: 20 rows (a white row, 17 of `#DDDDDD`, a `#999999` row, a black row), a white
@@ -253,6 +255,11 @@ public extension Theme {
         let buttonRest = recipe(fill: "background", edges: raised, radius: 3)
         let buttonDefaultRest = recipe(fill: "background", edges: ringed, radius: 5)
         let fieldRest = recipe(fill: "surface", edges: outline, radius: 0)
+        func assumed(_ recipe: SurfaceRecipe) -> SurfaceRecipe {
+            var recipe = recipe
+            recipe.fidelity = .assumed
+            return recipe
+        }
         return SurfaceSet(recipes: [
             .menuBar: [.rest: recipe(fill: "background", edges: menuBarEdges, radius: 0)],
             .menu: [.rest: menuBox],
@@ -276,6 +283,9 @@ public extension Theme {
             .desktop: [.rest: recipe(fill: "desktop", edges: nil, radius: 0)],
             .window: [.rest: activeFrame, .disabled: inactiveFrame],
             .panel: [.rest: recipe(fill: "surface", edges: outline, radius: 0)],
+            // no Platinum banner or chip exists: the panel's black outline on the surface, as every flat Platinum box is drawn (assumed); no bevel, so a chip does not look pressable
+            .banner: [.rest: assumed(recipe(fill: "surface", edges: outline, radius: 0))],
+            .chip: [.rest: assumed(recipe(fill: "surface", edges: outline, radius: 0))],
             .button: [.rest: buttonRest, .active: recipe(fill: "gray87", ink: "surface", edges: pressed, radius: 3), .disabled: disabledButton, .focus: focused(buttonRest)],
             .buttonDefault: [.rest: buttonDefaultRest, .active: recipe(fill: "gray87", ink: "surface", edges: ringedPressed, radius: 5), .disabled: disabledButton,
                              .focus: focused(buttonDefaultRest)],

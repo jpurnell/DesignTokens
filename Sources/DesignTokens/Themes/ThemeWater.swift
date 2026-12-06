@@ -27,7 +27,9 @@ public extension Theme {
         Theme(id: "water", name: "Water (Mac OS X 10.0)", structure: classicMacStructure(family: waterFamily, controlHeight: 22, monospace: macMonospace),
               palette: waterPalette, appearances: .lightOnly, conformance: .strict, surfaces: waterSurfaces,
               windowControls: WindowControls(leading: [.close, .minimize, .zoom], trailing: [], titleBar: waterTitleBar), scrollBar: waterScrollBar, menus: waterMenus,
-              dock: DockMetrics(tileSize: 48, magnification: 1.5), icons: waterIcons)
+              dock: DockMetrics(tileSize: 48, magnification: 1.5), icons: waterIcons,
+              fidelityLedger: [FidelityEntry(topic: "banner and chip", status: .assumed,
+                                           note: "Mac OS X 10.3 drew no status banner or chip, so the recipes are chosen to look right in its idiom: the banner is the panel's chrome and the chip is a flat box that does not look pressable.")])
     }
 
     /// The scroll bar: 14 px thick, both arrows together at the foot, each 14 px long (read from a live Mac OS X 10.3).
@@ -268,9 +270,17 @@ public extension Theme {
         let dockTile = SurfaceRecipe(layers: [], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)
         var fieldOff = fieldRest
         fieldOff.ink = ref("muted")
+        func assumed(_ recipe: SurfaceRecipe) -> SurfaceRecipe {
+            var recipe = recipe
+            recipe.fidelity = .assumed
+            return recipe
+        }
         return SurfaceSet(recipes: [
             .desktop: [.rest: SurfaceRecipe(layers: [.fill(ref("desktop"))], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("surface"), scale: .free)],
             .window: [.rest: ground(outline, shadow: windowShadow), .disabled: ground(outline, ink: "muted", shadow: windowShadow)],
+            // no Aqua banner or chip exists (assumed): a banner is the panel's flat box; a chip is the same outline as a capsule, flat, so it does not take the button's gel
+            .banner: [.rest: assumed(SurfaceRecipe(layers: [.fill(ref("surface"))], edges: outline, radius: .uniform(6), backdropBlur: nil, ink: ref("ink"), scale: .free))],
+            .chip: [.rest: assumed(SurfaceRecipe(layers: [.fill(ref("surface"))], edges: outline, radius: .capsule, backdropBlur: nil, ink: ref("ink"), scale: .free))],
             .panel: [.rest: SurfaceRecipe(layers: [.fill(ref("surface"))], edges: outline, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)],
             .titleBar: [.rest: ground(barEdges), .disabled: ground(barEdges, ink: "muted")],
             // an inactive window's lights are all one grey disc

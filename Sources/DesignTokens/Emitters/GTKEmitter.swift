@@ -112,7 +112,7 @@ public enum GTKEmitter {
         case .button: ["button"]
         case .buttonDefault: ["button.suggested-action", "button.default"]
         case .field: ["entry", "spinbutton"]
-        case .checkbox, .checkboxChecked, .popupButton, .sliderTrack, .sliderThumb, .sheet, .desktop, .menu, .menuBar, .menuTitle, .menuItem, .menuBarItem, .menuSeparator, .menuArrow, .dockTile, .dockLabel, .dockShelf, .scrollBar, .scrollTrack, .scrollThumb, .scrollGrip, .scrollArrowStart, .scrollArrowEnd, .selection, .titleBar, .titleStripes, .windowBox, .windowBoxZoom, .windowBoxMinimize: []
+        case .checkbox, .checkboxChecked, .popupButton, .sliderTrack, .sliderThumb, .sheet, .banner, .chip, .desktop, .menu, .menuBar, .menuTitle, .menuItem, .menuBarItem, .menuSeparator, .menuArrow, .dockTile, .dockLabel, .dockShelf, .scrollBar, .scrollTrack, .scrollThumb, .scrollGrip, .scrollArrowStart, .scrollArrowEnd, .selection, .titleBar, .titleStripes, .windowBox, .windowBoxZoom, .windowBoxMinimize: []
         }
     }
 

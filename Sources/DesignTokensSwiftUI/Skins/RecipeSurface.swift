@@ -108,6 +108,8 @@ public struct RecipeSurface: View {
         case .sliderTrack: CGSize(width: 120, height: 5)
         case .sliderThumb: CGSize(width: 16, height: 19)
         case .sheet: CGSize(width: 240, height: 120)
+        case .banner: CGSize(width: 260, height: 34)
+        case .chip: CGSize(width: 80, height: 20)
         }
     }
 
@@ -118,7 +120,7 @@ public struct RecipeSurface: View {
         case .button: "Cancel"
         case .buttonDefault: "Done"
         case .popupButton: "Home"
-        case .window, .desktop, .panel, .titleBar, .titleStripes, .menuBar, .menu, .menuItem, .selection, .menuTitle, .menuBarItem, .dockShelf, .dockTile: role.rawValue
+        case .window, .desktop, .panel, .titleBar, .titleStripes, .menuBar, .menu, .menuItem, .selection, .menuTitle, .menuBarItem, .dockShelf, .dockTile, .banner, .chip: role.rawValue
         default: nil
         }
     }

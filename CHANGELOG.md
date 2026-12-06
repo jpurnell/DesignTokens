@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-05
+
+### Added
+- **`SurfaceRole.banner` and `.chip`, and skinned `StatusBanner` and `OutlinedChip`.** System 7, Platinum, OPENSTEP, Water and Liquid Glass each define a `banner` and a `chip` recipe (rest only). No system drew either, so every one is `Fidelity.assumed`: a banner is the skin's panel chrome (Water a 6 pt corner, Liquid Glass a 14 pt glass strip); a chip is deliberately not the button's chrome so it does not look pressable (System 7 and Platinum a flat outlined box, OPENSTEP sunken like a field, Water a flat capsule, Liquid Glass clear glass as a capsule). In such a theme `StatusBanner` draws the recipe with the words in its ink and a bar down the leading edge in the status's fill, and `OutlinedChip` draws the recipe with the tone on the glyph; the glyph and the words say the status, so the monochrome skins lose nothing. A theme with no `surfaces` (Swiss, House, Princeton, Princeton 2000, FT, Economist, Console, the legacy themes) draws both exactly as before. The web stylesheets and the GTK emitter have no selector for the two roles yet (`.dt-banner` and `.dt-chip` carry status-colour modifiers a skin recipe would fight), so `Generated/` changes only in the theme JSON.
+- `RecipeSurface.defaultSize(for:)` and `sampleTitle(for:)` know the two roles.
+
+### Changed
+- The recipe drawing's sizing view is shared (`RecipeBackground`, internal) by `ThemedButtonStyle`, `StatusBanner` and `OutlinedChip`.
+
 ## [0.27.0] - 2026-12-05
 
 ### Added
@@ -819,7 +828,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.27.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.28.0...HEAD
+[0.28.0]: https://github.com/jpurnell/DesignTokens/compare/0.27.0...0.28.0
 [0.27.0]: https://github.com/jpurnell/DesignTokens/compare/0.26.0...0.27.0
 [0.26.0]: https://github.com/jpurnell/DesignTokens/compare/0.25.1...0.26.0
 [0.25.1]: https://github.com/jpurnell/DesignTokens/compare/0.25.0...0.25.1

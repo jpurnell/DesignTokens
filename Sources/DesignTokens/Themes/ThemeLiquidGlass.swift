@@ -77,9 +77,17 @@ public extension Theme {
         var disabled = glass(radius: .capsule, ink: "muted")
         disabled.layers = [.fill(ref("glassClearTint"))]
         let selection = SurfaceRecipe(layers: [.fill(ref("accent", 0.35))], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: ref("ink"), scale: .free)
+        func assumed(_ recipe: SurfaceRecipe) -> SurfaceRecipe {
+            var recipe = recipe
+            recipe.fidelity = .assumed
+            return recipe
+        }
         return SurfaceSet(recipes: [
             .window: [.rest: glass(radius: .uniform(26))],
             .panel: [.rest: glass(radius: .uniform(20))],
+            // no system banner or chip was measured (assumed): a banner is a panel-glass strip with a tighter corner; a chip is clear glass, like a field, as a capsule
+            .banner: [.rest: assumed(glass(radius: .uniform(14)))],
+            .chip: [.rest: assumed(glass(radius: .capsule, tint: "glassClearTint", blur: 6, lift: 1.3))],
             // clear glass nests in a panel and follows its curve
             .field: [.rest: glass(radius: .concentric(inset: 6), tint: "glassClearTint", blur: 6, lift: 1.3, fidelity: .approximated)],
             .button: [.rest: glass(radius: .capsule), .disabled: disabled],
@@ -103,6 +111,8 @@ public extension Theme {
                           note: "A half-point dark line exists over mid grey; its colour and strength cannot be separated from flat backdrops, so a 25% (light) and 35% (dark) black line is chosen."),
             FidelityEntry(topic: "specular rim", status: .assumed,
                           note: "A flat backdrop cannot show a highlight along the top, so a one-pixel white inner line is chosen."),
+            FidelityEntry(topic: "banner and chip", status: .assumed,
+                          note: "The system has no status banner or chip to measure: the banner is a panel-glass strip with a 14 pt corner and the chip is clear glass as a capsule."),
             FidelityEntry(topic: "tinted default button", status: .assumed,
                           note: "Only the plain glass button was measured; the accent tint at 80% is chosen."),
             FidelityEntry(topic: "clear glass blur", status: .approximated,

@@ -99,9 +99,52 @@ public struct OutlinedChip: View {
             .fontWeight(.semibold)
             .padding(.horizontal, metrics.step(2))
             .padding(.vertical, metrics.unit / 2)
-            .overlay(shape.shape(metrics).strokeBorder(tone.outline(in: style), lineWidth: metrics.chipOutline))
+            .modifier(ChipOrnament(style: style, metrics: metrics, tone: tone, shape: shape))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
+        }
+    }
+}
+
+/// A chip's box: the skin's `chip` recipe where the theme has one (the words in the recipe's ink, the tone on the glyph only), else the
+/// outline in the tone's colour, as it has always been.
+@available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
+private struct ChipOrnament: ViewModifier {
+    let style: ChartStyle
+    let metrics: SwissMetrics
+    let tone: ChipTone
+    let shape: ChipShape
+
+    func body(content: Content) -> some View {
+        if let recipe = style.theme.surfaces?.recipes[.chip]?[.rest] {
+            content
+                .padding(recipe.edgeDepth)
+                .foregroundStyle(SkinColours(theme: style.theme, dark: style.appearance == .dark).color(recipe.ink))
+                .background { RecipeBackground(recipe: recipe, theme: style.theme, dark: style.appearance == .dark) }
+        } else {
+            content.overlay(shape.shape(metrics).strokeBorder(tone.outline(in: style), lineWidth: metrics.chipOutline))
+        }
+    }
+}
+
+/// A banner's box: the skin's `banner` recipe where the theme has one, with a bar down its leading edge in the status's fill (the glyph and the
+/// words say the status; the bar is for the eye); else the solid status fill, as it has always been.
+@available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
+private struct BannerOrnament: ViewModifier {
+    let style: ChartStyle
+    let metrics: SwissMetrics
+    let fill: Color
+
+    func body(content: Content) -> some View {
+        if let recipe = style.theme.surfaces?.recipes[.banner]?[.rest] {
+            let dark = style.appearance == .dark
+            content
+                .padding(recipe.edgeDepth)
+                .foregroundStyle(SkinColours(theme: style.theme, dark: dark).color(recipe.ink))
+                .background { RecipeBackground(recipe: recipe, theme: style.theme, dark: dark) }
+                .overlay(alignment: .leading) { Rectangle().fill(fill).frame(width: metrics.step(1) / 2).padding(.leading, 3).padding(.vertical, 6) }
+        } else {
+            content.background(fill, in: metrics.controlShape)
         }
     }
 }
@@ -128,15 +171,18 @@ public struct StatusBanner: View {
         ChartStyleReader { style in
             let metrics = SwissMetrics(theme: style.theme)
             let resolved = StatusBannerStyle.resolve(kind, style: style)
+            // on a skin's own banner the words are in the recipe's ink (the status fill is only the bar); elsewhere they are measured to read on the fill
+            let words = style.theme.surfaces?.recipes[.banner]?[.rest]
+                .map { SkinColours(theme: style.theme, dark: style.appearance == .dark).color($0.ink) } ?? resolved.text.color
             HStack(spacing: metrics.step(2)) {
-                Image(systemName: kind.glyph).foregroundStyle(resolved.text.color).accessibilityHidden(true)
-                Text(text).uiText(.heading, ink: .custom(resolved.text.color))
+                Image(systemName: kind.glyph).foregroundStyle(words).accessibilityHidden(true)
+                Text(text).uiText(.heading, ink: .custom(words))
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, metrics.step(3))
             .padding(.vertical, metrics.step(2))
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(resolved.fill.color, in: metrics.controlShape)
+            .modifier(BannerOrnament(style: style, metrics: metrics, fill: resolved.fill.color))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
         }

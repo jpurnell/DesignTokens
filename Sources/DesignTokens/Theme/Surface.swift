@@ -613,6 +613,13 @@ public enum SurfaceRole: String, Sendable, Hashable, Codable, CaseIterable {
     /// A sheet: the panel that slides down from a window's title bar (Customize Toolbar, Save). It has a pinstripe body, a top edge and a shadow at
     /// its sides; the button bar along its foot is not modelled.
     case sheet
+    /// A status banner: the strip that holds a glyph and the words that say a status. A skin has no measured one (no system had it), so each
+    /// theme's recipe is its panel chrome, ``Fidelity/assumed``. The status itself is the glyph, the words and the app's colour; the recipe
+    /// never carries it.
+    case banner
+    /// A status chip: the small boxed words that name a state. Each skin's recipe is its button chrome made flat and small
+    /// (``Fidelity/assumed``); a chip is not pressed, so only `rest` is defined.
+    case chip
 }
 
 /// A state a control can be in.

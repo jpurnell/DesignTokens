@@ -21,7 +21,9 @@ public extension Theme {
         Theme(id: "openstep", name: "OPENSTEP 4.2", structure: classicMacStructure(family: openstepFamily, controlHeight: 27, monospace: openstepMonospace),
               palette: openstepPalette, appearances: .lightOnly, conformance: openstepConformance, surfaces: openstepSurfaces,
               windowControls: WindowControls(leading: [.minimize], trailing: [.close], titleBar: openstepTitleBar),
-              scrollBar: openstepScrollBar, menus: openstepMenus, dock: DockMetrics(tileSize: 64, labelHeight: 11, labelInset: 1), icons: openstepIcons)
+              scrollBar: openstepScrollBar, menus: openstepMenus, dock: DockMetrics(tileSize: 64, labelHeight: 11, labelInset: 1), icons: openstepIcons,
+              fidelityLedger: [FidelityEntry(topic: "banner and chip", status: .assumed,
+                                           note: "OPENSTEP drew no status banner or chip, so the recipes are chosen to look right in its idiom: the banner is the panel's chrome and the chip is a flat box that does not look pressable.")])
     }
 
     /// Measured from the Workspace and Tools menus of the OPENSTEP 4.2 desktop capture: a menu is 93 px wide; its title is 22 rows (a white row,
@@ -184,6 +186,11 @@ public extension Theme {
         }
         let buttonRest = recipe(fill: "background", edges: raised)
         let fieldRest = recipe(fill: "surface", edges: sunken)
+        func assumed(_ recipe: SurfaceRecipe) -> SurfaceRecipe {
+            var recipe = recipe
+            recipe.fidelity = .assumed
+            return recipe
+        }
         return SurfaceSet(recipes: [
             .menuArrow: [.rest: submenuArrow(ground: bg, lit: W), .hover: submenuArrow(ground: W, lit: bg)],
             .dockLabel: [.rest: SurfaceRecipe(layers: [.gradient(labelGround)], edges: nil, radius: .uniform(0), backdropBlur: nil, ink: W, scale: .integer)],
@@ -200,6 +207,9 @@ public extension Theme {
             .desktop: [.rest: recipe(fill: "desktop", edges: nil)],
             .window: [.rest: recipe(fill: "background", edges: outline)],
             .panel: [.rest: recipe(fill: "surface", edges: outline)],
+            // no OPENSTEP banner or chip exists (assumed): a banner is the panel; a chip is sunken like a field, so it does not look raised like a button
+            .banner: [.rest: assumed(recipe(fill: "surface", edges: outline))],
+            .chip: [.rest: assumed(recipe(fill: "surface", edges: sunken))],
             .button: [.rest: buttonRest, .active: recipe(fill: "background", edges: pressed), .disabled: disabled, .focus: focused(buttonRest)],
             .buttonDefault: [.rest: buttonRest, .active: recipe(fill: "background", edges: pressed), .disabled: disabled, .focus: focused(buttonRest)],
             .field: [.rest: fieldRest, .disabled: recipe(fill: "surface", ink: "muted", edges: sunken), .focus: focused(fieldRest)],

@@ -120,6 +120,8 @@ public enum ThemeCSSEmitter {
         case .scrollBar, .scrollTrack, .scrollThumb, .scrollGrip, .scrollArrowStart, .scrollArrowEnd: []
         // no web component yet (the components stylesheet has no checkbox, popup or slider), so no selector
         case .checkbox, .checkboxChecked, .popupButton, .sliderTrack, .sliderThumb, .sheet: []
+        // no web selector yet: `.dt-banner` and `.dt-chip` carry a status colour modifier that a skin recipe would fight, so the web keeps today's look
+        case .banner, .chip: []
         }
     }
 
