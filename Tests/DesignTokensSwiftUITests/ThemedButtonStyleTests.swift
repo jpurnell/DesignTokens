@@ -84,33 +84,6 @@ struct ThemedButtonStyleTests {
         #expect(Style.ringExtra(in: .swiss, isDefault: true) == 0)
     }
 
-    // MARK: Flat fallback
-
-    @Test("a theme with no recipe draws a flat button: the accent for a default one, the surface for an ordinary one, a rule outline, the control radius")
-    func flatAppearance() {
-        let swiss = Theme.swiss
-        let ordinary = Style.flatAppearance(in: swiss, dark: false, isDefault: false)
-        #expect(ordinary.fill == swiss.palette.surface.light)
-        #expect(ordinary.stroke == swiss.palette.rule.light)
-        #expect(ordinary.ink == swiss.palette.ink.light)
-        #expect(ordinary.radius == swiss.structure.layout.controlRadius)
-        let primary = Style.flatAppearance(in: swiss, dark: false, isDefault: true)
-        #expect(primary.fill == swiss.palette.accent.light)
-        #expect(primary.ink == swiss.palette.onAccent.light)
-    }
-
-    @Test("the flat fallback follows the appearance: dark values where the theme has them, light where it is light only")
-    func flatAppearanceDark() throws {
-        let swiss = Theme.swiss
-        let dark = Style.flatAppearance(in: swiss, dark: true, isDefault: true)
-        #expect(dark.fill == (try #require(swiss.palette.accent.dark)))
-        #expect(dark.ink == (try #require(swiss.palette.onAccent.dark)))
-        let princeton = Theme.princeton  // has dark values since 0.26.0
-        #expect(Style.flatAppearance(in: princeton, dark: true, isDefault: false).fill == (try #require(princeton.palette.surface.dark)))
-        let water = Theme.water  // light only
-        #expect(Style.flatAppearance(in: water, dark: true, isDefault: false).fill == water.palette.surface.light)
-    }
-
     // MARK: Drawing
 
     private func render<V: View>(_ view: V) throws -> NSBitmapImageRep {

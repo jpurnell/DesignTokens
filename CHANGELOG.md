@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-05
+
+### Added
+- **Ruled controls: a theme with no skin draws its buttons, chips and banners from its own rules.** Swiss, Princeton, Princeton 2000, House, FT, Economist and Console (every theme with no `surfaces`) now draw, from the theme's structure and palette and nothing stored (`RuledControlSpec`, internal): square corners (the container radius), a **primary** button with a heavy outline (twice the hairline) in ink that keeps its ink on hover and gains a heavier underline in the accent, fills with ink with the words in the page colour when pressed, and gains a second ring in ink on keyboard focus; a **secondary** button the same in a hairline; a **tertiary** button, words with a hairline underline and no outline (heavier on hover; pressed inverts like the others). A disabled button is its rest shape at 0.4 opacity. The box is the same in every state (the outline is drawn inside it, the focus ring outside), so nothing moves. `ThemedButtonRole` (`.primary`, `.secondary`, `.tertiary`) and `.themed(role:)`, `.themed(theme:dark:role:)`; `isDefault: true` is `.primary` and `isDefault: false` is `.secondary`, so call sites do not change. In a skinned theme `.primary` is the default-button recipe and the other two the button recipe.
+- **`StatusTreatment`** (`.ruled`, `.classic`) on `StatusBanner(_:text:treatment:)` and `OutlinedChip(_:tone:glyph:shape:treatment:)`. Ruled, the default: a banner has a rule (the section rule's weight) across its top in the status's fill, then its words in ink on the surface, so the words never depend on the status colour for contrast; a chip is its words with a rule (twice the hairline) under them in the tone's colour. `.classic` is the solid fill and the outlined box of 0.28.0 and earlier. A skinned theme draws its recipe either way.
+
+### Changed
+- **A visible change in themes with no skin.** `ThemedButtonStyle` no longer draws a rounded flat fill there, and `StatusBanner` and `OutlinedChip` default to the ruled look. An app that wants the old banner or chip passes `treatment: .classic`. Skinned themes (System 7, Platinum, OPENSTEP, Water, Liquid Glass) are unchanged. `ThemedButtonStyle.flatAppearance(in:dark:isDefault:)` and `FlatAppearance` are removed (they described the flat fallback; the spec replaces them). The web stylesheets, the GTK emitter and the theme JSON are unchanged: `Generated/` changes only in version stamps.
+- **Measured, not adjusted.** Light mode only. The accent is under 3:1 on the page in Swiss (2.2), Princeton (2.9) and Princeton 2000 (2.7), so it never draws an outline or words: on hover the outline and words stay ink and the underline turns accent and heavier (the first design drew the outline in the accent; the measurement changed it, with the owner's approval). The caution and warning colours as a rule are under 3:1 on the surface in FT and Economist (1.9, 1.7); the words and the glyph say the status. Both are recorded exactly in `RuledControlTests`, with no colour changed. Proposal `project/plans/proposals/2026-12-05_RuledControls.md`.
+
 ## [0.28.0] - 2026-12-05
 
 ### Added
@@ -828,7 +838,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.28.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.29.0...HEAD
+[0.29.0]: https://github.com/jpurnell/DesignTokens/compare/0.28.0...0.29.0
 [0.28.0]: https://github.com/jpurnell/DesignTokens/compare/0.27.0...0.28.0
 [0.27.0]: https://github.com/jpurnell/DesignTokens/compare/0.26.0...0.27.0
 [0.26.0]: https://github.com/jpurnell/DesignTokens/compare/0.25.1...0.26.0

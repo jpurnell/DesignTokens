@@ -70,6 +70,7 @@ public struct OutlinedChip: View {
     private let tone: ChipTone
     private let glyph: String?
     private let shape: ChipShape
+    private let treatment: StatusTreatment
 
     /// Creates a chip.
     ///
@@ -77,8 +78,12 @@ public struct OutlinedChip: View {
     ///   - text: The words. Always present: colour and glyph only add to them.
     ///   - tone: What the outline says.
     ///   - glyph: An SF Symbol name, or `nil`.
-    ///   - shape: The corner; the container radius by default.
-    public init(_ text: String, tone: ChipTone = .neutral, glyph: String? = nil, shape: ChipShape = .container) {
+    ///   - shape: The corner of a ``StatusTreatment/classic`` chip; the container radius by default. A ruled chip has no corner.
+    ///   - treatment: ``StatusTreatment/ruled`` (the default) draws the words with a rule under them in the tone's colour;
+    ///     ``StatusTreatment/classic`` outlines them as before 0.29.0. A skinned theme draws its own recipe either way.
+    public init(_ text: String, tone: ChipTone = .neutral, glyph: String? = nil, shape: ChipShape = .container,
+                treatment: StatusTreatment = .ruled) {
+        self.treatment = treatment
         self.text = text
         self.tone = tone
         self.glyph = glyph
@@ -99,7 +104,7 @@ public struct OutlinedChip: View {
             .fontWeight(.semibold)
             .padding(.horizontal, metrics.step(2))
             .padding(.vertical, metrics.unit / 2)
-            .modifier(ChipOrnament(style: style, metrics: metrics, tone: tone, shape: shape))
+            .modifier(ChipOrnament(style: style, metrics: metrics, tone: tone, shape: shape, treatment: treatment))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
         }
@@ -107,13 +112,14 @@ public struct OutlinedChip: View {
 }
 
 /// A chip's box: the skin's `chip` recipe where the theme has one (the words in the recipe's ink, the tone on the glyph only), else the
-/// outline in the tone's colour, as it has always been.
+/// rule under the words in the tone's colour (``StatusTreatment/ruled``), or the outline it had before 0.29.0.
 @available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
 private struct ChipOrnament: ViewModifier {
     let style: ChartStyle
     let metrics: SwissMetrics
     let tone: ChipTone
     let shape: ChipShape
+    let treatment: StatusTreatment
 
     func body(content: Content) -> some View {
         if let recipe = style.theme.surfaces?.recipes[.chip]?[.rest] {
@@ -121,6 +127,10 @@ private struct ChipOrnament: ViewModifier {
                 .padding(recipe.edgeDepth)
                 .foregroundStyle(SkinColours(theme: style.theme, dark: style.appearance == .dark).color(recipe.ink))
                 .background { RecipeBackground(recipe: recipe, theme: style.theme, dark: style.appearance == .dark) }
+        } else if treatment == .ruled {
+            content
+                .padding(.bottom, metrics.unit / 2)
+                .overlay(alignment: .bottom) { Rectangle().fill(tone.outline(in: style)).frame(height: metrics.chipOutline) }
         } else {
             content.overlay(shape.shape(metrics).strokeBorder(tone.outline(in: style), lineWidth: metrics.chipOutline))
         }
@@ -128,12 +138,13 @@ private struct ChipOrnament: ViewModifier {
 }
 
 /// A banner's box: the skin's `banner` recipe where the theme has one, with a bar down its leading edge in the status's fill (the glyph and the
-/// words say the status; the bar is for the eye); else the solid status fill, as it has always been.
+/// words say the status; the bar is for the eye); else a rule across the top in the status's fill on the surface (``StatusTreatment/ruled``), or the solid fill it had before 0.29.0.
 @available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
 private struct BannerOrnament: ViewModifier {
     let style: ChartStyle
     let metrics: SwissMetrics
     let fill: Color
+    let treatment: StatusTreatment
 
     func body(content: Content) -> some View {
         if let recipe = style.theme.surfaces?.recipes[.banner]?[.rest] {
@@ -143,6 +154,10 @@ private struct BannerOrnament: ViewModifier {
                 .foregroundStyle(SkinColours(theme: style.theme, dark: dark).color(recipe.ink))
                 .background { RecipeBackground(recipe: recipe, theme: style.theme, dark: dark) }
                 .overlay(alignment: .leading) { Rectangle().fill(fill).frame(width: metrics.step(1) / 2).padding(.leading, 3).padding(.vertical, 6) }
+        } else if treatment == .ruled {
+            content
+                .background(style.surface, in: metrics.containerShape)
+                .overlay(alignment: .top) { Rectangle().fill(fill).frame(height: metrics.sectionRule) }
         } else {
             content.background(fill, in: metrics.controlShape)
         }
@@ -155,13 +170,17 @@ private struct BannerOrnament: ViewModifier {
 public struct StatusBanner: View {
     private let kind: StatusKind
     private let text: String
+    private let treatment: StatusTreatment
 
     /// Creates a banner.
     ///
     /// - Parameters:
     ///   - kind: The status.
     ///   - text: The words that say it, such as "Healthy, 100% passing".
-    public init(_ kind: StatusKind, text: String) {
+    ///   - treatment: ``StatusTreatment/ruled`` (the default): a rule in the status colour across the top, the words in ink on the surface.
+    ///     ``StatusTreatment/classic``: the solid status fill, as before 0.29.0. A skinned theme draws its own recipe either way.
+    public init(_ kind: StatusKind, text: String, treatment: StatusTreatment = .ruled) {
+        self.treatment = treatment
         self.kind = kind
         self.text = text
     }
@@ -173,7 +192,8 @@ public struct StatusBanner: View {
             let resolved = StatusBannerStyle.resolve(kind, style: style)
             // on a skin's own banner the words are in the recipe's ink (the status fill is only the bar); elsewhere they are measured to read on the fill
             let words = style.theme.surfaces?.recipes[.banner]?[.rest]
-                .map { SkinColours(theme: style.theme, dark: style.appearance == .dark).color($0.ink) } ?? resolved.text.color
+                .map { SkinColours(theme: style.theme, dark: style.appearance == .dark).color($0.ink) }
+                ?? (treatment == .ruled ? style.ink : resolved.text.color)
             HStack(spacing: metrics.step(2)) {
                 Image(systemName: kind.glyph).foregroundStyle(words).accessibilityHidden(true)
                 Text(text).uiText(.heading, ink: .custom(words))
@@ -181,8 +201,9 @@ public struct StatusBanner: View {
             }
             .padding(.horizontal, metrics.step(3))
             .padding(.vertical, metrics.step(2))
+            .padding(.top, treatment == .ruled && style.theme.surfaces?.recipes[.banner] == nil ? metrics.sectionRule : 0)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .modifier(BannerOrnament(style: style, metrics: metrics, fill: resolved.fill.color))
+            .modifier(BannerOrnament(style: style, metrics: metrics, fill: resolved.fill.color, treatment: treatment))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
         }

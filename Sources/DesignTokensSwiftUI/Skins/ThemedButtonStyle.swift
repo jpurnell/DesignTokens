@@ -3,8 +3,9 @@ import DesignTokens
 import SwiftUI
 
 /// A push button drawn in the theme's own ornament: the recipe a skin defines for a button (System 7's outlined box, Platinum's bevel,
-/// OPENSTEP's shaded face, Water's pinstriped capsule, Liquid Glass's lens) in the state the button is in. A theme with no recipe draws a
-/// flat button from its palette.
+/// OPENSTEP's shaded face, Water's pinstriped capsule, Liquid Glass's lens) in the state the button is in. A theme with no recipe draws the
+/// ruled look from its structure and palette: square, a heavy outline for the primary button, a hairline for the secondary, an underline for
+/// the tertiary (see ``ThemedButtonRole``). Before 0.29.0 it drew a flat rounded fill.
 ///
 /// ```swift
 /// import SwiftUI
@@ -27,23 +28,36 @@ import SwiftUI
 @available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
 public struct ThemedButtonStyle: ButtonStyle {
     let fixed: (theme: Theme, dark: Bool)?
-    let isDefault: Bool
+    let role: ThemedButtonRole
 
-    /// A button in the environment's theme and appearance. `isDefault` draws the theme's default-button recipe (the ring, the pulse).
+    /// A button in the environment's theme and appearance. `isDefault` draws the theme's default-button recipe (the ring, the pulse), or the
+    /// primary button of the ruled look; otherwise it is the secondary button.
     public init(isDefault: Bool = false) {
         self.fixed = nil
-        self.isDefault = isDefault
+        self.role = isDefault ? .primary : .secondary
     }
 
     /// A button in `theme` and one appearance, whatever the environment says.
     public init(theme: Theme, dark: Bool, isDefault: Bool = false) {
         self.fixed = (theme, dark)
-        self.isDefault = isDefault
+        self.role = isDefault ? .primary : .secondary
+    }
+
+    /// A button of one role in the environment's theme and appearance.
+    public init(role: ThemedButtonRole) {
+        self.fixed = nil
+        self.role = role
+    }
+
+    /// A button of one role in `theme` and one appearance, whatever the environment says.
+    public init(theme: Theme, dark: Bool, role: ThemedButtonRole) {
+        self.fixed = (theme, dark)
+        self.role = role
     }
 
     /// The button's view.
     public func makeBody(configuration: Configuration) -> some View {
-        ThemedButtonBody(configuration: configuration, fixed: fixed, isDefault: isDefault)
+        ThemedButtonBody(configuration: configuration, fixed: fixed, role: role)
     }
 
     // MARK: What the style decides (pure, so each rule is tested on its own)
@@ -73,34 +87,13 @@ public struct ThemedButtonStyle: ButtonStyle {
         guard isDefault, let surfaces = theme.surfaces else { return 0 }
         return surfaces.defaultRingExtra
     }
-
-    /// What a theme with no button recipe draws.
-    public struct FlatAppearance: Equatable, Sendable {
-        /// The fill.
-        public var fill: ColorValue
-        /// The outline.
-        public var stroke: ColorValue
-        /// The label's colour.
-        public var ink: ColorValue
-        /// The corner radius, in points.
-        public var radius: Double
-    }
-
-    /// The flat button for a theme with no recipe: the accent (with `onAccent` text) for a default button, the surface for an ordinary one,
-    /// a `rule` outline, the theme's control radius. A light-only theme uses its light values in a dark context.
-    public static func flatAppearance(in theme: Theme, dark: Bool, isDefault: Bool) -> FlatAppearance {
-        func value(_ adaptive: Adaptive) -> ColorValue { dark ? (adaptive.dark ?? adaptive.light) : adaptive.light }
-        let palette = theme.palette
-        return FlatAppearance(fill: value(isDefault ? palette.accent : palette.surface), stroke: value(palette.rule),
-                              ink: value(isDefault ? palette.onAccent : palette.ink), radius: theme.structure.layout.controlRadius)
-    }
 }
 
 @available(macOS 14.0, iOS 17.0, visionOS 1.0, tvOS 17.0, watchOS 10.0, *)
 private struct ThemedButtonBody: View {
     let configuration: ButtonStyleConfiguration
     let fixed: (theme: Theme, dark: Bool)?
-    let isDefault: Bool
+    let role: ThemedButtonRole
     @Environment(\.theme) private var environmentTheme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.isEnabled) private var isEnabled
@@ -109,39 +102,62 @@ private struct ThemedButtonBody: View {
 
     private var theme: Theme { fixed?.theme ?? environmentTheme }
     private var dark: Bool { fixed?.dark ?? (colorScheme == .dark) }
+    private var isDefault: Bool { role == .primary }
 
     var body: some View {
         let states = ThemedButtonStyle.states(isEnabled: isEnabled, isPressed: configuration.isPressed, isFocused: isFocused, isHovered: isHovered)
-        let recipe = ThemedButtonStyle.recipe(in: theme, isDefault: isDefault, states: states)
+        Group {
+            if let recipe = ThemedButtonStyle.recipe(in: theme, isDefault: isDefault, states: states) {
+                skinned(recipe: recipe)
+            } else {
+                ruled(states: states)
+            }
+        }
+        .contentShape(Rectangle())
+        .onHover { isHovered = $0 }
+    }
+
+    private func skinned(recipe: SurfaceRecipe) -> some View {
         let ring = ThemedButtonStyle.ringExtra(in: theme, isDefault: isDefault)
         // the ordinary button's own edge depth pads the label for both roles: a default button's recipe is deeper by the ring, and the ring is
         // added once, outside, so the default box is the ordinary one grown by the ring on every side
         let depth = theme.surfaces?.recipes[.button]?[.rest]?.edgeDepth ?? 1
         let colours = SkinColours(theme: theme, dark: dark)
-        let flat = ThemedButtonStyle.flatAppearance(in: theme, dark: dark, isDefault: isDefault)
-        let ink = recipe.map { colours.color($0.ink) } ?? Self.color(flat.ink)
-        configuration.label
+        return configuration.label
             .font(ThemeFont.font(for: theme.structure.type.label))
-            .foregroundStyle(ink)
+            .foregroundStyle(colours.color(recipe.ink))
             .fixedSize()
             .padding(.horizontal, 14 + depth)
             .padding(.vertical, 4 + depth)
             .padding(ring)
-            .background { ornament(recipe: recipe, flat: flat) }
-            .opacity(recipe == nil && !isEnabled ? 0.4 : 1)  // a recipe draws its own disabled look; the flat fallback dims, as the system does
-            .contentShape(Rectangle())
-            .onHover { isHovered = $0 }
+            .background { RecipeBackground(recipe: recipe, theme: theme, dark: dark) }
     }
 
-    @ViewBuilder
-    private func ornament(recipe: SurfaceRecipe?, flat: ThemedButtonStyle.FlatAppearance) -> some View {
-        if let recipe {
-            RecipeBackground(recipe: recipe, theme: theme, dark: dark)
-        } else {
-            RoundedRectangle(cornerRadius: flat.radius)
-                .fill(Self.color(flat.fill))
-                .overlay(RoundedRectangle(cornerRadius: flat.radius).strokeBorder(Self.color(flat.stroke), lineWidth: 1))
-        }
+    private func ruled(states: [ComponentState]) -> some View {
+        let spec = RuledControlSpec.make(theme: theme, dark: dark)
+        let look = spec.button(role, states: states)
+        let metrics = SwissMetrics(theme: theme)
+        let shape = RoundedRectangle(cornerRadius: spec.radius)
+        // the box is the same in every state: the outline is drawn inside it, the focus ring outside it, so nothing moves when the state changes
+        return configuration.label
+            .font(ThemeFont.font(for: theme.structure.type.label))
+            .foregroundStyle(Self.color(look.ink))
+            .fixedSize()
+            .overlay(alignment: .bottom) {
+                if let underline = look.underline {
+                    Rectangle().fill(Self.color(underline)).frame(height: look.underlineWeight).offset(y: 2)
+                }
+            }
+            .padding(.horizontal, metrics.step(4))
+            .padding(.vertical, metrics.step(2))
+            .background { if let fill = look.fill { shape.fill(Self.color(fill)) } }
+            .overlay { if let stroke = look.stroke { shape.strokeBorder(Self.color(stroke), lineWidth: look.strokeWeight) } }
+            .overlay {
+                if let ring = look.ring {
+                    shape.strokeBorder(Self.color(ring), lineWidth: spec.heavy).padding(-(spec.heavy + metrics.unit / 2))
+                }
+            }
+            .opacity(look.opacity)
     }
 
     private static func color(_ value: ColorValue) -> Color {
@@ -160,6 +176,14 @@ public extension ButtonStyle where Self == ThemedButtonStyle {
     /// The themed button style in one theme and appearance, whatever the environment says.
     static func themed(theme: Theme, dark: Bool, isDefault: Bool = false) -> ThemedButtonStyle {
         ThemedButtonStyle(theme: theme, dark: dark, isDefault: isDefault)
+    }
+
+    /// The themed button style for one role, in the environment's theme and appearance.
+    static func themed(role: ThemedButtonRole) -> ThemedButtonStyle { ThemedButtonStyle(role: role) }
+
+    /// The themed button style for one role in one theme and appearance, whatever the environment says.
+    static func themed(theme: Theme, dark: Bool, role: ThemedButtonRole) -> ThemedButtonStyle {
+        ThemedButtonStyle(theme: theme, dark: dark, role: role)
     }
 }
 #endif

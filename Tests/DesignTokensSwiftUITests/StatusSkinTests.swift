@@ -40,7 +40,7 @@ struct StatusSkinTests {
         for i in [4, 5] { for j in renders.indices where j != i { #expect(renders[i] != renders[j], Comment(rawValue: "\(themes[i].id) vs \(themes[j].id)")) } }
     }
 
-    @Test("an unskinned theme's banner is still the solid status fill, and a skinned one is not")
+    @Test("an unskinned theme's classic banner is the solid status fill, and a skinned one is not")
     func unskinnedBannerIsTheStatusFill() throws {
         func pixel<V: View>(_ view: V) throws -> (Int, Int, Int) {
             let renderer = ImageRenderer(content: view)
@@ -49,7 +49,7 @@ struct StatusSkinTests {
             let colour = try #require(rep.colorAt(x: 14, y: rep.pixelsHigh / 2)?.usingColorSpace(.sRGB), "no pixel")
             return (Int((colour.redComponent * 255).rounded()), Int((colour.greenComponent * 255).rounded()), Int((colour.blueComponent * 255).rounded()))
         }
-        func banner(_ theme: Theme) -> some View { StatusBanner(.caution, text: "Slow").frame(width: 200).padding(8).chartTheme(theme) }
+        func banner(_ theme: Theme) -> some View { StatusBanner(.caution, text: "Slow", treatment: .classic).frame(width: 200).padding(8).chartTheme(theme) }
         // the same colour drawn flat goes through the same colour pipeline, so the comparison does not depend on it
         let fill = StatusBannerStyle.resolve(.caution, style: ChartStyle(theme: .swiss, appearance: .light)).fill.rgb
         let swatch = try pixel(Color(.sRGB, red: Double(fill.red) / 255, green: Double(fill.green) / 255, blue: Double(fill.blue) / 255).frame(width: 216, height: 60))
