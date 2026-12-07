@@ -189,18 +189,34 @@ public extension Theme {
         func sides(_ top: String, _ left: String, _ foot: String, _ right: String) -> Edges {
             Edges(top: [step(top)], leading: [step(left)], bottom: [step(foot)], trailing: [step(right)])
         }
+        // The centre of each listed row of a control `height` rows tall, as a fraction of it. The stops are written as a few small typed
+        // values rather than one long chain of `+` and `map`: Xcode 26's type checker gives up on the chain ("unable to type-check this
+        // expression in reasonable time"), where Xcode 27's does not.
+        func rowCentres(_ rows: [Int], of height: Double) -> [Double] {
+            guard height > 0 else { return [] }
+            var centres: [Double] = []
+            for row in rows { centres.append((Double(row) + 0.5) / height) }
+            return centres
+        }
+        func stops(above: [Int], step: Double, below: [Int], of height: Double) -> [Double] {
+            var all: [Double] = rowCentres(above, of: height)
+            all.append(step)
+            all.append(step)
+            all.append(contentsOf: rowCentres(below, of: height))
+            return all
+        }
         let step14 = 6.0 / 14
-        let checkbox = box("chk", [1, 2, 3, 4, 5].map { (Double($0) + 0.5) / 14 } + [step14, step14] + [7, 8, 9, 10, 11, 12].map { (Double($0) + 0.5) / 14 },
+        let checkbox = box("chk", stops(above: [1, 2, 3, 4, 5], step: step14, below: [7, 8, 9, 10, 11, 12], of: 14),
                            sides("chkTop", "chkLeft", "chkFoot", "chkRight"), radius: .uniform(2))
-        let checkboxOn = box("chkOn", [1, 2, 3, 5].map { (Double($0) + 0.5) / 14 } + [step14, step14] + [7, 8, 9, 10, 11, 12].map { (Double($0) + 0.5) / 14 },
+        let checkboxOn = box("chkOn", stops(above: [1, 2, 3, 5], step: step14, below: [7, 8, 9, 10, 11, 12], of: 14),
                              sides("chkOnTop", "chkOnSide", "chkOnFoot", "chkOnSide"), radius: .uniform(2))
         let step21 = 9.0 / 21
         let popupCell = SurfaceLayer.inset(by: Insets(top: 1, leading: 99, bottom: 1, trailing: 1), height: nil, radius: .uniform(3), paint: .fill(ref("popupCell")))
-        let popup = box("popup", [1, 3, 5, 8].map { (Double($0) + 0.5) / 21 } + [step21, step21] + [10, 12, 14, 16, 18, 19].map { (Double($0) + 0.5) / 21 },
+        let popup = box("popup", stops(above: [1, 3, 5, 8], step: step21, below: [10, 12, 14, 16, 18, 19], of: 21),
                         sides("popupTop", "popupSide", "popupFoot", "popupSide"), radius: .uniform(4), extra: [popupCell])
         let sliderTrack = SurfaceRecipe(layers: [gel("sliderTrack", (0..<5).map { (Double($0) + 0.5) / 5 })], edges: nil, radius: .capsule, backdropBlur: nil, ink: ref("ink"), scale: .free)
         let step19 = 6.0 / 19
-        let sliderThumb = box("sliderThumb", [1, 2, 3, 4, 5].map { (Double($0) + 0.5) / 19 } + [step19, step19] + [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map { (Double($0) + 0.5) / 19 },
+        let sliderThumb = box("sliderThumb", stops(above: [1, 2, 3, 4, 5], step: step19, below: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], of: 19),
                               sides("sliderThumbTop", "sliderThumbSide", "sliderThumbFoot", "sliderThumbSide"), radius: .uniform(3))
         // a text field: white, a #7C7C7C outline, a lighter line inside it, and a pale line under the foot (read from a live 10.3)
         let fieldSide = [step("fieldOutline"), step("fieldInner")]

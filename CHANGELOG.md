@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- **`ThemeWater.swift` did not compile on Xcode 26.** Four expressions (the checkbox, checked checkbox, popup button and slider thumb's gel stops, each a chain of `map` and `+`) made Xcode 26.6's type checker give up: "the compiler is unable to type-check this expression in reasonable time" (found in a consumer's CI, 0.25.1 to 0.29.0; Xcode 27 accepts them). They are built by two small typed functions, `rowCentres` and `stops`, with the same arithmetic; `Generated/` and every test are unchanged. 0.25.1 fixed a different error behind which this one was hiding.
+
+### Added
+- **A CI job that builds `DesignTokens` and `DesignTokensSwiftUI` on Xcode 26.6** (`.github/workflows/older-toolchain.yml`), so a toolchain-dependent failure is seen here before a consumer's CI sees it.
+
 ## [0.29.0] - 2026-12-05
 
 ### Added
