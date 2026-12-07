@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.29.1] - 2026-12-07
+
+### Fixed
+- **`ThemeWater.swift` did not compile on Xcode 26.** Four expressions (the checkbox, checked checkbox, popup button and slider thumb's gel stops, each a chain of `map` and `+`) made Xcode 26.6's type checker give up: "the compiler is unable to type-check this expression in reasonable time" (found in a consumer's CI, 0.25.1 to 0.29.0; Xcode 27 accepts them). They are built by two small typed functions, `rowCentres` and `stops`, with the same arithmetic; `Generated/` and every test are unchanged. 0.25.1 fixed a different error behind which this one was hiding.
+
+### Added
+- **A CI job that builds `DesignTokens` and `DesignTokensSwiftUI` on Xcode 26.6** (`.github/workflows/older-toolchain.yml`), so a toolchain-dependent failure is seen here before a consumer's CI sees it.
+
 ## [0.29.0] - 2026-12-05
 
 ### Added
@@ -838,7 +846,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.29.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.29.1...HEAD
+[0.29.1]: https://github.com/jpurnell/DesignTokens/compare/0.29.0...0.29.1
 [0.29.0]: https://github.com/jpurnell/DesignTokens/compare/0.28.0...0.29.0
 [0.28.0]: https://github.com/jpurnell/DesignTokens/compare/0.27.0...0.28.0
 [0.27.0]: https://github.com/jpurnell/DesignTokens/compare/0.26.0...0.27.0
