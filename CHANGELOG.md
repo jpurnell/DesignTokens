@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.29.2] - 2026-12-08
+
+### Fixed
+- **The core did not compile on Linux, 0.25.0 to 0.29.1.** `ThemeIdentity.requireValidScope` (the `--scope` check added in 0.25.0) trimmed the scope with `trimmingCharacters(in: .whitespaces)`. The core imports `FoundationEssentials` alone where that module exists, and it has no such method: "value of type 'String' has no member 'trimmingCharacters'" (found in a consumer's Linux build; Apple platforms import full Foundation, so it compiled there and no local run showed it). The scope is now trimmed with the core's own `trimmedSpaces()`, which removes the same characters from both ends: the tab, the Unicode space separators (category Zs, so the no-break and ideographic spaces too) and the zero-width space, and no line break. `ScopeTrimmingTests` holds Foundation's method and the helper to one table of 24 scopes; the table passed against the old code before the call was replaced. No output changes: `Generated/` differs only in version stamps.
+- **`GalleryShotScriptTests` did not compile on Linux** for the same reason (`NSTemporaryDirectory()` is not in `FoundationEssentials`); it asks `FileManager.default.temporaryDirectory`.
+
+### Added
+- **A test that fails on a Mac when the core calls something only full Foundation has** (`CoreFoundationEssentialsTests`): it reads every file under `Sources/DesignTokens` for sixteen such names (`trimmingCharacters`, `CharacterSet`, `replacingOccurrences`, `String(format:` and so on) and checks that each file importing Foundation prefers `FoundationEssentials`. It is a list of names, not a compiler: a Linux build is still the proof.
+
+### Verified
+- Ubuntu x86_64, Swift 6.4.3: `swift build` passes (it failed at 0.29.1 with the error above), and `swift test -Xlinker --allow-shlib-undefined` runs 902 tests, of which 901 pass. The one that fails, in `SkinProvenanceTests`, reads `docs/SkinMeasurements.md`, and the copy that was tested left `project/` out. In one run of five a second test failed, in `GalleryShotScriptTests`: "Text file busy" when the script it had just written was executed while another test was starting a child process. That is a race between tests on Linux, not in the library, and it is not fixed here. The SwiftUI and gallery test targets are empty there by construction. macOS: 1,095 tests pass.
+
 ## [0.29.1] - 2026-12-07
 
 ### Fixed
@@ -846,7 +858,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.29.1...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.29.2...HEAD
+[0.29.2]: https://github.com/jpurnell/DesignTokens/compare/0.29.1...0.29.2
 [0.29.1]: https://github.com/jpurnell/DesignTokens/compare/0.29.0...0.29.1
 [0.29.0]: https://github.com/jpurnell/DesignTokens/compare/0.28.0...0.29.0
 [0.28.0]: https://github.com/jpurnell/DesignTokens/compare/0.27.0...0.28.0

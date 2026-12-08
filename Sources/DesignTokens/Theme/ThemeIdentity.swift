@@ -149,8 +149,11 @@ public enum ThemeIdentity {
     }
 
     /// Throws ``ThemeEmitError/invalidScope(_:)`` unless `scope` is one plain selector (so it cannot close the rule it is written into).
+    ///
+    /// The scope is returned without the spaces and tabs at its ends (`trimmedSpaces()`, not Foundation's
+    /// `trimmingCharacters(in:)`, which `FoundationEssentials` does not have).
     static func requireValidScope(_ scope: String) throws -> String {
-        let trimmed = scope.trimmingCharacters(in: .whitespaces)
+        let trimmed = scope.trimmedSpaces()
         let forbidden = ["{", "}", ",", ";", "/*", "*/", "\n", "\r"]
         guard !trimmed.isEmpty, !forbidden.contains(where: trimmed.contains) else { throw ThemeEmitError.invalidScope(scope) }
         return trimmed

@@ -20,7 +20,7 @@ struct GalleryShotScriptTests {
         var fake: URL { directory.appendingPathComponent("fake-chrome.sh") }
 
         init() throws {
-            directory = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("gallery-shot-\(UUID().uuidString)")
+            directory = FileManager.default.temporaryDirectory.appendingPathComponent("gallery-shot-\(UUID().uuidString)")
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             // writes $FAKE_CONTENT where the real browser would write its --screenshot=PATH
             let script = """
