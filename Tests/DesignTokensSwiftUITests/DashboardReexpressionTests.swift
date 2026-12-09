@@ -13,7 +13,7 @@ private struct Checker: Identifiable {
 /// A screen of the quality-gate dashboard (a project's Summary: status banner, view switch, orientation rows, a gap card, a
 /// checker table), written only from the package's components on a theme composed from a dashboard-shaped palette. It is the
 /// proof that what `IJSDashboardUI` hand-rolled is now one import: each piece names the dashboard file it replaces (the full
-/// mapping is `project/docs/technical/SwissComponents.md`).
+/// mapping is `DesignTokens-project/docs/technical/SwissComponents.md`).
 @MainActor
 @Suite("Dashboard re-expression")
 struct DashboardReexpressionTests {

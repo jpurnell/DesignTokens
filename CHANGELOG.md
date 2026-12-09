@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **The planning documents moved out of this repository** into a private companion, `DesignTokens-project`; references in the README and comments now name it, `CLAUDE.md` records the pairing, `project` is git-ignored, and `disclosure.enforcement` is `enforce`. No code change.
+
 ## [0.29.2] - 2026-12-08
 
 ### Fixed

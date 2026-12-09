@@ -3,7 +3,7 @@ import Testing
 @testable import DesignTokens
 
 /// The structure fields added to express the approved Swiss and Apple "Hybrid" chart (audit
-/// `project/plans/proposals/2026-11-09_ChartAlignmentToApprovedDesign.md`, section 4). Every new field defaults to
+/// `DesignTokens-project/plans/proposals/2026-11-09_ChartAlignmentToApprovedDesign.md`, section 4). Every new field defaults to
 /// today's behaviour; only Swiss (and Princeton, which is built on Swiss's structure) opt in.
 @Suite("Chart alignment: structure")
 struct ChartAlignmentStructureTests {

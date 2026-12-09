@@ -1,6 +1,6 @@
 # Skin measurements: System 7, Platinum, OPENSTEP, Aqua 10.0
 
-**Measured 2026-11-17.** Step 1 of `project/plans/proposals/2026-11-17_SkinsSpike.md`. Pixel values were read with Python Pillow from period screenshots; nothing here is from memory except where marked **(general knowledge)**. Liquid Glass was captured from this machine in both appearances (its own section).
+**Measured 2026-11-17.** Step 1 of `DesignTokens-project/plans/proposals/2026-11-17_SkinsSpike.md`. Pixel values were read with Python Pillow from period screenshots; nothing here is from memory except where marked **(general knowledge)**. Liquid Glass was captured from this machine in both appearances (its own section).
 
 ## Sources
 

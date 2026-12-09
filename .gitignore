@@ -9,3 +9,6 @@ CLAUDE.local.md
 .build/
 .swiftpm/
 Package.resolved
+
+# Companion repository (private); see rules/project_companion_repo.md
+project

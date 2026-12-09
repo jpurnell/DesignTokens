@@ -26,7 +26,7 @@ import Foundation
 /// The conformance is the machine-readable marker the drift checker looks for: the compiler guarantees a type
 /// that claims it supplies a palette, and a syntactic checker sees the name in the inheritance clause. The app's
 /// test target then asserts `#expect(WinePalette.validate().isConformant)`. The full contract is
-/// `project/plans/proposals/2026-11-10_AppPaletteAdoption.md`, and "How an app adopts the tokens".
+/// `DesignTokens-project/plans/proposals/2026-11-10_AppPaletteAdoption.md`, and "How an app adopts the tokens".
 public protocol AppPaletteSource: Sendable {
     /// The enum the app's views read its text colours through; ``NoTextRoles`` (the default) when it has none.
     ///
