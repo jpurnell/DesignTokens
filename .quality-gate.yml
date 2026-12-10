@@ -38,3 +38,7 @@ ijs:
   defaultRiskTier: 2
   decisionOwner: "jpurnell"
   remoteURL: "git@github.com:jpurnell/corpus.git"
+
+# gallery-shot.sh keeps the accepted baseline pictures here; a rebuild does not recreate them.
+clean:
+  preserve: [".build/gallery-shots"]
