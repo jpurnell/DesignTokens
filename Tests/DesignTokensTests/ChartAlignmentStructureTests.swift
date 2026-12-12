@@ -156,14 +156,22 @@ struct ChartAlignmentStructureTests {
     /// (taken from `git show 8e29e5c:Generated/themes/<id>.json`). The four legacy themes lost their card drop shadow in 0.17.0, so their
     /// entries are that same historic file with its `layout.shadow` object (and the comma before the closing brace) removed, nothing else.
     private static let preChangeFingerprints: [String: String] = [
-        "house": "5ed67cf4b6639b87", "ft": "bb3c6a270b5ca4db", "economist": "e9330bbccd9810c7",
+        "house": "5ed67cf4b6639b87",
         "legacy-default": "d4c1c1be8e1c88ff", "legacy-dark": "a478a51209d2cf93",
         "legacy-financial": "a3dac392100d5af4", "legacy-accessible": "b47c904f8a0a9673",
     ]
 
+    /// FT and Economist were byte-identical to their pre-change JSON until 1.1.0, which gave their six UI roles the face their chart roles
+    /// already had (it changes the `type` object, not the chart-alignment fields this suite is about). Their pre-change fingerprints are
+    /// not re-pinned to the new bytes: that would turn a claim about the chart alignment into a snapshot of today. The fields this suite
+    /// is about (the defaults above and the old values below) are still checked for them.
+    private static let changedByLaterReleases: Set<String> = ["ft", "economist"]
+
     @Test("an unchanged theme's JSON, less the new defaulted keys, is byte-for-byte its pre-change JSON")
     func unchangedThemesDifferOnlyByNewKeys() throws {
-        for theme in Self.unchanged {
+        let checked = Self.unchanged.filter { !Self.changedByLaterReleases.contains($0.id) }
+        #expect(checked.count + Self.changedByLaterReleases.count == Self.unchanged.count, "only the two named themes are exempt")
+        for theme in checked {
             let data = Data(try Self.textRemovingNewKeys(of: theme).utf8)
             #expect(Fingerprint.fnv1a64(data) == Self.preChangeFingerprints[theme.id], "\(theme.id)")
         }

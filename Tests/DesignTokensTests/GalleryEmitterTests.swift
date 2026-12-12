@@ -39,6 +39,16 @@ struct GalleryEmitterTests {
         #expect(files.map(\.path) == Self.galleryPaths)
     }
 
+    @Test("the page says where its typefaces come from: the visitor's own device, original face first, none bundled")
+    func fontNote() throws {
+        let html = try file(Self.page, in: try GalleryEmitter.emit())
+        #expect(html.contains("data-font-note"))
+        #expect(html.contains("Typefaces are the ones your device has"), "the note says whose fonts these are")
+        #expect(html.contains("names its own face first"), "and that each theme names its original face first")
+        #expect(html.contains("no font is bundled"), "and that nothing is shipped")
+        #expect(!html.contains("@font-face"), "which is true: the page declares no font file")
+    }
+
     @Test("--format gallery keeps only the gallery files, and the default set includes them")
     func generatorIntegration() throws {
         let only = try Generator.files(formats: [.gallery]).map(\.path)

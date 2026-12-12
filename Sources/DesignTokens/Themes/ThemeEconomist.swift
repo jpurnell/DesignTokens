@@ -17,15 +17,24 @@ public extension Theme {
     /// The vocabulary the model gains for it (gaps G2, G4, G6): a red rule above the title (1 pt) and a red
     /// tag block (28 by 6 pt) in the top-left corner, value labels above their gridline with the axis on
     /// the trailing edge, and slim bars (0.45 of the slot). Those are claims about The Economist drawn from
-    /// general knowledge, not confirmed against a rendering. `link`, `warning` and `onAccent` are authored. `warning` is the yellow series (#EBB434) in light only: in dark it is #F0C04A, while the dark yellow series is #865D00, so the two differ there.
+    /// general knowledge, not confirmed against a rendering.
+    ///
+    /// **The UI roles carry the same face (1.1.0).** `label`, `caption`, `body`, `heading`, `uiTitle` and `display` are `Econ Sans Cnd` too, with the
+    /// system sans behind it, as the nine chart roles are. Until 1.1.0 only the chart roles had it, so a page or a control (`components.css`,
+    /// the SwiftUI controls read the UI roles) showed the system sans even where the face was installed. The face is named, not shipped.
+    ///
+    /// `link`, `warning` and `onAccent` are authored. `warning` is the yellow series (#EBB434) in light only: in dark it is #F0C04A, while the dark yellow series is #865D00, so the two differ there.
     static var economist: Theme {
         typealias B = ThemeBuilders
         let face = FontFamilyRef.named("Econ Sans Cnd", fallback: .sans)
-        let type = B.typeRoles(
+        var type = B.typeRoles(
             title: B.text(face, 18, B.bold), subtitle: B.text(face, 13, B.regular),
             axisTitle: B.text(face, 11, B.medium), axisLabel: B.text(face, 11, B.regular),
             seriesLabel: B.text(face, 12, B.semibold), annotation: B.text(face, 11, B.regular),
             source: B.text(face, 10, B.regular), note: B.text(face, 10, B.regular), tag: B.text(face, 11, B.bold))
+        for keyPath in [\TypeRoles.label, \.caption, \.body, \.heading, \.uiTitle, \.display] as [WritableKeyPath<TypeRoles, TextSpec>] {
+            type[keyPath: keyPath].family = face
+        }
         let structure = Structure(
             rules: B.rules(title: TitleRule(weight: 1, position: .aboveTitle, colour: .negative, inset: 0),
                            reference: LineSpec(weight: 1, dash: [3, 3])),

@@ -119,6 +119,7 @@ public enum GalleryEmitter {
           </nav>
           <p class="frame__note" data-scale-note aria-live="polite"></p>
           <p class="frame__note" data-appearance-note aria-live="polite"></p>
+          <p class="frame__note" data-font-note>Typefaces are the ones your device has: each theme names its own face first and the system face behind it, and no font is bundled.</p>
         </header>
         <main>
           <div class="stage" data-theme-name="\(first)">
