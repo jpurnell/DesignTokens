@@ -43,4 +43,25 @@ struct StableSurfaceTests {
         _ = ThemeValidator.validate(swiss)
         #expect(ConsumerPalette.validate().paletteID == "consumer")
     }
+
+    @Test("the emitters for surfaces other than the web are callable with the arguments a consumer passes")
+    func nonWebEmittersAreCallable() throws {
+        let swiss = Theme.swiss
+        let slot = try #require(ThemeSlot.slots(for: swiss).first)
+        #expect(try GTKEmitter.emit(swiss, slot: slot).contains("@define-color"))
+        _ = GTKEmitter.settings(swiss)
+        #expect(try ANSIEmitter.emit(swiss).isEmpty == false)
+        #expect(try SlidesEmitter.emitList(swiss).isEmpty == false)
+        #expect(try SlidesEmitter.emitColourScheme(swiss, slot: slot).isEmpty == false)
+        #expect(try SlidesEmitter.emitFontScheme(swiss).isEmpty == false)
+        #expect(GlassEmitter.hasGlass(Theme.liquidGlass))
+        #expect(try GlassEmitter.emit(Theme.liquidGlass).isEmpty == false)
+        #expect(try GalleryEmitter.emit(themes: [swiss]).isEmpty == false)
+
+        let stamp = try TumblrEmitter.stamp(for: swiss)
+        #expect(BlogStamp.parse(stamp.text) == stamp)
+        #expect(try TumblrEmitter.emit(swiss).isEmpty == false)
+        let document = try TumblrThemeEmitter.emit(swiss, parameters: .placeholders)
+        #expect(BlogChecker.compare(html: document, expected: stamp) == .current(stamp))
+    }
 }

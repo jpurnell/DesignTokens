@@ -6,18 +6,19 @@ From 1.0.0 this package follows [Semantic Versioning](https://semver.org) for th
   the same thing, is a **major** release.
 - A new capability that cannot do either is a **minor** release.
 - A fix is a **patch**.
-- Anything outside the contract can change in a minor release; the changelog says so under a "Provisional" heading.
+- Anything outside the contract (a tool, an internal target) can change without notice.
 
 1.0.0 itself is 0.29.2 with a new version number: `swift package diagnose-api-breaking-changes 0.29.2` reports no breaking
 change in either library. The promise is new; the code is not.
 
-## The three tiers
+## Two tiers
 
 | Tier | Meaning | A break is |
 |---|---|---|
 | **Stable** | Frozen at 1.0.0 and checked by machine (see "How it is checked"). | a major release |
-| **Provisional** | Public and documented, and allowed to change in a minor release. Listed by name below. | a minor release, with a "Provisional" changelog line |
 | **Internal** | Not a product, or not public. | no promise |
+
+There is no middle tier. Everything public in a product is Stable; anything not meant to be is not public.
 
 ## Swift API
 
@@ -25,20 +26,17 @@ SwiftPM lets a consumer depend on products, so the products decide who can see w
 
 | Product | Tier | Notes |
 |---|---|---|
-| `DesignTokens` | **Stable**, except the Provisional list | The core every consumer imports. Foundation-only (`FoundationEssentials` where it exists) and no package dependencies. |
-| `DesignTokensSwiftUI` | **Stable**, except the Provisional list | Apple platforms; an empty target elsewhere. |
+| `DesignTokens` | **Stable** | The core every consumer imports. Foundation-only (`FoundationEssentials` where it exists) and no package dependencies. |
+| `DesignTokensSwiftUI` | **Stable** | Apple platforms; an empty target elsewhere. |
 | `design-tokens` (executable) | **Stable: flags and exit codes only** | `emit`, `list`, `--all`, `--theme <id>`, `--scope <selector>`, `--components`, `--format <name>[,<name>]`, a trailing output directory. What it prints to the terminal is not part of the contract. |
 | `DesignTokensChrome`, `SwissGalleryScenes`, `SkinsGalleryKit`, `swiss-gallery`, `skins-gallery` | **Internal** | Not products, or tools rather than API. |
 
-### Provisional
+### Emitters for surfaces other than the web
 
-These are public, documented and allowed to change in a minor release, because they track surfaces that are still being
-measured or built out:
-
-- Emitters for surfaces other than the web: `GTKEmitter`, `GlassEmitter`, `SlidesEmitter`, `ANSIEmitter`, `IconEmitter`,
-  `GalleryEmitter`, `TumblrEmitter`, `TumblrThemeEmitter`, `BlogChecker`, `BlogStamp`, and the files they write.
-- The `banner` and `chip` recipe **values** of the five skinned themes (the recipe types are Stable; the values are data).
-  See "Values are not frozen".
+`GTKEmitter`, `GlassEmitter`, `SlidesEmitter`, `ANSIEmitter`, `IconEmitter`, `GalleryEmitter`, `TumblrEmitter`,
+`TumblrThemeEmitter`, `BlogChecker` and `BlogStamp` are Stable like the rest: their signatures, and the kinds of file they
+write. What they write follows the theme's values, and their coverage grows (GTK does not yet style scroll bars, menus, the dock
+or icons); a new selector or a new file is a minor release, and a changed value is not a break.
 
 ### Enums
 
@@ -94,10 +92,11 @@ what the emitters write are part of the contract.
 | `components.css` | The `dt-` class names and the markup each expects. |
 | `tokens.json`, `themes/<id>.json` | The top two levels of key names (`palette.accent`, `structure.type`, `surfaces.recipes`, and so on). |
 | Theme JSON as **input** | A theme JSON written by any 1.x decodes in every later 1.x. |
+| Every kind of file `Generator` writes | `themes/<id>.css`, `.json`, `.gtk.css`, `.gtk-dark.css`, `.gtk-settings.ini`, `.glass.swift`, `.slides.*`, `.ansi.txt`, `.icons/*.svg`, the Tumblr files and the gallery files, as listed in `Tests/DesignTokensTests/Contract/Golden/file-kinds.txt`. Dropping a kind is a major release; adding one is a minor release. |
 | Theme ids | The 16 registered ids. Removing or renaming one is a major release; adding one is a minor release. |
 
-**Provisional:** a custom property only some skins declare (window frame, title bar, scroll bar, menu, dock and the like),
-the `themes/<id>.gtk*` files, `.glass.swift`, `.slides.*`, `.ansi.txt`, `themes/<id>.icons/`, `gallery/` and the Tumblr output.
+**Not in the contract:** which extra custom properties a skin declares beyond the shared set (a window frame, a title bar, a
+scroll bar, a menu, the dock). They are part of that skin's look. Only what every theme declares is promised.
 
 ### Values are not frozen
 
@@ -105,11 +104,13 @@ Every colour, length, radius, shadow, font stack and the look of a skin may chan
 to change them, and an app that hard-codes `#FF8D28` is wrong. The version in the header comment of every generated file
 changes on every release.
 
-### Decode permissive, emit strict
+### Theme ids are checked on the way in and on the way out
 
-`ThemeCodec` decodes a theme whatever its `id` says. The emitters and the validator refuse an `id` that is not a slug
-(`ThemeEmitError.invalidID`) and escape the strings a theme supplies. A program that takes theme JSON from outside should
-check the id itself; the emitters' refusal is part of the contract, and loosening it would be a major release.
+An `id` is a slug: 1 to 64 lower-case ASCII letters, digits, `-`, `_` or `+`, starting with a letter or digit, with no `--`. It
+ends up in a selector, a stamp, a comment and a file name, and a theme can arrive from outside. So `ThemeCodec.decode` (and
+`JSONDecoder` on a `Theme`) refuses any other id with a `DecodingError`, and the emitters and the validator refuse it too
+(`ThemeEmitError.invalidID`), and escape the strings a theme supplies. A theme built in code is not checked until it is emitted.
+Loosening either refusal would be a major release.
 
 ## Visible changes to a default
 
@@ -121,9 +122,8 @@ can check. In a minor release it is allowed only if **all** of these hold:
 3. The gallery's baseline pictures are updated in the same commit.
 4. A skin with measured recipes is unaffected, unless the change corrects a measurement.
 
-A new look for a skinned theme, or for a control older than two minor releases, ships first as an opt-in, and the default
-changes in the next major release. Otherwise the change is a major release. A change to colour values, or to the
-`Snapshot.systemRelease` label after re-measuring, is a minor release with a changelog line.
+Otherwise the change is a major release. A change to colour values, or to the `Snapshot.systemRelease` label after
+re-measuring, is a minor release with a changelog line.
 
 ## Platforms and builds
 
@@ -132,7 +132,9 @@ These are not API, and each has broken once before, so each is part of the contr
 - The core links `FoundationEssentials` only where it exists, builds for WebAssembly (`scripts/check-wasm.sh`) and for Linux
   (`scripts/check-linux.sh`), and has no package dependencies.
 - The declared platform floors (macOS 10.15, iOS 13, tvOS 13, watchOS 6) are pinned by a test. Raising one is a major release.
-  watchOS is declared but has not been built from this repository; treat it as best effort.
+  Both libraries build for macOS, iOS, tvOS, visionOS and watchOS (`scripts/check-platforms.sh`).
+- The generated GTK stylesheets load without a parse error under a real GTK 3 and GTK 4 (`scripts/check-gtk.sh`).
+- The WebAssembly build stays under a size budget (`scripts/check-wasm.sh`, 5 MB gzipped; 1.0.0 is about 4.2 MB).
 - The minimum toolchain (`swift-tools-version: 6.2`) and a build on Xcode 26.6 (`.github/workflows/older-toolchain.yml`).
   Raising the minimum is a major release.
 - The browser floor for the CSS: Chrome 111, Edge 111, Safari 16.2, Firefox 113.
@@ -140,10 +142,13 @@ These are not API, and each has broken once before, so each is part of the contr
 
 ## How it is checked
 
+- `ThemeIDDecodingTests` holds the decoder to the id rule.
+- `scripts/check-platforms.sh`, `check-linux.sh`, `check-gtk.sh` and `check-wasm.sh` are run before each release.
 - `scripts/check-api.sh` runs `swift package diagnose-api-breaking-changes` for both libraries against the latest tag, and
   fails a pull request that breaks either without a major version bump. It also checks the enum lists above.
 - `ContractNamesTests` compares the emitted custom properties, `dt-` classes, JSON key paths and theme ids with the lists in
-  `Tests/DesignTokensTests/Contract/Golden/`. A name removed, or added without editing the list, fails the test.
+  `Tests/DesignTokensTests/Contract/Golden/`, as does the list of file kinds the generator writes. A name removed, or added
+  without editing the list, fails the test.
 - `JSONRoundTripTests` decodes every theme's JSON and a Swiss file frozen at 1.0.0.
 - `StableSurfaceTests`, in both test targets, uses the public API without `@testable`.
 - `VersionConsistencyTests` fails when `DesignTokens.version` and the newest `CHANGELOG.md` heading differ.

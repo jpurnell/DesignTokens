@@ -1,2 +1,0 @@
-# Names exempt from the contract: they may appear and disappear in a minor release.
-# One per line, written exactly as it appears in the other lists. Empty at 1.0.0 until the owner has skimmed them.

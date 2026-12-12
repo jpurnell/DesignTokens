@@ -13,13 +13,13 @@
 #   swiftly install 6.4.3 && swift sdk install <URL of swift-6.4.3-RELEASE_wasm.artifactbundle.tar.gz> --checksum <sum>
 #
 # Environment: SWIFT (default `swiftly run swift` with TOOLCHAIN selected), WASM_SDK (default swift-6.4.3-RELEASE_wasm),
-# TOOLCHAIN (default 6.4.3), BUDGET_GZIP_MB (default 6), THEMES (default "platinum system7 openstep swiss").
+# TOOLCHAIN (default 6.4.3), BUDGET_GZIP_MB (default 5), THEMES (default "platinum system7 openstep swiss").
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 TOOLCHAIN="${TOOLCHAIN:-6.4.3}"
 WASM_SDK="${WASM_SDK:-swift-6.4.3-RELEASE_wasm}"
-BUDGET_GZIP_MB="${BUDGET_GZIP_MB:-6}"
+BUDGET_GZIP_MB="${BUDGET_GZIP_MB:-5}"
 THEMES="${THEMES:-platinum system7 openstep swiss}"
 
 if [ -n "${SWIFT:-}" ]; then

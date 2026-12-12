@@ -106,7 +106,7 @@ private struct ThemedButtonBody: View {
 
     var body: some View {
         let states = ThemedButtonStyle.states(isEnabled: isEnabled, isPressed: configuration.isPressed, isFocused: isFocused, isHovered: isHovered)
-        Group {
+        let button = Group {
             if let recipe = ThemedButtonStyle.recipe(in: theme, isDefault: isDefault, states: states) {
                 skinned(recipe: recipe)
             } else {
@@ -114,7 +114,12 @@ private struct ThemedButtonBody: View {
             }
         }
         .contentShape(Rectangle())
-        .onHover { isHovered = $0 }
+        #if os(watchOS) || os(tvOS)
+        // watchOS and tvOS have no pointer and no `onHover`, so nothing there is ever hovered
+        button
+        #else
+        button.onHover { isHovered = $0 }
+        #endif
     }
 
     private func skinned(recipe: SurfaceRecipe) -> some View {

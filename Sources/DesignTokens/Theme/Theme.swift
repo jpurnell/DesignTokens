@@ -135,6 +135,13 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
             }
             throw error
         }
+        // A theme can arrive from outside, and its id is written into selectors, stamps, comments and file names, so the
+        // decoder holds it to the rule the emitters hold it to (`ThemeEmitError.invalidID`). Encoding stays permissive: a
+        // program can correct an id it made itself, and an emitter refuses it before writing.
+        guard ThemeIdentity.isValidID(id) else {
+            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath + [CodingKeys.id],
+                                                    debugDescription: ThemeEmitError.invalidID(id).description))
+        }
         let reencoded = try JSONEncoder().encode(UncheckedTheme(theme: self))
         let unknown = raw.unknownKeys(comparedWith: try JSONDecoder().decode(RawJSON.self, from: reencoded))
         if !unknown.isEmpty {

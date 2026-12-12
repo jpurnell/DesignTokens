@@ -11,9 +11,8 @@ import DesignTokens
 /// - a name emitted that is not in the list also fails ("added": a deliberate, reviewed edit and a minor bump), so an
 ///   addition is never an accident.
 ///
-/// Names in `provisional.txt` are exempt in both directions: they may appear and disappear in a minor. Values are
-/// deliberately not compared; a design system exists to change them. This file imports `DesignTokens` without
-/// `@testable`, so it sees only what a package consumer sees.
+/// There is no exemption list: everything public is Stable. Values are deliberately not compared; a design system exists
+/// to change them. This file imports `DesignTokens` without `@testable`, so it sees only what a package consumer sees.
 ///
 /// To regenerate the lists after a reviewed change: `DT_UPDATE_GOLDEN=1 swift test --filter ContractNamesTests`.
 @Suite("Contract: emitted names")
@@ -23,8 +22,8 @@ struct ContractNamesTests {
     /// Custom properties *declared* (`--name:`), as `<file kind> <name>`.
     ///
     /// A theme file contributes only the names **every** theme declares: those are what a consumer's stylesheet can rely on
-    /// whichever theme is active. A property only some skins declare (a window frame, a title-bar stripe) is Provisional and
-    /// is not listed. `tokens.css` and `components.css` contribute every name they declare.
+    /// whichever theme is active. A property only some skins declare (a window frame, a title-bar stripe) is part of that
+    /// skin's look and is not listed. `tokens.css` and `components.css` contribute every name they declare.
     static func customProperties(_ files: [GeneratedFile]) -> Set<String> {
         var names: Set<String> = []
         var shared: Set<String>?
@@ -43,6 +42,17 @@ struct ContractNamesTests {
     static func componentClasses(_ files: [GeneratedFile]) -> Set<String> {
         guard let components = files.first(where: { $0.path == "components.css" }) else { return [] }
         return Set(matches(of: /\.(dt-[A-Za-z0-9_-]+)/, in: components.contents))
+    }
+
+    /// The files `Generator` writes, with each theme's id replaced by `<id>`: `themes/<id>.css`, `themes/<id>.gtk.css`. A kind of
+    /// file is what a consumer's build script names, so a kind that disappears, or a new one, is a contract change. A file that
+    /// only some themes have (the icons of one skin, the Tumblr block of Swiss) is listed once.
+    static func generatedFileKinds(_ files: [GeneratedFile]) -> Set<String> {
+        let ids = Theme.all.map(\.id)
+        return Set(files.map { file in
+            for id in ids where file.path.hasPrefix("themes/\(id).") { return "themes/<id>." + file.path.dropFirst("themes/\(id).".count) }
+            return file.path
+        })
     }
 
     /// How many levels of a JSON key path are contract. The top of the model (`palette.accent`, `structure.type`,
@@ -90,7 +100,7 @@ struct ContractNamesTests {
 
     // MARK: Comparison
 
-    /// How the emitted names differ from a checked-in list, after the provisional names are set aside.
+    /// How the emitted names differ from a checked-in list.
     struct Drift {
         /// In the list, no longer emitted: a major bump.
         var removed: [String]
@@ -101,7 +111,7 @@ struct ContractNamesTests {
 
         /// What to do about a removal.
         func removedNote(_ name: String) -> String {
-            "removed from \(name) (a removal is a major bump; move to provisional.txt only with the owner's say-so): \(removed.prefix(20))"
+            "removed from \(name) (a removal is a major bump): \(removed.prefix(20))"
         }
         /// What to do about an addition.
         func addedNote(_ name: String) -> String {
@@ -114,9 +124,8 @@ struct ContractNamesTests {
         let url = ContractGolden.url(name)
         if ContractGolden.updating { try ContractGolden.write(actual, to: url) }
         let expected = try ContractGolden.read(url)
-        let exempt = try ContractGolden.read(ContractGolden.url("provisional.txt"))
-        return Drift(removed: expected.subtracting(actual).subtracting(exempt).sorted(),
-                     added: actual.subtracting(expected).subtracting(exempt).sorted(),
+        return Drift(removed: expected.subtracting(actual).sorted(),
+                     added: actual.subtracting(expected).sorted(),
                      listed: expected.count)
     }
 
@@ -144,6 +153,14 @@ struct ContractNamesTests {
         #expect(result.removed.isEmpty, "\(result.removedNote("json-keys.txt"))")
         #expect(result.added.isEmpty, "\(result.addedNote("json-keys.txt"))")
         #expect(result.listed >= 20, "json-keys.txt lists \(result.listed) names: generate it with DT_UPDATE_GOLDEN=1")
+    }
+
+    @Test("every kind of file the generator writes is still written, and no new kind appears unreviewed")
+    func generatedFiles() throws {
+        let result = try drift(Self.generatedFileKinds(try Generator.files()), golden: "file-kinds.txt")
+        #expect(result.removed.isEmpty, "\(result.removedNote("file-kinds.txt"))")
+        #expect(result.added.isEmpty, "\(result.addedNote("file-kinds.txt"))")
+        #expect(result.listed >= 15, "file-kinds.txt lists \(result.listed) names: generate it with DT_UPDATE_GOLDEN=1")
     }
 
     @Test("the registered theme ids are the contract: none removed, none added unreviewed")
