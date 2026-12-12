@@ -119,6 +119,7 @@ public enum GalleryEmitter {
           </nav>
           <p class="frame__note" data-scale-note aria-live="polite"></p>
           <p class="frame__note" data-appearance-note aria-live="polite"></p>
+          <p class="frame__note" data-font-note>Typefaces are the ones your browser can use: Chrome uses the fonts installed on your device, Safari only the ones that come with the system. Each theme names its own face first and the system face behind it. The gallery itself bundles no font; a site that hosts it may serve some.</p>
         </header>
         <main>
           <div class="stage" data-theme-name="\(first)">

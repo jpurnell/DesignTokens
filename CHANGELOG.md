@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
+### Changed (visible)
+- **FT and Economist now carry their faces on the page, not only on charts.** Both set a face for their chart roles and left the six UI roles (`label`, `caption`, `body`, `heading`, `uiTitle`, `display`) on the plain system sans, so a visitor who had `Econ Sans Cnd` installed still saw the system sans on every control and heading, and FT read like Swiss in other colours. Now **Economist**'s six UI roles are `Econ Sans Cnd` with the system sans behind it (as its nine chart roles already are), and **FT**'s `heading`, `uiTitle` and `display` are `Financier Display` with the system serif behind it (the family its chart title already uses) while `label`, `caption` and `body` are `Metric` with the system sans behind it (the family its chart text uses). The two FT names are general knowledge of the FT's published type, not measured here; the faces are named and not shipped, so where they are not installed the page shows the same serif and sans the charts show. **What changes:** `themes/ft.css`, `themes/economist.css` (the six `--type-*-family` custom properties, which `components.css` reads), their JSON, GTK and slide-font files, and every SwiftUI control under `Theme.ft` and `Theme.economist` (they read `Theme.structure.type`). **To keep the old look:** override the six `--type-*-family` custom properties on the scope, or in Swift set the six UI roles' `family` to `.sans` on a copy of the theme. No other theme changes; no signature changes.
+
+### Added
+- **A note on the gallery page** (`data-font-note`) that typefaces are the ones the browser can use: Chrome uses the fonts installed on the device and Safari only the ones that come with the system (measured on macOS 27.2 with Safari Technology Preview 27.0: `Econ Sans Cnd`, Chicago, Charcoal and every other installed font are invisible to Safari, while Geneva, Lucida Grande and Helvetica are used), that each theme names its own face first and the system face behind it, and that the gallery itself bundles no font (a site that hosts it may serve some). So the Economist face shows in Chrome and not in Safari, by the browser's rule and not by the stylesheet's.
+- **A test that would have caught the gap** (`UITypefaceTests`): a theme that names a face for its charts may not leave every UI role on the plain system sans.
+
 ## [1.0.0] - 2026-12-11
 
 **1.0.0 is a promise, not a feature.** The public API is the same as 0.29.2's (`swift package diagnose-api-breaking-changes 0.29.2` reports no change in either library), and from here the package follows Semantic Versioning for the contract in `STABILITY.md`: Stable and Internal tiers, closed and open enums, the names and structure of the emitted files, one rule for adding to a public struct and one for changing how a control looks.
@@ -880,7 +889,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/jpurnell/DesignTokens/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/jpurnell/DesignTokens/compare/0.29.2...1.0.0
 [0.29.2]: https://github.com/jpurnell/DesignTokens/compare/0.29.1...0.29.2
 [0.29.1]: https://github.com/jpurnell/DesignTokens/compare/0.29.0...0.29.1

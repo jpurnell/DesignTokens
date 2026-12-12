@@ -21,14 +21,28 @@ public extension Theme {
     /// #FF9A52, a lighter orange than the dark orange series (#B65E02), so the two are not the same colour there. The vocabulary the model gains for the
     /// FT (gaps G1, G8, G9): direct series labels, a dot at the end of a line, the axis on the trailing
     /// edge. Those are claims about the FT drawn from general knowledge and not confirmed against a rendering.
+    ///
+    /// **The UI roles name the FT's faces (1.1.0).** `heading`, `uiTitle` and `display` are `Financier Display` with the system serif behind
+    /// it (the family the chart title already uses), and `label`, `caption` and `body` are `Metric` with the system sans behind it (the
+    /// family the chart text uses). The two names are general knowledge of the FT's published type, not measured here, and the faces are
+    /// licensed and not shipped: where they are not installed the page shows the same serif and sans the charts show. Until 1.1.0 the UI
+    /// roles were the plain system sans, so a page or a control read like Swiss in other colours.
     static var ft: Theme {
         typealias B = ThemeBuilders
-        let type = B.typeRoles(
+        var type = B.typeRoles(
             title: B.text(.serifNewYork, 19, B.bold), subtitle: B.text(.sans, 13, B.regular),
             axisTitle: B.text(.sans, 11, B.medium), axisLabel: B.text(.sans, 11, B.regular),
             seriesLabel: B.text(.sans, 12, B.semibold), annotation: B.text(.sans, 11, B.regular),
             source: B.text(.sans, 10, B.regular), note: B.text(.sans, 10, B.regular),
             tag: B.text(.serifNewYork, 11, B.bold))
+        let headline = FontFamilyRef.named("Financier Display", fallback: .serifNewYork)
+        let text = FontFamilyRef.named("Metric", fallback: .sans)
+        for keyPath in [\TypeRoles.heading, \.uiTitle, \.display] as [WritableKeyPath<TypeRoles, TextSpec>] {
+            type[keyPath: keyPath].family = headline
+        }
+        for keyPath in [\TypeRoles.label, \.caption, \.body] as [WritableKeyPath<TypeRoles, TextSpec>] {
+            type[keyPath: keyPath].family = text
+        }
         let structure = Structure(
             rules: B.rules(reference: LineSpec(weight: 1, dash: [4, 4])), type: type,
             labels: LabelSpec(values: .off, series: .direct, axisSide: .trailing, axisLabelPlacement: .besideAxis, sourceLine: true),
