@@ -2,7 +2,7 @@
 
 The design system's values, held once as typed Swift and generated for every surface that cannot import Swift.
 
-**Status:** pre-release (`0.x`; latest tag 0.29.2, 2026-12-08). 1.0.0 is next: the same code with a promise about what a later release may change, written in [`STABILITY.md`](STABILITY.md). What each release did is in [`CHANGELOG.md`](CHANGELOG.md).
+**Status:** 1.0.0 (2026-12-11). The public API, the names and structure of the emitted CSS and JSON, and the `design-tokens` flags follow Semantic Versioning; colour, length and font values do not, and [`STABILITY.md`](STABILITY.md) says exactly what is promised. What each release did is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What it holds
 

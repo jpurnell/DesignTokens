@@ -8,8 +8,8 @@ From 1.0.0 this package follows [Semantic Versioning](https://semver.org) for th
 - A fix is a **patch**.
 - Anything outside the contract (a tool, an internal target) can change without notice.
 
-1.0.0 itself is 0.29.2 with a new version number: `swift package diagnose-api-breaking-changes 0.29.2` reports no breaking
-change in either library. The promise is new; the code is not.
+1.0.0 has the same API as 0.29.2: `swift package diagnose-api-breaking-changes 0.29.2` reports no breaking change in either
+library. The promise is new; the code is nearly the same (two behaviour changes are in the changelog).
 
 ## Two tiers
 

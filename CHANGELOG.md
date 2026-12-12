@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-11
+
+**1.0.0 is a promise, not a feature.** The public API is the same as 0.29.2's (`swift package diagnose-api-breaking-changes 0.29.2` reports no change in either library), and from here the package follows Semantic Versioning for the contract in `STABILITY.md`: Stable and Internal tiers, closed and open enums, the names and structure of the emitted files, one rule for adding to a public struct and one for changing how a control looks.
+
+**Migration.** From 0.29.2: none; change `from:` to `"1.0.0"`. Two behaviour changes are listed below (a theme's id is checked when decoded; the SwiftUI library builds for tvOS and watchOS again). From an older pin: the diff tool reports 33 changes between 0.15.0 and 1.0.0 (23 enum cases added, 8 initialisers whose old argument list is gone because a field was added, 2 signatures that gained a defaulted argument), and six packages pinned from 0.11.0 to 0.29.2 (VaultMCP, project-showcase, SwiftCLIKit, SwiftShellKit, quality-gate-dashboard, DesignTokensWeb) built against it with no source change; a `switch` over an open enum needs `@unknown default`.
+
 ### Added
 - **`STABILITY.md`: what 1.0.0 will promise** (Stable and Internal tiers, with nothing in between; the closed and open enums; names and structure of the emitted files; the rule for adding a property to a public struct; when a visible default may change), and a DocC article that points to it.
 - **Contract tests** (`Tests/DesignTokensTests/Contract/`, and `StableSurfaceSwiftUITests` in the SwiftUI target): the emitted custom properties, `dt-` classes, JSON key paths and theme ids compared with checked-in lists (a removal or an unreviewed addition fails); every theme's JSON round-trips and a Swiss file frozen at 1.0.0 decodes; the public API used without `@testable`; `DesignTokens.version` equals the newest `CHANGELOG.md` heading. Regenerate the lists after a reviewed change with `DT_UPDATE_GOLDEN=1 swift test --filter ContractNamesTests`.
@@ -874,7 +880,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.29.2...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/jpurnell/DesignTokens/compare/0.29.2...1.0.0
 [0.29.2]: https://github.com/jpurnell/DesignTokens/compare/0.29.1...0.29.2
 [0.29.1]: https://github.com/jpurnell/DesignTokens/compare/0.29.0...0.29.1
 [0.29.0]: https://github.com/jpurnell/DesignTokens/compare/0.28.0...0.29.0
