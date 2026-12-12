@@ -8,6 +8,7 @@
 - **`scripts/check-api.sh` and the `API stability` workflow**: `swift package diagnose-api-breaking-changes` for both libraries against the newest tag, and a check that every public enum is classified in `STABILITY.md`.
 
 ### Changed
+- **Docs reconciled before 1.0.0.** The README's status is two sentences and a link (the release-by-release run-on duplicated this file); its stale lines are fixed ("Aqua and Liquid Glass are proposed, not started" said so after both shipped in 0.19.0, and "dark values for Princeton" are not missing since 0.26.0); and the paths into the private planning companion are gone from the README, the doc comments, a test comment and `docs/SkinMeasurements.md`. Entries below this one that name those paths are history and are left as written. No code change.
 - **The planning documents moved out of this repository** into a private companion, `DesignTokens-project`; references in the README and comments now name it, `CLAUDE.md` records the pairing, `project` is git-ignored, and `disclosure.enforcement` is `enforce`. No code change.
 
 ## [0.29.2] - 2026-12-08
