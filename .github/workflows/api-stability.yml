@@ -1,0 +1,36 @@
+name: API stability
+
+# STABILITY.md promises that a 1.x release breaks no Stable API. This compiles the current source against the newest tag and
+# fails a pull request that breaks either library, or adds a public enum nobody classified. It needs macOS: the SwiftUI
+# library cannot be compared elsewhere. The tests that pin the emitted names run in the ordinary `swift test`.
+
+on:
+  push:
+    branches: [main, "fix/**", "release/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+        with:
+          # The baseline is a tag, so the job needs every tag, not only the commit.
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: "26.6"
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Enum classification and API break check
+        run: scripts/check-api.sh
+      - name: Version, names and surface tests
+        run: swift test --filter "ContractNamesTests|JSONRoundTripTests|VersionConsistencyTests|StableSurfaceTests"

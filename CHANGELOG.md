@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+- **`STABILITY.md`: what 1.0.0 will promise** (Stable, Provisional and Internal tiers; the closed and open enums; names and structure of the emitted files; the rule for adding a property to a public struct; when a visible default may change), and a DocC article that points to it.
+- **Contract tests** (`Tests/DesignTokensTests/Contract/`, and `StableSurfaceSwiftUITests` in the SwiftUI target): the emitted custom properties, `dt-` classes, JSON key paths and theme ids compared with checked-in lists (a removal or an unreviewed addition fails); every theme's JSON round-trips and a Swiss file frozen at 1.0.0 decodes; the public API used without `@testable`; `DesignTokens.version` equals the newest `CHANGELOG.md` heading. Regenerate the lists after a reviewed change with `DT_UPDATE_GOLDEN=1 swift test --filter ContractNamesTests`.
+- **`scripts/check-api.sh` and the `API stability` workflow**: `swift package diagnose-api-breaking-changes` for both libraries against the newest tag, and a check that every public enum is classified in `STABILITY.md`.
+
 ### Changed
 - **The planning documents moved out of this repository** into a private companion, `DesignTokens-project`; references in the README and comments now name it, `CLAUDE.md` records the pairing, `project` is git-ignored, and `disclosure.enforcement` is `enforce`. No code change.
 

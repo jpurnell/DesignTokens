@@ -62,8 +62,7 @@ struct TumblrThemeEmitterTests {
                 Issue.record("\(theme.id): expected stale"); continue
             }
         }
-        #expect(DesignTokens.version == "0.29.2")
-        #expect(try TumblrEmitter.stamp(for: .swiss).text.hasPrefix("swiss 0.29.2 t1 fnv1a64:"))
+        #expect(try TumblrEmitter.stamp(for: .swiss).text.hasPrefix("swiss \(DesignTokens.version) t1 fnv1a64:"))
     }
 
     @Test("check-blog --html-file accepts the generated document: exit 0, current")
