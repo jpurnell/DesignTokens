@@ -9,7 +9,7 @@ public extension Theme {
     /// grey and blue gel controls. Light only; the era has no dark appearance. Nothing later than Tiger is built (owner, 2026-11-28), and the
     /// registered name is "Water", not the era's own, which is Apple's.
     ///
-    /// **This is the window layer** (slice 2 of the plan in `DesignTokens-project/plans/proposals/2026-11-20_AquaSkin.md`): the pinstripe, the window frame,
+    /// **This is the window layer** (slice 2 of the skin's plan): the pinstripe, the window frame,
     /// the title bar, the three lights, the palette and the face. Buttons, fields, selection, menus, scroll bars and the dock follow in their
     /// own slices; until then a control is drawn by the shared components stylesheet.
     ///

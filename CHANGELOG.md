@@ -2,7 +2,26 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-11
+
+**1.0.0 is a promise, not a feature.** The public API is the same as 0.29.2's (`swift package diagnose-api-breaking-changes 0.29.2` reports no change in either library), and from here the package follows Semantic Versioning for the contract in `STABILITY.md`: Stable and Internal tiers, closed and open enums, the names and structure of the emitted files, one rule for adding to a public struct and one for changing how a control looks.
+
+**Migration.** From 0.29.2: none; change `from:` to `"1.0.0"`. Two behaviour changes are listed below (a theme's id is checked when decoded; the SwiftUI library builds for tvOS and watchOS again). From an older pin: the diff tool reports 33 changes between 0.15.0 and 1.0.0 (23 enum cases added, 8 initialisers whose old argument list is gone because a field was added, 2 signatures that gained a defaulted argument), and six packages pinned from 0.11.0 to 0.29.2 (VaultMCP, project-showcase, SwiftCLIKit, SwiftShellKit, quality-gate-dashboard, DesignTokensWeb) built against it with no source change; a `switch` over an open enum needs `@unknown default`.
+
+### Added
+- **`STABILITY.md`: what 1.0.0 will promise** (Stable and Internal tiers, with nothing in between; the closed and open enums; names and structure of the emitted files; the rule for adding a property to a public struct; when a visible default may change), and a DocC article that points to it.
+- **Contract tests** (`Tests/DesignTokensTests/Contract/`, and `StableSurfaceSwiftUITests` in the SwiftUI target): the emitted custom properties, `dt-` classes, JSON key paths and theme ids compared with checked-in lists (a removal or an unreviewed addition fails); every theme's JSON round-trips and a Swiss file frozen at 1.0.0 decodes; the public API used without `@testable`; `DesignTokens.version` equals the newest `CHANGELOG.md` heading. Regenerate the lists after a reviewed change with `DT_UPDATE_GOLDEN=1 swift test --filter ContractNamesTests`.
+- **`scripts/check-api.sh` and the `API stability` workflow**: `swift package diagnose-api-breaking-changes` for both libraries against the newest tag, and a check that every public enum is classified in `STABILITY.md`.
+- **`scripts/check-gtk.sh`**: loads every generated GTK stylesheet into a real GTK 3 and a real GTK 4 window on a Linux host (`scripts/check-gtk.sh [host]`), headless through Broadway, and fails on any CSS parse error or failed render. All 23 stylesheets load with none.
+- **Contract test for the kinds of file the generator writes** (`Golden/file-kinds.txt`) and for the non-web emitters' public calls.
+
+### Fixed
+- **`DesignTokensSwiftUI` builds for tvOS and watchOS again.** `ThemedButtonStyle` (0.27.0) called `onHover(perform:)`, which tvOS and watchOS do not have, so neither platform has compiled since; the README said it did, because `scripts/check-platforms.sh` is run by hand and was not. Those two platforms have no pointer, so nothing there is ever hovered. All five Apple platforms now build both libraries.
+
 ### Changed
+- **A theme's `id` must be a slug when it is decoded.** `ThemeCodec.decode`, and a plain `JSONDecoder` on a `Theme`, now throw `DecodingError.dataCorrupted` for an id that is not 1 to 64 lower-case ASCII letters, digits, `-`, `_` or `+`, starting with a letter or digit, with no `--`; they used to accept any id, and only the emitters and the validator refused it. A theme that comes from outside (DesignTokensWeb takes custom JSON) now fails at the door instead of at the emitter. A theme built in code is still checked when it is emitted, and encoding is unchanged. Every registered id and composed ids such as `swiss+princeton` decode as before.
+- **`scripts/check-wasm.sh` budget lowered from 6 MB to 5 MB gzipped** (the core measures 4.24 MB).
+- **Docs reconciled before 1.0.0.** The README's status is two sentences and a link (the release-by-release run-on duplicated this file); its stale lines are fixed ("Aqua and Liquid Glass are proposed, not started" said so after both shipped in 0.19.0, and "dark values for Princeton" are not missing since 0.26.0); and the paths into the private planning companion are gone from the README, the doc comments, a test comment and `docs/SkinMeasurements.md`. Entries below this one that name those paths are history and are left as written. No code change.
 - **The planning documents moved out of this repository** into a private companion, `DesignTokens-project`; references in the README and comments now name it, `CLAUDE.md` records the pairing, `project` is git-ignored, and `disclosure.enforcement` is `enforce`. No code change.
 
 ## [0.29.2] - 2026-12-08
@@ -861,7 +880,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/0.29.2...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/jpurnell/DesignTokens/compare/0.29.2...1.0.0
 [0.29.2]: https://github.com/jpurnell/DesignTokens/compare/0.29.1...0.29.2
 [0.29.1]: https://github.com/jpurnell/DesignTokens/compare/0.29.0...0.29.1
 [0.29.0]: https://github.com/jpurnell/DesignTokens/compare/0.28.0...0.29.0

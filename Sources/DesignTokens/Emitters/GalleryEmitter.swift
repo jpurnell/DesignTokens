@@ -8,8 +8,7 @@ import Foundation
 ///
 /// This is the first slice: the page's shell. It links every theme's stylesheet and `components.css`, lets you switch theme (the choice
 /// is kept in the URL hash, so a link names a view), and shows one components scene under the selected theme. The role-by-state
-/// matrix, the forced states, the composed skin scenes, backdrops, scale and appearance controls are later slices; see
-/// `DesignTokens-project/plans/proposals/2026-11-25_SkinsGallery.md`.
+/// matrix, the forced states, the composed skin scenes, backdrops, scale and appearance controls are later slices.
 ///
 /// The page's own chrome is neutral (`gallery.css` never names a theme); the only themed element is the stage, which carries
 /// `data-theme-name`, so the page exercises the same scoping contract a consumer uses. All links are relative and the script is plain

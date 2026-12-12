@@ -109,8 +109,8 @@ let package = Package(
                 "DesignTokens",
                 .product(name: "Crypto", package: "swift-crypto", condition: .when(platforms: [.linux])),
             ],
-            // A note, not a resource: see Vendored/README.md.
-            exclude: ["Vendored"],
+            // A note, not a resource: see Vendored/README.md. The contract lists are plain text the tests read by path.
+            exclude: ["Vendored", "Contract/Golden"],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],
