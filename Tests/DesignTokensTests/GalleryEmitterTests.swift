@@ -46,7 +46,7 @@ struct GalleryEmitterTests {
         #expect(html.contains("Typefaces are the ones your browser can use"), "the note says whose fonts these are")
         #expect(html.contains("Chrome uses the fonts installed on your device, Safari only the ones that come with the system"), "and that browsers differ, which is why an installed face can show in one and not the other")
         #expect(html.contains("names its own face first"), "and that each theme names its original face first")
-        #expect(html.contains("no font is bundled"), "and that nothing is shipped")
+        #expect(html.contains("The gallery itself bundles no font; a site that hosts it may serve some"), "and that nothing is shipped with it, while a host may add some")
         #expect(!html.contains("@font-face"), "which is true: the page declares no font file")
     }
 
