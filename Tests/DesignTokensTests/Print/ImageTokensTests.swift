@@ -11,10 +11,10 @@ struct ImageTokensTests {
         let a = try images().aspects
         #expect(a["square"] == 1)
         #expect(near(try #require(a["standard"]), 4.0 / 3, 1e-12))
-        #expect(a["photo"] == 1.5)
+        #expect(near(try #require(a["photo"]), 1.5, 1e-12))
         #expect(near(try #require(a["wide"]), 16.0 / 9, 1e-12))
         #expect(a["banner"] == 2)
-        #expect(a["portrait"] == 0.75)
+        #expect(near(try #require(a["portrait"]), 0.75, 1e-12))
         #expect(near(try #require(a["portraitPhoto"]), 2.0 / 3, 1e-12))
         #expect(near(try #require(a["paper"]), 1 / 2.0.squareRoot(), 1e-12), "A series portrait: 1 : root two")
         #expect(near(try #require(a["paperLandscape"]), 2.0.squareRoot(), 1e-12))
@@ -47,9 +47,9 @@ struct ImageTokensTests {
                                               ("full", 12, 6)]
         for (name, twelve, six) in expected {
             let size = try #require(sizes[name])
-            #expect(size.columns(in: tokens.grids.standard) == twelve, name)
-            #expect(size.columns(in: tokens.grids.large) == twelve, name)
-            #expect(size.columns(in: tokens.grids.compact) == six, name)
+            #expect(size.columns(in: tokens.grids.standard) == twelve, "\(name)")
+            #expect(size.columns(in: tokens.grids.large) == twelve, "\(name)")
+            #expect(size.columns(in: tokens.grids.compact) == six, "\(name)")
         }
     }
 
@@ -106,7 +106,7 @@ struct ImageTokensTests {
     func ladder() throws {
         let tokens = try images()
         #expect(tokens.sizeSteps == ["full", "twoThirds", "half", "inline", "thumbnail"])
-        #expect(tokens.sizeSteps.allSatisfy { tokens.sizes[$0] != nil })
+        #expect(tokens.sizeSteps.allSatisfy { tokens.sizes.keys.contains($0) })
         let widths = tokens.sizeSteps.compactMap { tokens.sizes[$0]?.twelfths }
         #expect(widths == widths.sorted(by: >), "each step is narrower than the last")
     }
@@ -134,7 +134,7 @@ struct ImageTokensTests {
         let tokens = try images()
         #expect(tokens.targetDPI == 300 && tokens.minimumDPI == 150)
         #expect(tokens.minimumDPIAction == .draw)
-        #expect(tokens.jpegQuality == 0.85)
+        #expect(near(tokens.jpegQuality, 0.85, 1e-12))
         #expect(MinimumDPIAction.allCases == [.draw, .shrinkSlot, .placeholder, .fail])
         #expect(tokens.altTextRequired)
     }
@@ -193,7 +193,7 @@ struct ImageTokensTests {
     @Test("crop cap 35%: the share of the image a cover crop removes is 1 - min/max of the two aspects")
     func cropFraction() throws {
         let tokens = try images()
-        #expect(tokens.maxCropFraction == 0.35)
+        #expect(near(tokens.maxCropFraction, 0.35, 1e-12))
         #expect(near(try #require(ImageTokens.cropFraction(imageAspect: 1.5, slotAspect: 1.5)), 0))
         #expect(near(try #require(ImageTokens.cropFraction(imageAspect: 1.5, slotAspect: 1)), 1 - 1 / 1.5), "3:2 in a square loses a third")
         #expect(near(try #require(ImageTokens.cropFraction(imageAspect: 1, slotAspect: 1.5)), 1 - 1 / 1.5), "symmetric")
@@ -201,7 +201,8 @@ struct ImageTokensTests {
         // The proposal's A4 full-bleed trace: root-two image into the page plus 3 mm all round, 0.8% of the height.
         let slot = (PrintPaperSize.a4.width + 2 * PrintUnits.points(millimetres: 3))
             / (PrintPaperSize.a4.height + 2 * PrintUnits.points(millimetres: 3))
-        let crop = try #require(ImageTokens.cropFraction(imageAspect: try #require(tokens.aspects["paper"]), slotAspect: slot))
+        let paperAspect = try #require(tokens.aspects["paper"])
+        let crop = try #require(ImageTokens.cropFraction(imageAspect: paperAspect, slotAspect: slot))
         #expect(near(crop, 0.0081, 0.0005), "\(crop)")
         #expect(ImageTokens.cropFraction(imageAspect: 0, slotAspect: 1) == nil)
         #expect(ImageTokens.cropFraction(imageAspect: 1, slotAspect: -1) == nil)
@@ -257,7 +258,8 @@ struct ImageTokensTests {
             }
         }
         // A focal point outside 0...1 is clamped, a non-finite one is refused.
-        #expect(ImageTokens.cropWindow(imageAspect: 1.5, slotAspect: 1, focal: .init(x: -3, y: 9)) != nil)
+        let clamped = try #require(ImageTokens.cropWindow(imageAspect: 1.5, slotAspect: 1, focal: .init(x: -3, y: 9)))
+        #expect(near(clamped.x, 0, 1e-12) && near(clamped.y, 0, 1e-12), "a focal point past the corner is the corner")
         #expect(ImageTokens.cropWindow(imageAspect: 1.5, slotAspect: 1, focal: .init(x: .nan, y: 0)) == nil)
         #expect(ImageTokens.cropWindow(imageAspect: 0, slotAspect: 1, focal: .init(x: 0.5, y: 0.5)) == nil)
     }

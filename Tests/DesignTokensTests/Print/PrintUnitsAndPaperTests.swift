@@ -23,9 +23,9 @@ struct PrintUnitsAndPaperTests {
         #expect(PrintPaperSize.letter.width == 612 && PrintPaperSize.letter.height == 792)
         #expect(PrintPaperSize.legal.height == 1008)
         #expect(PrintPaperSize.tabloid.width == 792 && PrintPaperSize.tabloid.height == 1224)
-        // ISO A series: height / width is the square root of two.
+        // ISO A series: height / width is the square root of two, to the rounding of the sheet to whole millimetres.
         for paper in [PrintPaperSize.a3, .a4, .a5] {
-            #expect(near(paper.height / paper.width, 2.0.squareRoot(), 0.0005), "\(paper.name)")
+            #expect(near(paper.height / paper.width, 2.0.squareRoot(), 0.006), "\(paper.name)")
         }
     }
 

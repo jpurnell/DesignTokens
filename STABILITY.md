@@ -49,20 +49,21 @@ Adding a case to a public enum breaks a consumer's exhaustive `switch`. So every
 
 **Open** (every other public enum with cases): `AppearanceSupport`, `BarFill`, `BlogStatus`, `CVDKindName`, `CVDState`,
 `CardChrome`, `ChartRuleViolation`, `Check`, `ChipShape`, `ChipTone`, `ColorRole`, `ColorToken`, `ComponentState`,
-`CornerRadius`, `EmphasisDefault`, `Fidelity`, `FontFamilyRef`, `FontPlan`, `GeneratedFormat`, `GeneratorError`,
-`GlassEmitError`, `GridlineStyle`, `IconError`, `Kind`, `LineEnd`, `MarkFill`, `Mode`, `NumberKind`, `PairSelection`,
-`PlatformTextStyle`, `Reason`, `Resolved`, `Rule`, `ScalePolicy`, `Scope`, `SeriesLabeling`, `StatusKind`,
-`StatusTreatment`, `Style`, `SurfaceError`, `SurfaceLayer`, `SurfaceLayerPaint`, `SurfaceRole`, `SwissCardChrome`,
-`SwissSegmentedPresentation`, `SwissTableNarrow`, `SystemColorName`, `SystemFontDesign`, `ThemeEmitError`, `ThemeError`,
-`ThemedButtonRole`, `TitleRulePosition`, `Tone`, `TumblrThemeError`, `TypeRole`, `TypeStyle`, `UIInk`, `UIRole`,
-`ValidationAppearance`, `ValidationInputError`, `ValueLabels`, `Weight`, `WindowControl`.
+`ContrastKind`, `CornerRadius`, `EmphasisDefault`, `Fidelity`, `FontFamilyRef`, `FontPlan`, `GeneratedFormat`,
+`GeneratorError`, `GlassEmitError`, `GridlineStyle`, `IconError`, `ImageBleedMode`, `ImageDPIStatus`, `ImageFitDecision`,
+`ImageHeightBasis`, `Kind`, `LineEnd`, `MarkFill`, `MinimumDPIAction`, `Mode`, `NumberKind`, `PairSelection`,
+`PaperClassName`, `PlatformTextStyle`, `PrintInkMode`, `PrintTokenError`, `Reason`, `Resolved`, `Rule`, `ScalePolicy`,
+`Scope`, `SeriesLabeling`, `StatusKind`, `StatusTreatment`, `Style`, `SurfaceError`, `SurfaceLayer`, `SurfaceLayerPaint`,
+`SurfaceRole`, `SwissCardChrome`, `SwissSegmentedPresentation`, `SwissTableNarrow`, `SystemColorName`, `SystemFontDesign`,
+`ThemeEmitError`, `ThemeError`, `ThemedButtonRole`, `TitleRulePosition`, `Tone`, `TumblrThemeError`, `TypeRole`, `TypeStyle`,
+`UIInk`, `UIRole`, `ValidationAppearance`, `ValidationInputError`, `ValueLabels`, `Weight`, `WindowControl`.
 
 **Namespaces** (an `enum` with no cases, used to group functions; there is nothing to switch on): `ANSIEmitter`,
-`BlogChecker`, `Breakpoints`, `BrowserSupport`, `CSSEmitter`, `ComponentsCSSEmitter`, `DesignTokens`,
-`DesignTokensSwiftUI`, `Fingerprint`, `FontStack`, `GTKEmitter`, `GalleryBackdrop`, `GalleryEmitter`, `Generator`,
-`GlassEmitter`, `Grid`, `IconEmitter`, `JSONEmitter`, `KeyValueGeometry`, `NoTextRoles`, `Palette`, `Radius`,
-`SlidesEmitter`, `Snapshot`, `SurfaceCSS`, `SwissEqualGridArrangement`, `SwissFlowArrangement`, `SwissLedger`,
-`SwissTableCopy`, `SwissTableGeometry`, `SwissTableSelectionRule`, `SwissTableSorting`, `SwissTableTree`,
+`BlogChecker`, `Breakpoints`, `BrowserSupport`, `CSSEmitter`, `ComponentsCSSEmitter`, `DesignTokens`, `DesignTokensSwiftUI`,
+`Fingerprint`, `FontStack`, `GTKEmitter`, `GalleryBackdrop`, `GalleryEmitter`, `Generator`, `GlassEmitter`, `Grid`,
+`IconEmitter`, `JSONEmitter`, `KeyValueGeometry`, `NoTextRoles`, `Palette`, `PrintTokenValidator`, `PrintTokensEmitter`,
+`PrintUnits`, `Radius`, `SlidesEmitter`, `Snapshot`, `SurfaceCSS`, `SwissEqualGridArrangement`, `SwissFlowArrangement`,
+`SwissLedger`, `SwissTableCopy`, `SwissTableGeometry`, `SwissTableSelectionRule`, `SwissTableSorting`, `SwissTableTree`,
 `TerminalColour`, `ThemeCSSEmitter`, `ThemeCodec`, `ThemeFont`, `ThemeIdentity`, `ThemeJSONEmitter`, `ThemeValidator`,
 `TumblrCommand`, `TumblrEmitter`, `TumblrThemeEmitter`, `ValidationThresholds`.
 
@@ -112,6 +113,37 @@ ends up in a selector, a stamp, a comment and a file name, and a theme can arriv
 (`ThemeEmitError.invalidID`), and escape the strings a theme supplies. A theme built in code is not checked until it is emitted.
 Loosening either refusal would be a major release.
 
+## Print tokens (1.2.0)
+
+`PrintTokens` and what it holds (`PrintInks`, `PrintTypeScale`, `PrintRules`, `PrintPageGridTokens`, `PrintBleedTokens`, `ImageTokens`,
+`PaperClassName`, `PerClass`, `PrintPaperSize`, `PrintOverrides`, `PrintTokenValidator`, `PrintTokensEmitter`, `PrintUnits`) are
+Stable like the rest, with one addition to what "a break" means: a **guarantee** is part of the contract, a **value** is not.
+
+**Guarantees, kept through 1.x** (weakening one is a major release; strengthening one is a minor release with a changelog line):
+
+- Every pair in `PrintTokens.pairs` holds in colour and in grayscale for every registered theme: body text 7:1 on the paper, secondary
+  text and any text on a fill 4.5:1, a rule or a chart mark 3:1, neighbouring series 1.5:1 apart, a fill's total ink at most 240%.
+  `PrintTokens.make(for:overrides:)` refuses an override that breaks one, naming the pair.
+- No type is set under 8 pt; no rule is drawn under 0.5 pt; paper is white unless overridden.
+- The three paper classes and their short-edge boundaries (504 pt and 720 pt), the aspect names and ratios (`square`, `standard`,
+  `photo`, `wide`, `banner`, `portrait`, `portraitPhoto`, `paper`, `paperLandscape`, `letter`), the size names and their spans in
+  twelfths (`thumbnail`, `inline`, `half`, `twoThirds`, `full`, `fullBleed`, `hero`), the position names and the fit modes
+  (`fill`, `fit`; never a stretch).
+- Deriving print tokens never changes a `Theme`, its wire format or any file `Generator` writes: print tokens are derived, not stored.
+
+**Emitted names, frozen:** the top-level keys of `PrintTokensEmitter.json` (`themeID`, `inks`, `grayscaleInks`, `type`, `rules`,
+`grids`, `bleed`, `images`, `paperClasses`), the `--print-*` custom properties and the `@page`, `@page compact` and `@page large`
+rules of `PrintTokensEmitter.css`, and the pair names (`"text on paper"` and the rest). The emitters are not run by `Generator`, so
+there is no new file kind in `Generated/`.
+
+**Values, not frozen:** the derived colours, the authored sizes (body is 10, 10.5 and 12 pt today), margins, the gutter, the default
+resolution policy (300 and 150 dpi, the 35% crop cap, `draw` below the minimum), the hairline weights, the bleed and crop-mark
+lengths, and how the series are spread across luminance. A change to one is a minor release with a changelog line and may not
+weaken a guarantee above.
+
+**Not in 1.x:** CMYK conversion, spot colours and PDF/X. Colour is sRGB; the total-ink screen guards against a flooded fill and
+does not predict a printer.
+
 ## Visible changes to a default
 
 A change to how an existing control looks, in an existing theme, with no change to any signature, is outside what a compiler
@@ -151,4 +183,6 @@ These are not API, and each has broken once before, so each is part of the contr
   without editing the list, fails the test.
 - `JSONRoundTripTests` decodes every theme's JSON and a Swiss file frozen at 1.0.0.
 - `StableSurfaceTests`, in both test targets, uses the public API without `@testable`.
+- `PrintContrastTests` walks every print token pair for every theme in both ink modes with its own reference arithmetic;
+  `PrintTokensDerivationTests` holds the override precedence and that a `Theme` is untouched by deriving from it.
 - `VersionConsistencyTests` fails when `DesignTokens.version` and the newest `CHANGELOG.md` heading differ.

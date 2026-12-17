@@ -81,6 +81,19 @@ The design system's values, held once as typed Swift and generated for every sur
 
 Not here: increased-contrast values for the roles listed above as unmeasured (`ColorToken.unmeasuredIncreasedContrast`).
 
+## Print (1.2.0)
+
+Paper is a design target. `PrintTokens.make(for:overrides:)` derives a theme's values for print: inks that hold their contrast on white paper and in grayscale, a type scale in points, a page grid, rule weights, bleed and the numbers an image needs (aspect ratios, sizes in grid columns, a 35% crop cap, 300 and 150 dpi). It adds nothing to `Theme`, so no theme file and no generated file changes.
+
+```swift
+let tokens = try PrintTokens.make(for: .swiss)
+let grid = tokens.grid(for: .a4)                       // 12 columns, 54 pt margins, 16 pt gutter
+tokens.pairs(in: .grayscale)                           // every ink pair, with the ratio it must hold
+let json = try PrintTokensEmitter.json(tokens)         // for a reader that is not Swift
+```
+
+Three paper classes (compact under 7 in, standard, large from 10 in) choose the sizes. Nothing is set under 8 pt or ruled under 0.5 pt. Colour is sRGB: there is no CMYK conversion or PDF/X. The print kit holds the mechanism (paper, pagination, page templates); this package holds the values and the guarantees. See the "Print tokens" article in the documentation and `STABILITY.md` for what 1.x keeps.
+
 ## Platforms
 
 The core library (`DesignTokens`) is Foundation-only (`FoundationEssentials` where that module exists, so it also builds for WebAssembly: `scripts/check-wasm.sh` emits four themes under Node's WASI and compares them byte for byte with `Generated/`; 4.24 MB gzipped stripped, with a 5 MB budget the script enforces; not yet run in a browser from this repository) and builds on Linux (`scripts/check-linux.sh`; the tests hash with swift-crypto there, CryptoKit elsewhere). Last run for the 1.0.0 candidate (2026-12-11) on Ubuntu x86_64 with Swift 6.4.3: the build passes and all 910 tests pass; 0.25.0 to 0.29.1 did not compile there. Nothing builds Linux automatically (it is run by hand before a release), so `CoreFoundationEssentialsTests` reads the core on every platform for calls that `FoundationEssentials` lacks. Foundation-only is a guard against

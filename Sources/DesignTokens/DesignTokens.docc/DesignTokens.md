@@ -19,6 +19,10 @@ The CSS the package emits needs Chrome 111, Edge 111, Safari 16.2 or Firefox 113
 
 `dt-list--columns` is CSS multi-column layout, so a list reads down each column and shares one rule between rows; `dt-nav__count` puts a count at the end of a `dt-nav__item`; consecutive `dt-nav` groups are spaced from the spacing unit. Multi-column layout is in ``BrowserSupport`` and does not move the page floor.
 
+## Print (1.2.0)
+
+Paper is a design target on equal footing with the screen: ``PrintTokens`` derives a theme's values for print, in points, with contrast guarantees in colour and in grayscale. See <doc:PrintTokensGuide>.
+
 ## Topics
 
 ### Colour
@@ -83,3 +87,43 @@ The CSS the package emits needs Chrome 111, Edge 111, Safari 16.2 or Firefox 113
 - ``Generator``
 - ``GeneratedFile``
 - ``Snapshot``
+
+### Print
+
+- <doc:PrintTokensGuide>
+- ``PrintTokens``
+- ``PrintOverrides``
+- ``PrintInks``
+- ``PrintInkMode``
+- ``PrintTypeScale``
+- ``PrintTextStyle``
+- ``PrintRules``
+- ``PrintPageGridTokens``
+- ``PrintMargins``
+- ``PrintBleedTokens``
+- ``PrintPageBoxes``
+- ``PrintRect``
+- ``PrintUnits``
+- ``PaperClassName``
+- ``PaperClassDefinition``
+- ``PerClass``
+- ``PrintPaperSize``
+
+### Print images
+
+- ``ImageTokens``
+- ``ImageSizeToken``
+- ``ImagePositionToken``
+- ``CaptionTokens``
+- ``MinimumDPIAction``
+- ``ImageDPIStatus``
+- ``ImageFitDecision``
+
+### Print validation and output
+
+- ``ContrastPair``
+- ``ContrastKind``
+- ``ContrastFinding``
+- ``PrintTokenValidator``
+- ``PrintTokenError``
+- ``PrintTokensEmitter``

@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+- **Print as a design target: `PrintTokens`.** Derived from a `Theme` by `PrintTokens.make(for:overrides:)` with a validated `PrintOverrides` table (override beats derived; what depends on it follows; a pair that fails is refused by name). It adds no field to `Theme` or `Structure` and no generated file, so no theme's wire format and no golden changes. Foundation-only, builds on Linux.
+  - **Inks** (`PrintInks`, `PrintInkMode`): white paper and paper-safe text, secondary text, rule, fill, accent, status, series and caption-scrim colours, each moved in linear light until its pair holds: body text 7:1 on paper, secondary text and any text on a fill 4.5:1, rules and marks 3:1, neighbouring series 1.5:1 apart, a fill under 240% total ink. `PrintTokens.pairs(in:)` lists every pair (`ContrastPair`) and holds in both colour and grayscale (Rec. 709 luminance) for all 16 themes. `PrintTokenValidator` reports a failing pair by name; `make` throws `PrintTokenError`.
+  - **Type, rules, grid, bleed**: a type scale in points per paper class (never under 8 pt; the theme's face, weight and capitals), rule weights (hairline 0.5 pt, 1 pt on compact and large, never under 0.5 pt), a page grid (6 or 12 columns, 36/54/72 pt margins, 16 pt gutter, baseline from the body leading) with column-span arithmetic, and bleed and crop-mark geometry (3 mm, 5 mm marks).
+  - **Paper classes** (`PaperClassName`, `PerClass`, `PrintPaperSize`, `PrintUnits`): compact, standard and large by short edge (504 and 720 pt), as data, with pt and mm conversions.
+  - **Images** (`ImageTokens`): aspect ratios (1:1, 4:3, 3:2, 16:9, 2:1, 3:4, 2:3, A series, letter), sizes in grid columns, positions, fit modes with a 35% crop cap and a focal point, the resolution policy (300 dpi target, 150 minimum, `MinimumDPIAction`) with effective-DPI and crop arithmetic, and caption and credit placement.
+  - **Emitters**: `PrintTokensEmitter.json` and `.css` (`--print-*` properties and `@page` margins). `Generator` does not run them.
+  - `STABILITY.md` states what 1.x keeps for the new surface: guarantees (contrast, floors, names) are the contract; values (sizes, margins, colours) are not.
+  - Tests: `Tests/DesignTokensTests/Print/` walks every pair for every theme in both ink modes with its own WCAG arithmetic, and checks derivation determinism, override precedence, aspect, column and DPI arithmetic per paper class, bleed boxes and the emitters.
+
 ## [1.1.0] - 2026-12-12
 
 ### Changed (visible)

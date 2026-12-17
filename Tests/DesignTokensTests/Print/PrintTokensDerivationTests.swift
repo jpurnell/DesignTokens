@@ -48,7 +48,7 @@ struct PrintTokensDerivationTests {
                 }
             }
             #expect(PrintTypeScale.minimumSize == 8)
-            #expect(scale.body.compact.size == 10 && scale.body.standard.size == 10.5 && scale.body.large.size == 12)
+            #expect(near(scale.body.compact.size, 10, 1e-12) && near(scale.body.standard.size, 10.5, 1e-12) && near(scale.body.large.size, 12, 1e-12))
             #expect(scale.label.standard.size == 8 && scale.caption.compact.size == 8)
             #expect(scale.display.standard.size > scale.title.standard.size)
             #expect(scale.title.standard.size > scale.heading.standard.size)
@@ -69,9 +69,9 @@ struct PrintTokensDerivationTests {
     @Test("rule weights: hairline 0.5 pt, 1 pt on compact and large; section and page keep the screen's 3 and 8")
     func rules() throws {
         let rules = try PrintTokens.make(for: .swiss).rules
-        #expect(rules.hairline.compact == 1 && rules.hairline.standard == 0.5 && rules.hairline.large == 1)
+        #expect(near(rules.hairline.compact, 1, 1e-12) && near(rules.hairline.standard, 0.5, 1e-12) && near(rules.hairline.large, 1, 1e-12))
         #expect(rules.section == 3 && rules.page == 8)
-        #expect(PrintRules.minimumDrawn == 0.5)
+        #expect(near(PrintRules.minimumDrawn, 0.5, 1e-12))
         for theme in Theme.all {
             let r = try PrintTokens.make(for: theme).rules
             for name in PaperClassName.allCases { #expect(r.hairline[name] >= PrintRules.minimumDrawn) }
@@ -83,7 +83,7 @@ struct PrintTokensDerivationTests {
     func grids() throws {
         let grids = try PrintTokens.make(for: .swiss).grids
         #expect(grids.compact.columns == 6 && grids.standard.columns == 12 && grids.large.columns == 12)
-        for name in PaperClassName.allCases { #expect(grids[name].gutter == Double(Grid.gutter)) }
+        for name in PaperClassName.allCases { #expect(near(grids[name].gutter, Double(Grid.gutter), 1e-12)) }
         #expect(grids.compact.margins.top == 36 && grids.standard.margins.top == 54 && grids.large.margins.top == 72)
         #expect(grids.standard.margins.leading == 54 && grids.standard.margins.trailing == 54 && grids.standard.margins.bottom == 54)
     }
@@ -123,15 +123,17 @@ struct PrintTokensDerivationTests {
         #expect(tokens.inks.text.hex == "#101820")
         #expect(tokens.inks.emphasis.hex == "#00356B")
         #expect(tokens.inks.secondaryText == derived.inks.secondaryText, "an ink with no override is still derived")
-        #expect(tokens.type.body.standard.size == 11 && tokens.type.body.compact.size == 9.5 && tokens.type.body.large.size == 13)
+        #expect(near(tokens.type.body.standard.size, 11, 1e-12) && near(tokens.type.body.compact.size, 9.5, 1e-12) && near(tokens.type.body.large.size, 13, 1e-12))
         #expect(tokens.type.caption == derived.type.caption)
-        #expect(tokens.rules.hairline.standard == 0.75 && tokens.rules.section == 2.5 && tokens.rules.page == derived.rules.page)
+        #expect(near(tokens.rules.hairline.standard, 0.75, 1e-12) && near(tokens.rules.section, 2.5, 1e-12) && near(tokens.rules.page, derived.rules.page, 1e-12))
         #expect(tokens.grids.standard.columns == 8 && tokens.grids.standard.gutter == 12)
         #expect(tokens.grids.standard.margins.leading == 60 && tokens.grids.standard.margins.bottom == 60)
         #expect(tokens.grids.standard.baseline == tokens.type.body.standard.leading, "baseline follows the overridden body")
-        #expect(tokens.grids.large == derived.grids.large)
+        #expect(tokens.grids.large.margins == derived.grids.large.margins && tokens.grids.large.columns == derived.grids.large.columns)
         #expect(tokens.images.targetDPI == 600 && tokens.images.minimumDPI == 200)
-        #expect(tokens.images.aspects["cinema"] == 2.39 && tokens.images.aspects["photo"] == 1.5, "added, not replaced")
+        let cinema = try #require(tokens.images.aspects["cinema"])
+        let photo = try #require(tokens.images.aspects["photo"])
+        #expect(near(cinema, 2.39, 1e-12) && near(photo, 1.5, 1e-12), "added, not replaced")
     }
 
     @Test("an override that fails a pair is refused, naming the pair and the measured ratio")

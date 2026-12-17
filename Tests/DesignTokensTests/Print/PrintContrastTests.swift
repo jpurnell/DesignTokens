@@ -36,29 +36,29 @@ struct PrintContrastTests {
     @Test("the required ratios are the proposal's: 7 body, 4.5 secondary and over a fill, 3 for a rule or a mark")
     func requiredRatios() throws {
         let pairs = try PrintTokens.make(for: .swiss).pairs
-        func required(_ name: String) -> Double? { pairs.first { $0.name == name }?.required }
-        #expect(required("text on paper") == 7)
-        #expect(required("secondaryText on paper") == 4.5)
-        #expect(required("text on fill") == 4.5)
-        #expect(required("secondaryText on fill") == 4.5)
-        #expect(required("rule on paper") == 3)
-        #expect(required("series 1 on paper") == 3)
-        #expect(required("emphasis on paper") == 4.5)
-        #expect(required("onScrim on scrim") == 4.5)
+        func required(_ name: String) throws -> Double { try #require(pairs.first { $0.name == name }).required }
+        #expect(near(try required("text on paper"), 7, 1e-12))
+        #expect(near(try required("secondaryText on paper"), 4.5, 1e-12))
+        #expect(near(try required("text on fill"), 4.5, 1e-12))
+        #expect(near(try required("secondaryText on fill"), 4.5, 1e-12))
+        #expect(near(try required("rule on paper"), 3, 1e-12))
+        #expect(near(try required("series 1 on paper"), 3, 1e-12))
+        #expect(near(try required("emphasis on paper"), 4.5, 1e-12))
+        #expect(near(try required("onScrim on scrim"), 4.5, 1e-12))
         #expect(pairs.contains { $0.kind == .grayscaleSeparation })
-        #expect(pairs.contains { $0.kind == .totalInk && $0.required == 2.4 })
+        #expect(pairs.contains { $0.kind == .totalInk && near($0.required, 2.4, 1e-12) })
         // Names are unique, so a failing pair is identified by its name alone.
         #expect(Set(pairs.map(\.name)).count == pairs.count)
     }
 
     @Test("black on white is 21:1, and the reference agrees with the package")
-    func reference() {
+    func reference() throws {
         #expect(near(PrintReference.contrast("#000000", "#FFFFFF"), 21, 1e-9))
         #expect(near(PrintReference.contrast("#777777", "#FFFFFF"), 4.478, 0.002))
         // The package's measure and the reference agree to better than a thousandth over a spread of colours.
         for hex in ["#000000", "#336699", "#FF8D28", "#A16A00", "#767676", "#E8E8E8", "#FFFFFF"] {
-            let ours = try? #require(RGB(hex: hex)).contrastRatio(with: RGB(rgb: 0xFFFFFF))
-            #expect(near(ours ?? -1, PrintReference.contrast(hex, "#FFFFFF"), 1e-3), "\(hex)")
+            let colour = try #require(RGB(hex: hex))
+            #expect(near(colour.contrastRatio(with: RGB(rgb: 0xFFFFFF)), PrintReference.contrast(hex, "#FFFFFF"), 1e-3), "\(hex)")
         }
     }
 
@@ -75,8 +75,8 @@ struct PrintContrastTests {
                 #expect(rgb.red == rgb.green && rgb.green == rgb.blue, "\(theme.id): \(g.hex) is not grey")
                 let want = PrintReference.luminance(PrintReference.opaque(c))
                 let got = PrintReference.luminance(PrintReference.opaque(g))
-                // One byte step of grey is at most 0.0035 in luminance near mid grey; rounding is half of it.
-                #expect(abs(want - got) < 0.002, "\(theme.id): \(c.hex) -> \(g.hex), \(want) vs \(got)")
+                // One byte step of grey is up to 0.0085 in luminance near white; rounding is half of it.
+                #expect(abs(want - got) < 0.005, "\(theme.id): \(c.hex) -> \(g.hex), \(want) vs \(got)")
             }
             #expect(gray.series.count == colour.series.count)
         }
@@ -118,7 +118,7 @@ struct PrintContrastTests {
         #expect(near(PrintInks.totalInk(of: ColorValue(RGB(rgb: 0x0000FF))), 2, 1e-12), "pure blue is C 1, M 1")
         #expect(near(PrintInks.totalInk(of: ColorValue(RGB(rgb: 0x123456))), PrintReference.totalInk("#123456"), 1e-9))
         var tokens = try PrintTokens.make(for: .swiss)
-        tokens.inks.fill = ColorValue(RGB(rgb: 0x0000A0))
+        tokens.inks.fill = ColorValue(RGB(rgb: 0x000080))
         #expect(PrintTokenValidator.check(tokens).contains { $0.kind == .totalInk })
     }
 }
