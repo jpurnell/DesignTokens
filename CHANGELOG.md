@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-17
+
 ### Added
 - **Print as a design target: `PrintTokens`.** Derived from a `Theme` by `PrintTokens.make(for:overrides:)` with a validated `PrintOverrides` table (override beats derived; what depends on it follows; a pair that fails is refused by name). It adds no field to `Theme` or `Structure` and no generated file, so no theme's wire format and no golden changes. Foundation-only, builds on Linux.
   - **Inks** (`PrintInks`, `PrintInkMode`): white paper and paper-safe text, secondary text, rule, fill, accent, status, series and caption-scrim colours, each moved in linear light until its pair holds: body text 7:1 on paper, secondary text and any text on a fill 4.5:1, rules and marks 3:1, neighbouring series 1.5:1 apart, a fill under 240% total ink. `PrintTokens.pairs(in:)` lists every pair (`ContrastPair`) and holds in both colour and grayscale (Rec. 709 luminance) for all 16 themes. `PrintTokenValidator` reports a failing pair by name; `make` throws `PrintTokenError`.
@@ -899,7 +901,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.2.0...HEAD
+[1.2.0]: https://github.com/jpurnell/DesignTokens/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/jpurnell/DesignTokens/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/jpurnell/DesignTokens/compare/0.29.2...1.0.0
 [0.29.2]: https://github.com/jpurnell/DesignTokens/compare/0.29.1...0.29.2
