@@ -36,56 +36,108 @@ public enum ThemeError: Error, Sendable, Equatable {
 ///
 /// One typed value holds everything a surface needs to look like the theme. Swift is the source; the
 /// canonical JSON (``ThemeCodec``) is an output.
+///
+/// A theme is one reference to an immutable box, so a copy costs a retain (8 bytes, not 3.5 KB) and a view that holds one
+/// does not stack it per copy. It is still a value: a copy is independent, and `==` and `hash(into:)` compare every field.
 public struct Theme: Sendable, Hashable, Codable, Identifiable {
+    /// The theme's values, held behind one reference so that a `Theme` is eight bytes to copy, pass and capture, not 3.5 KB.
+    ///
+    /// The storage is immutable: a change builds a new one (see ``update(_:)``), so a copy can never see another copy's edit and
+    /// the class is `Sendable` with no unchecked conformance. A large value held inline is copied whole by a Debug build whenever a
+    /// view body reads it, which overflowed an iPad's main-thread stack (2026-12-20_BoxedTheme.md).
+    private var storage: ThemeStorage
+
     /// A short stable identifier: `swiss`.
-    public var id: String
+    public var id: String {
+        get { storage.fields.id }
+        set { update { $0.id = newValue } }
+    }
     /// The display name.
-    public var name: String
+    public var name: String {
+        get { storage.fields.name }
+        set { update { $0.name = newValue } }
+    }
     /// Rules, type, labels, layout, marks and number formats.
-    public var structure: Structure
+    public var structure: Structure {
+        get { storage.fields.structure }
+        set { update { $0.structure = newValue } }
+    }
     /// Colours.
-    public var palette: ThemePalette
+    public var palette: ThemePalette {
+        get { storage.fields.palette }
+        set { update { $0.palette = newValue } }
+    }
     /// Which appearances the theme supports.
-    public var appearances: AppearanceSupport
+    public var appearances: AppearanceSupport {
+        get { storage.fields.appearances }
+        set { update { $0.appearances = newValue } }
+    }
     /// The theme's relationship to the validation method: strict, or a ledger of exact measurements.
     /// Added in 0.5.0 and required in JSON since then; a theme with no ledger says ``Conformance/strict``.
-    public var conformance: Conformance
+    public var conformance: Conformance {
+        get { storage.fields.conformance }
+        set { update { $0.conformance = newValue } }
+    }
     /// Per-control surface recipes (pixel edges, patterns, gradients), or `nil` for a theme that draws controls from
     /// ``structure`` alone. Optional in JSON: absent means `nil`, and `nil` writes no key.
-    public var surfaces: SurfaceSet?
+    public var surfaces: SurfaceSet? {
+        get { storage.fields.surfaces }
+        set { update { $0.surfaces = newValue } }
+    }
     /// Where the title bar puts its close, minimize and zoom controls, or `nil` for the platform's own placement. Optional in JSON:
     /// absent means `nil`, and `nil` writes no key.
-    public var windowControls: WindowControls?
+    public var windowControls: WindowControls? {
+        get { storage.fields.windowControls }
+        set { update { $0.windowControls = newValue } }
+    }
     /// The geometry of this theme's scroll bars, or `nil`. Absent writes no key.
-    public var scrollBar: ScrollBarMetrics?
+    public var scrollBar: ScrollBarMetrics? {
+        get { storage.fields.scrollBar }
+        set { update { $0.scrollBar = newValue } }
+    }
     /// The geometry of this theme's menus, or `nil`. Absent writes no key.
-    public var menus: MenuMetrics?
+    public var menus: MenuMetrics? {
+        get { storage.fields.menus }
+        set { update { $0.menus = newValue } }
+    }
     /// The geometry of this theme's dock, or `nil`. Absent writes no key.
-    public var dock: DockMetrics?
+    public var dock: DockMetrics? {
+        get { storage.fields.dock }
+        set { update { $0.dock = newValue } }
+    }
     /// This theme's icons, or `nil`. Absent writes no key.
-    public var icons: IconSet?
+    public var icons: IconSet? {
+        get { storage.fields.icons }
+        set { update { $0.icons = newValue } }
+    }
     /// What this theme's look cannot claim, line by line, or `nil`. A theme whose recipes are not all measured must list each status it uses.
     /// Absent writes no key.
-    public var fidelityLedger: [FidelityEntry]?
+    public var fidelityLedger: [FidelityEntry]? {
+        get { storage.fields.fidelityLedger }
+        set { update { $0.fidelityLedger = newValue } }
+    }
+
+    /// Replaces the storage with one that has `change` applied. Nothing shared is touched.
+    private mutating func update(_ change: (inout ThemeFields) -> Void) {
+        var fields = storage.fields
+        change(&fields)
+        storage = ThemeStorage(fields)
+    }
+
+    /// Two themes are equal when every value is equal. The same storage is equal without looking.
+    public static func == (lhs: Theme, rhs: Theme) -> Bool {
+        lhs.storage === rhs.storage || lhs.storage.fields == rhs.storage.fields
+    }
+
+    /// Hashes the values in declaration order, as the synthesized conformance did before the storage moved.
+    public func hash(into hasher: inout Hasher) { hasher.combine(storage.fields) }
 
     /// Creates a theme.
     public init(id: String, name: String, structure: Structure, palette: ThemePalette,
                 appearances: AppearanceSupport, conformance: Conformance = .strict, surfaces: SurfaceSet? = nil,
                 windowControls: WindowControls? = nil, scrollBar: ScrollBarMetrics? = nil,
                 menus: MenuMetrics? = nil, dock: DockMetrics? = nil, icons: IconSet? = nil, fidelityLedger: [FidelityEntry]? = nil) {
-        self.id = id
-        self.name = name
-        self.structure = structure
-        self.palette = palette
-        self.appearances = appearances
-        self.conformance = conformance
-        self.surfaces = surfaces
-        self.windowControls = windowControls
-        self.scrollBar = scrollBar
-        self.menus = menus
-        self.dock = dock
-        self.icons = icons
-        self.fidelityLedger = fidelityLedger
+        self.storage = ThemeStorage(ThemeFields(id: id, name: name, structure: structure, palette: palette, appearances: appearances, conformance: conformance, surfaces: surfaces, windowControls: windowControls, scrollBar: scrollBar, menus: menus, dock: dock, icons: icons, fidelityLedger: fidelityLedger))
     }
 
     private enum CodingKeys: String, CodingKey, CaseIterable { case id, name, structure, palette, appearances, conformance, surfaces, windowControls, scrollBar, menus, dock, icons, fidelityLedger }
@@ -107,21 +159,23 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
     /// colours, whose absence means "none".
     public init(from decoder: any Decoder) throws {
         let raw = try RawJSON(from: decoder)
+        let decoded: ThemeFields
         do {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.id = try container.decode(String.self, forKey: .id)
-            self.name = try container.decode(String.self, forKey: .name)
-            self.structure = try container.decode(Structure.self, forKey: .structure)
-            self.palette = try container.decode(ThemePalette.self, forKey: .palette)
-            self.appearances = try container.decode(AppearanceSupport.self, forKey: .appearances)
-            self.conformance = try container.decode(Conformance.self, forKey: .conformance)
-            self.surfaces = try container.decodeIfPresent(SurfaceSet.self, forKey: .surfaces)
-            self.windowControls = try container.decodeIfPresent(WindowControls.self, forKey: .windowControls)
-            self.scrollBar = try container.decodeIfPresent(ScrollBarMetrics.self, forKey: .scrollBar)
-            self.menus = try container.decodeIfPresent(MenuMetrics.self, forKey: .menus)
-            self.dock = try container.decodeIfPresent(DockMetrics.self, forKey: .dock)
-            self.icons = try container.decodeIfPresent(IconSet.self, forKey: .icons)
-            self.fidelityLedger = try container.decodeIfPresent([FidelityEntry].self, forKey: .fidelityLedger)
+            decoded = ThemeFields(
+                id: try container.decode(String.self, forKey: .id),
+                name: try container.decode(String.self, forKey: .name),
+                structure: try container.decode(Structure.self, forKey: .structure),
+                palette: try container.decode(ThemePalette.self, forKey: .palette),
+                appearances: try container.decode(AppearanceSupport.self, forKey: .appearances),
+                conformance: try container.decode(Conformance.self, forKey: .conformance),
+                surfaces: try container.decodeIfPresent(SurfaceSet.self, forKey: .surfaces),
+                windowControls: try container.decodeIfPresent(WindowControls.self, forKey: .windowControls),
+                scrollBar: try container.decodeIfPresent(ScrollBarMetrics.self, forKey: .scrollBar),
+                menus: try container.decodeIfPresent(MenuMetrics.self, forKey: .menus),
+                dock: try container.decodeIfPresent(DockMetrics.self, forKey: .dock),
+                icons: try container.decodeIfPresent(IconSet.self, forKey: .icons),
+                fidelityLedger: try container.decodeIfPresent([FidelityEntry].self, forKey: .fidelityLedger))
         } catch let error as DecodingError {
             // a required key that is missing is often a misspelt one: say which keys the input has instead
             if case .object(let given) = raw {
@@ -135,6 +189,7 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
             }
             throw error
         }
+        self.storage = ThemeStorage(decoded)
         // A theme can arrive from outside, and its id is written into selectors, stamps, comments and file names, so the
         // decoder holds it to the rule the emitters hold it to (`ThemeEmitError.invalidID`). Encoding stays permissive: a
         // program can correct an id it made itself, and an emitter refuses it before writing.

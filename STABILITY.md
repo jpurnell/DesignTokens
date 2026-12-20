@@ -113,6 +113,13 @@ ends up in a selector, a stamp, a comment and a file name, and a theme can arriv
 (`ThemeEmitError.invalidID`), and escape the strings a theme supplies. A theme built in code is not checked until it is emitted.
 Loosening either refusal would be a major release.
 
+## A `Theme` is one reference (1.3.0)
+
+`Theme` holds its fields in one immutable, shared box, so a copy is a retain (a `Theme` is 8 bytes, not 3.5 KB) and a view that holds one in its
+frame no longer stacks it per copy. It is still a value: a copy is independent, `==` and `hash(into:)` compare every field, and the wire
+format, the initialiser's labels and defaults, and every property are unchanged. The layout is not API: what a `Theme` weighs may change in a
+minor release, and nothing may depend on its size or on identity.
+
 ## Print tokens (1.2.0)
 
 `PrintTokens` and what it holds (`PrintInks`, `PrintTypeScale`, `PrintRules`, `PrintPageGridTokens`, `PrintBleedTokens`, `ImageTokens`,

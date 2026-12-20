@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-20
+
+### Changed
+- **A `Theme` is one reference, not 3.5 KB.** `Theme` keeps its thirteen fields in one immutable, shared box (`ThemeStorage`), so a copy is a retain: `MemoryLayout<Theme>.size` went from 3,520 to 8 bytes. A view that holds a `Theme` in its frame (every SwiftUI app that keeps one in an environment value or a model) no longer stacks 3.5 KB per copy: in the IJS Dashboard's iPad build, `AppTheme` went from 10.6 KB to 120 bytes and `AppThemeChoice` to 40 bytes, which was the risk behind the Debug-build stack overflows. It is still a value: a copy is independent, `==` and `hash(into:)` compare every field (equal themes hash equal), and the wire format, the initialiser's labels and defaults and every property are unchanged, so no source change and no generated file changes. `Structure` (1,921 bytes) and `ThemePalette` (1,128 bytes) are not boxed: nothing holds them in a frame, and the measurements did not call for it.
+- **Cost.** Setting one property on a `Theme` now rebuilds the box (about 5.9 microseconds against 5.2 for a copy-and-set before, release build, 16 themes); reading, equality, encoding and decoding are unchanged within noise (encode 50 x 16: 637 ms against 648 ms). Decoding a theme costs about 21 ms per theme, before and after; that is the validation walk and is not part of this change.
+- `STABILITY.md` says the layout is not API: what a `Theme` weighs may change in a minor release.
+
+### Added
+- `BoxedThemeTests`: a `Theme` is at most 16 bytes; copies are independent, including through nested properties; equality and hashing agree by value across a JSON round trip for all 16 themes; each of the 13 fields takes part in `==`; a separately built theme equals its source; a `Theme` crosses an actor boundary.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added
@@ -901,7 +911,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.2.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.3.0...HEAD
+[1.3.0]: https://github.com/jpurnell/DesignTokens/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/jpurnell/DesignTokens/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/jpurnell/DesignTokens/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/jpurnell/DesignTokens/compare/0.29.2...1.0.0
