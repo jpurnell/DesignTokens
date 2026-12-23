@@ -70,10 +70,17 @@ public enum NetNewsWireEmitter {
     /// The file names in a bundle, in the order ``emit(_:creator:)`` returns them.
     public static let fileNames = ["Info.plist", "stylesheet.css", "template.html", "template7.3.html"]
 
-    /// The bundle's name: the theme's name with control characters, `/` and `:` (which a file name cannot hold) replaced, or the id when
-    /// nothing is left. It is both the folder stem and the plist's `Name`, which NetNewsWire requires to be the same.
+    /// The names a theme takes in NetNewsWire when it is not its own, by theme id. FT is "Pink Sheet" and Economist is
+    /// "Dismal Scientist" (the owner's choice, 2026-12-23), so a reader's theme list names neither paper. The identifier is
+    /// still the id's, so renaming here never orphans an installed theme.
+    public static let readerNames: [String: String] = ["ft": "Pink Sheet", "economist": "Dismal Scientist"]
+
+    /// The bundle's name: the theme's reader name (``readerNames``) or its own, with control characters, `/` and `:` (which a file
+    /// name cannot hold) replaced, or the id when nothing is left. It is both the folder stem and the plist's `Name`, which NetNewsWire
+    /// requires to be the same.
     public static func bundleName(_ theme: Theme) -> String {
-        let name = ThemeIdentity.displayText(theme.name).replacingAll("/", with: "-").replacingAll(":", with: "-").trimmedSpaces()
+        let name = ThemeIdentity.displayText(readerNames[theme.id] ?? theme.name)
+            .replacingAll("/", with: "-").replacingAll(":", with: "-").trimmedSpaces()
         return name.isEmpty ? theme.id : name
     }
 

@@ -78,16 +78,17 @@ struct ThemeEmitterTests {
             if theme.windowControls != nil { expected += ["themes/\(theme.id).gtk-settings.ini"] }
             if GlassEmitter.hasGlass(theme) { expected += ["themes/\(theme.id).glass.swift"] }
             expected += (theme.icons?.icons ?? []).map { "themes/\(theme.id).icons/\($0.name).svg" }
-            // the NetNewsWire bundle, for the one theme in the committed set
-            if theme.id == "swiss" {
-                expected += ["Info.plist", "stylesheet.css", "template.html", "template7.3.html"].map { "themes/swiss.netnewswire/Swiss.nnwtheme/\($0)" }
+            // the NetNewsWire bundle, for the four themes in the committed set, each under its reader name
+            let readerBundles = ["swiss": "Swiss", "ft": "Pink Sheet", "economist": "Dismal Scientist", "legacy-accessible": "Legacy Accessible"]
+            if let bundle = readerBundles[theme.id] {
+                expected += ["Info.plist", "stylesheet.css", "template.html", "template7.3.html"].map { "themes/\(theme.id).netnewswire/\(bundle).nnwtheme/\($0)" }
             }
             slotCount += slots.count + (theme.appearances == .both ? 2 : 1)
         }
         expected += ["gallery/index.html", "gallery/gallery.css", "gallery/gallery.js", "gallery/refraction-demo.html"]
         expected += ["gallery/states/components.css"] + Theme.all.filter { $0.surfaces != nil }.map { "gallery/states/\($0.id).css" }
         #expect(paths == expected)
-        #expect(paths.count == 3 + 16 * 5 + 2 + 4 + 4 + 1 + Theme.all.filter { $0.surfaces != nil }.count + slotCount + Theme.all.filter { $0.windowControls != nil }.count
+        #expect(paths.count == 3 + 16 * 5 + 2 + 4 * 4 + 4 + 1 + Theme.all.filter { $0.surfaces != nil }.count + slotCount + Theme.all.filter { $0.windowControls != nil }.count
                 + Theme.all.reduce(0) { $0 + ($1.icons?.icons.count ?? 0) } + Theme.all.filter { GlassEmitter.hasGlass($0) }.count)
     }
 
@@ -368,13 +369,15 @@ struct ThemeEmitterTests {
         }
     }
 
-    @Test("emit --theme writes that theme's files (FT declares both appearances: two colour schemes), nothing else; emit --all is the default")
+    @Test("emit --theme writes that theme's files (FT declares both appearances: two colour schemes; it is in the NetNewsWire set), nothing else; emit --all is the default")
     func generatorSelections() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("design-tokens-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: directory) }
         let one = try Generator.run(arguments: ["emit", "--theme", "ft", directory.path])
         #expect(one == ["themes/ft.css", "themes/ft.json", "themes/ft.ansi.txt", "themes/ft.slides.txt", "themes/ft.slides.fonts.xml",
-                        "themes/ft.slides.colors.light.xml", "themes/ft.slides.colors.dark.xml", "themes/ft.gtk.css", "themes/ft.gtk-dark.css"])
+                        "themes/ft.slides.colors.light.xml", "themes/ft.slides.colors.dark.xml", "themes/ft.gtk.css", "themes/ft.gtk-dark.css",
+                        "themes/ft.netnewswire/Pink Sheet.nnwtheme/Info.plist", "themes/ft.netnewswire/Pink Sheet.nnwtheme/stylesheet.css",
+                        "themes/ft.netnewswire/Pink Sheet.nnwtheme/template.html", "themes/ft.netnewswire/Pink Sheet.nnwtheme/template7.3.html"])
         #expect(try Generator.run(arguments: ["emit", "--all", directory.path]) == (try Generator.files()).map(\.path))
     }
 

@@ -25,13 +25,19 @@ status:
 
 disclosure:
   enforcement: enforce    # off | advisory | enforce. See rules/public_by_construction.md
-  # The owner chose, on 2026-12-23, to be named as creator in the NetNewsWire bundles. Only these three files hold it.
+  # The owner chose, on 2026-12-23, to be named as creator in the NetNewsWire bundles. Only the files listed here hold it.
   allow:
     - path: Sources/DesignTokens/Emitters/NetNewsWireEmitter.swift
       reason: "owner-approved 2026-12-23: NetNewsWire CreatorName and copyright name the owner"
     - path: Tests/DesignTokensTests/NetNewsWireEmitterTests.swift
       reason: "owner-approved 2026-12-23: asserts the CreatorName and copyright the bundles carry"
     - path: Generated/themes/swiss.netnewswire/Swiss.nnwtheme/Info.plist
+      reason: "owner-approved 2026-12-23: the generated bundle's CreatorName and copyright"
+    - path: "Generated/themes/ft.netnewswire/Pink Sheet.nnwtheme/Info.plist"
+      reason: "owner-approved 2026-12-23: the generated bundle's CreatorName and copyright"
+    - path: "Generated/themes/economist.netnewswire/Dismal Scientist.nnwtheme/Info.plist"
+      reason: "owner-approved 2026-12-23: the generated bundle's CreatorName and copyright"
+    - path: "Generated/themes/legacy-accessible.netnewswire/Legacy Accessible.nnwtheme/Info.plist"
       reason: "owner-approved 2026-12-23: the generated bundle's CreatorName and copyright"
 
 consistency:

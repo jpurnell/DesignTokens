@@ -30,6 +30,18 @@ themes/<id>.icons/preferences.svg
 themes/<id>.icons/recycler.svg
 themes/<id>.icons/trash.svg
 themes/<id>.json
+themes/<id>.netnewswire/Dismal Scientist.nnwtheme/Info.plist
+themes/<id>.netnewswire/Dismal Scientist.nnwtheme/stylesheet.css
+themes/<id>.netnewswire/Dismal Scientist.nnwtheme/template.html
+themes/<id>.netnewswire/Dismal Scientist.nnwtheme/template7.3.html
+themes/<id>.netnewswire/Legacy Accessible.nnwtheme/Info.plist
+themes/<id>.netnewswire/Legacy Accessible.nnwtheme/stylesheet.css
+themes/<id>.netnewswire/Legacy Accessible.nnwtheme/template.html
+themes/<id>.netnewswire/Legacy Accessible.nnwtheme/template7.3.html
+themes/<id>.netnewswire/Pink Sheet.nnwtheme/Info.plist
+themes/<id>.netnewswire/Pink Sheet.nnwtheme/stylesheet.css
+themes/<id>.netnewswire/Pink Sheet.nnwtheme/template.html
+themes/<id>.netnewswire/Pink Sheet.nnwtheme/template7.3.html
 themes/<id>.netnewswire/Swiss.nnwtheme/Info.plist
 themes/<id>.netnewswire/Swiss.nnwtheme/stylesheet.css
 themes/<id>.netnewswire/Swiss.nnwtheme/template.html

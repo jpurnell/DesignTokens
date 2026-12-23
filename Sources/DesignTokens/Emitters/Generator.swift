@@ -75,7 +75,7 @@ public enum Generator {
     public static let tumblrThemeID = "swiss"
 
     /// The themes whose NetNewsWire bundle is part of the committed file set.
-    public static let netNewsWireThemeIDs: Set<String> = ["swiss"]
+    public static let netNewsWireThemeIDs: Set<String> = ["swiss", "ft", "economist", "legacy-accessible"]
 
     /// Every generated file, in a stable order: the two default files, then each theme's files (CSS, JSON, Tumblr block and full theme for
     /// Swiss, terminal, slides).

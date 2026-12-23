@@ -10,7 +10,7 @@ struct NetNewsWireEmitterTests {
 
     private func file(_ name: String, of theme: Theme) throws -> String {
         let files = try NetNewsWireEmitter.emit(theme)
-        return try #require(files.first { $0.path == "\(theme.name).nnwtheme/\(name)" }).contents
+        return try #require(files.first { $0.path == "\(NetNewsWireEmitter.bundleName(theme)).nnwtheme/\(name)" }).contents
     }
 
     private func plist(_ theme: Theme) throws -> [String: Any] {
@@ -52,7 +52,22 @@ struct NetNewsWireEmitterTests {
         #expect(Set(paths) == Set(Self.fileNames.map { "Swiss.nnwtheme/\($0)" }))
         #expect(paths.count == 4)
         let economist = try NetNewsWireEmitter.emit(.economist).map(\.path)
-        #expect(Set(economist) == Set(Self.fileNames.map { "Economist.nnwtheme/\($0)" }))
+        #expect(Set(economist) == Set(Self.fileNames.map { "Dismal Scientist.nnwtheme/\($0)" }))
+    }
+
+    // The owner's names for the reader (2026-12-23): FT is "Pink Sheet", Economist is "Dismal Scientist"; every other
+    // theme keeps its own name. The identifier stays the id's, so a rename never orphans an installed theme.
+    @Test("FT is Pink Sheet and Economist is Dismal Scientist in NetNewsWire; their identifiers stay com.jpEnterprises.<id>")
+    func readerNames() throws {
+        #expect(NetNewsWireEmitter.bundleName(.ft) == "Pink Sheet")
+        #expect(NetNewsWireEmitter.bundleName(.economist) == "Dismal Scientist")
+        #expect(NetNewsWireEmitter.bundleName(.legacyAccessible) == "Legacy Accessible")
+        #expect(NetNewsWireEmitter.bundleName(.swiss) == "Swiss")
+        #expect(try plist(.ft)["Name"] as? String == "Pink Sheet")
+        #expect(try plist(.ft)["ThemeIdentifier"] as? String == "com.jpEnterprises.ft")
+        #expect(try plist(.economist)["Name"] as? String == "Dismal Scientist")
+        #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.jpEnterprises.economist")
+        #expect(try plist(.legacyAccessible)["ThemeIdentifier"] as? String == "com.jpEnterprises.legacy-accessible")
     }
 
     @Test("Info.plist parses and carries each key with its exact value; Version is major*10000 + minor*100 + patch")
@@ -95,7 +110,8 @@ struct NetNewsWireEmitterTests {
             let folder = try #require(files.first?.path.split(separator: "/").first.map(String.init))
             #expect(folder.hasSuffix(".nnwtheme"), "\(theme.id)")
             #expect(try plist(theme)["Name"] as? String == String(folder.dropLast(".nnwtheme".count)), "\(theme.id)")
-            #expect(try plist(theme)["Name"] as? String == theme.name, "\(theme.id)")
+            let renamed = ["ft": "Pink Sheet", "economist": "Dismal Scientist"]
+            #expect(try plist(theme)["Name"] as? String == (renamed[theme.id] ?? theme.name), "\(theme.id)")
         }
     }
 
@@ -382,26 +398,28 @@ struct NetNewsWireEmitterTests {
 
     // MARK: Generator
 
-    @Test("the committed set has Swiss's bundle only, under themes/swiss.netnewswire/")
+    @Test("the committed set has Swiss, FT, Economist and Legacy Accessible, each under themes/<id>.netnewswire/")
     func generatorFiles() throws {
         let paths = try Generator.files(formats: [.netnewswire]).map(\.path)
-        #expect(Set(paths) == Set(Self.fileNames.map { "themes/swiss.netnewswire/Swiss.nnwtheme/\($0)" }))
-        #expect(paths.count == 4)
-        #expect(Generator.netNewsWireThemeIDs == ["swiss"])
+        let bundles = ["swiss": "Swiss", "ft": "Pink Sheet", "economist": "Dismal Scientist", "legacy-accessible": "Legacy Accessible"]
+        let expected = bundles.flatMap { id, name in Self.fileNames.map { "themes/\(id).netnewswire/\(name).nnwtheme/\($0)" } }
+        #expect(Set(paths) == Set(expected))
+        #expect(paths.count == 16)
+        #expect(Generator.netNewsWireThemeIDs == ["swiss", "ft", "economist", "legacy-accessible"])
     }
 
-    @Test("--theme economist --format netnewswire writes Economist's bundle, which the committed set does not hold")
+    @Test("--theme house --format netnewswire writes House's bundle, which the committed set does not hold")
     func commandLineAnyTheme() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("nnw-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: directory) }
-        let written = try Generator.run(arguments: ["emit", "--theme", "economist", "--format", "netnewswire", directory.path])
-        #expect(Set(written) == Set(Self.fileNames.map { "themes/economist.netnewswire/Economist.nnwtheme/\($0)" }))
+        let written = try Generator.run(arguments: ["emit", "--theme", "house", "--format", "netnewswire", directory.path])
+        #expect(Set(written) == Set(Self.fileNames.map { "themes/house.netnewswire/House.nnwtheme/\($0)" }))
         #expect(written.count == 4)
-        let stylesheet = try String(contentsOf: directory.appendingPathComponent("themes/economist.netnewswire/Economist.nnwtheme/stylesheet.css"),
+        let stylesheet = try String(contentsOf: directory.appendingPathComponent("themes/house.netnewswire/House.nnwtheme/stylesheet.css"),
                                     encoding: .utf8)
-        #expect(stylesheet == (try file("stylesheet.css", of: .economist)))
+        #expect(stylesheet == (try file("stylesheet.css", of: .house)))
         // a theme's files without --format stay the committed kinds
-        let plain = try Generator.run(arguments: ["emit", "--theme", "economist", directory.path])
+        let plain = try Generator.run(arguments: ["emit", "--theme", "house", directory.path])
         #expect(!plain.contains { $0.contains(".netnewswire/") })
     }
 }

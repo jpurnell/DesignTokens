@@ -110,21 +110,23 @@ values here are a labelled snapshot (`Snapshot.systemRelease`) for web, SVG, sli
 swift run design-tokens emit --all Generated      # or just: swift run design-tokens Generated
 swift run design-tokens emit --theme ft Generated # one theme's pair only
 swift run design-tokens emit --format ansi,slides Generated  # only those kinds (css, json, tumblr, ansi, slides, components, gtk, icons, gallery, swiftui, netnewswire)
-swift run design-tokens emit --theme economist --format netnewswire Generated  # any theme's NetNewsWire bundle (uncommitted)
+swift run design-tokens emit --theme house --format netnewswire Generated  # any theme's NetNewsWire bundle (uncommitted)
 swift run design-tokens emit --components Generated          # only components.css
 swift run design-tokens list                      # the registered theme ids
 ```
 
 writes `Generated/tokens.css` and `Generated/tokens.json` (the default look), `Generated/components.css` (0.12.0) and, for every theme in `Theme.all`,
-`Generated/themes/<id>.css` and `<id>.json`, plus Swiss's Tumblr block `themes/swiss.tumblr.css` and Swiss's NetNewsWire theme bundle `themes/swiss.netnewswire/Swiss.nnwtheme/` (see below). All are committed, and a test fails if any differs from a fresh emit or if
+`Generated/themes/<id>.css` and `<id>.json`, plus Swiss's Tumblr block `themes/swiss.tumblr.css` and the NetNewsWire theme bundles `themes/<id>.netnewswire/<Name>.nnwtheme/` for Swiss, FT, Economist and Legacy Accessible (see below). All are committed, and a test fails if any differs from a fresh emit or if
 `Generated/` holds a file that is not generated, so regenerate and commit after changing a value.
 
 ### NetNewsWire themes
 
 `NetNewsWireEmitter` writes a theme as a NetNewsWire article theme: a folder `<Name>.nnwtheme/` holding `Info.plist`, `stylesheet.css`,
 `template.html` and `template7.3.html` (7.3 and later, which also places the article's primary media and enclosures). Double-click the
-folder, or drag it onto NetNewsWire, to install it. The committed set has Swiss's (`Generated/themes/swiss.netnewswire/Swiss.nnwtheme/`);
-`swift run design-tokens emit --theme <id> --format netnewswire <directory>` writes any other theme's.
+folder, or drag it onto NetNewsWire, to install it. The committed set has Swiss, FT as "Pink Sheet", Economist as "Dismal Scientist", and Legacy Accessible, under
+`Generated/themes/<id>.netnewswire/`. The two papers carry reader names (`NetNewsWireEmitter.readerNames`) so a reader's theme list names
+neither; their identifiers are still the ids'. Fonts are named, not embedded: a face shows where it is installed and falls back where it
+is not. `swift run design-tokens emit --theme <id> --format netnewswire <directory>` writes any other theme's.
 
 - The identifier is `com.jpEnterprises.<id>`, from the id alone, so renaming a theme does not make NetNewsWire see a new one. `Version`
   is the release as one integer (`major * 10000 + minor * 100 + patch`: 1.3.0 is 10300), so it rises with every release.
@@ -137,7 +139,7 @@ folder, or drag it onto NetNewsWire, to install it. The committed set has Swiss'
 - Rules: the theme's title rule, above or below the title in its own weight and colour (Economist's red 1 px rule above, Swiss's 3 px ink
   rule above); hairlines between header, body and footer.
 - Creator: `NetNewsWireCreator.standard` names the owner as creator, with a 2026 copyright; pass another to
-  `NetNewsWireEmitter.emit(_:creator:)` for a bundle under a person's name. The package itself names no person.
+  `NetNewsWireEmitter.emit(_:creator:)` for a bundle under another creator.
 - Not written: surfaces, patterns, window chrome and icons. An article reader has type, colour and rules.
 
 ### The skins gallery
