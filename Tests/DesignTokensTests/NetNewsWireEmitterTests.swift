@@ -63,10 +63,10 @@ struct NetNewsWireEmitterTests {
         #expect(dict["ThemeIdentifier"] as? String == "com.jpEnterprises.swiss")
         #expect(dict["Name"] as? String == "Swiss")
         #expect(dict["CreatorHomePage"] as? String == "https://justinpurnell.com")
-        #expect(dict["CreatorName"] as? String == "justinpurnell.com")
+        #expect(dict["CreatorName"] as? String == "Justin Purnell")
         #expect(dict["Version"] as? Int == (try Self.expectedVersion(DesignTokens.version)))
         #expect(dict["CFBundleShortVersionString"] as? String == DesignTokens.version)
-        #expect(dict["NSHumanReadableCopyright"] as? String == "Copyright © 2026 justinpurnell.com")
+        #expect(dict["NSHumanReadableCopyright"] as? String == "Copyright © 2026 Justin Purnell")
         #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.jpEnterprises.economist")
     }
 

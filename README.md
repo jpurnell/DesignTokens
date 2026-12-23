@@ -136,7 +136,7 @@ folder, or drag it onto NetNewsWire, to install it. The committed set has Swiss'
   them. The theme's face comes first, then its fallbacks; no font is bundled.
 - Rules: the theme's title rule, above or below the title in its own weight and colour (Economist's red 1 px rule above, Swiss's 3 px ink
   rule above); hairlines between header, body and footer.
-- Creator: `NetNewsWireCreator.standard` names the creator by web address (`justinpurnell.com`); pass another to
+- Creator: `NetNewsWireCreator.standard` names the owner as creator, with a 2026 copyright; pass another to
   `NetNewsWireEmitter.emit(_:creator:)` for a bundle under a person's name. The package itself names no person.
 - Not written: surfaces, patterns, window chrome and icons. An article reader has type, colour and rules.
 

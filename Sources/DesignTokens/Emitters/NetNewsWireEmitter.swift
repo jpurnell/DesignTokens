@@ -37,9 +37,9 @@ public struct NetNewsWireCreator: Sendable, Hashable {
         self.copyright = copyright
     }
 
-    /// The committed bundles' creator: `justinpurnell.com`, its home page, and a 2026 copyright under the same name.
-    public static let standard = NetNewsWireCreator(name: "justinpurnell.com", homePage: "https://justinpurnell.com",
-                                                    copyright: "Copyright © 2026 justinpurnell.com")
+    /// The committed bundles' creator: the owner by name, their home page, and a 2026 copyright.
+    public static let standard = NetNewsWireCreator(name: "Justin Purnell", homePage: "https://justinpurnell.com",
+                                                    copyright: "Copyright © 2026 Justin Purnell")
 }
 
 /// Emits one ``Theme`` as a NetNewsWire article theme: a folder `<name>.nnwtheme/` holding `Info.plist`, `stylesheet.css`,
