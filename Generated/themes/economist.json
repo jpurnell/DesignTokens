@@ -501,10 +501,14 @@
       "display" : {
         "family" : {
           "fallback" : {
-            "kind" : "sans"
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Econ Sans Cnd"
           },
           "kind" : "named",
-          "name" : "Econ Sans Cnd"
+          "name" : "Econ Sans"
         },
         "italic" : false,
         "lineHeight" : 0.86,
@@ -516,10 +520,14 @@
       "heading" : {
         "family" : {
           "fallback" : {
-            "kind" : "sans"
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Econ Sans Cnd"
           },
           "kind" : "named",
-          "name" : "Econ Sans Cnd"
+          "name" : "Econ Sans"
         },
         "italic" : false,
         "lineHeight" : 1.2,
@@ -636,10 +644,14 @@
       "uiTitle" : {
         "family" : {
           "fallback" : {
-            "kind" : "sans"
+            "fallback" : {
+              "kind" : "sans"
+            },
+            "kind" : "named",
+            "name" : "Econ Sans Cnd"
           },
           "kind" : "named",
-          "name" : "Econ Sans Cnd"
+          "name" : "Econ Sans"
         },
         "italic" : false,
         "lineHeight" : 1.12,

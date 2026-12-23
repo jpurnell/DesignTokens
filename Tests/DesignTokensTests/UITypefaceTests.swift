@@ -31,10 +31,19 @@ struct UITypefaceTests {
         }
     }
 
-    @Test("Economist's six UI roles are its own condensed face, with the system sans behind it")
+    @Test("Economist's UI headlines are Econ Sans, then its condensed face; its text and labels, and every chart role, are condensed")
     func economist() {
-        let face = FontFamilyRef.named("Econ Sans Cnd", fallback: .sans)
-        for (role, family) in uiRoles(Theme.economist.structure.type) { #expect(family == face, "\(role)") }
+        let type = Theme.economist.structure.type
+        let condensed = FontFamilyRef.named("Econ Sans Cnd", fallback: .sans)
+        let headline = FontFamilyRef.named("Econ Sans", fallback: condensed)
+        #expect(type.uiTitle.family == headline)
+        #expect(type.heading.family == headline)
+        #expect(type.display.family == headline)
+        #expect(type.body.family == condensed)
+        #expect(type.label.family == condensed)
+        #expect(type.caption.family == condensed)
+        #expect(type.title.family == condensed, "the chart headline stays condensed")
+        for family in chartRoles(type) { #expect(family == condensed) }
     }
 
     @Test("FT's headings are the real headline face then the system serif, and its text the real text face then the system sans")
@@ -62,7 +71,7 @@ struct UITypefaceTests {
     func emittedCSS() throws {
         let economist = try ThemeCSSEmitter.emit(.economist)
         #expect(economist.contains(#"--type-body-family: "Econ Sans Cnd", "#))
-        #expect(economist.contains(#"--type-display-family: "Econ Sans Cnd", "#))
+        #expect(economist.contains(#"--type-display-family: "Econ Sans", "Econ Sans Cnd", -apple-system"#))
         let ft = try ThemeCSSEmitter.emit(.ft)
         #expect(ft.contains(#"--type-display-family: "Financier Display", ui-serif, "New York""#))
         #expect(ft.contains(#"--type-body-family: "Metric", -apple-system"#))

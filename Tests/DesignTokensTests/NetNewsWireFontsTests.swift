@@ -22,10 +22,21 @@ struct NetNewsWireFontsTests {
         #expect(NetNewsWireEmitter.alsoInstalledAs == ["Financier Display": ["Financier Display VF"]])
     }
 
+    @Test("Dismal Scientist's title and headings are the theme's Econ Sans, then Econ Sans Cnd; body and labels stay Econ Sans Cnd")
+    func economistHeadlines() throws {
+        let css = try stylesheet(.economist)
+        let headline = "\"Econ Sans\", \"Econ Sans Cnd\", \(FontStack.sans)"
+        let condensed = "\"Econ Sans Cnd\", \(FontStack.sans)"
+        #expect(css.contains("  --title-font: \(headline);"))
+        #expect(css.contains("  --heading-font: \(headline);"))
+        #expect(css.contains("  --body-font: \(condensed);"))
+        #expect(css.contains("  --label-font: \(condensed);"))
+    }
+
     @Test("the faces a bundle names, each once, in the order the stacks name them")
     func namedFaces() {
         #expect(NetNewsWireEmitter.namedFaces(.ft) == ["Metric", "Financier Display", "Financier Display VF"])
-        #expect(NetNewsWireEmitter.namedFaces(.economist) == ["Econ Sans Cnd"])
+        #expect(NetNewsWireEmitter.namedFaces(.economist) == ["Econ Sans Cnd", "Econ Sans"])
     }
 
     @Test("with no embedding the stylesheet is the committed one, and declares no @font-face")

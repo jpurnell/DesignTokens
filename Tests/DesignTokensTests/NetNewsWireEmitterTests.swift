@@ -301,8 +301,10 @@ struct NetNewsWireEmitterTests {
     func fonts() throws {
         let css = try file("stylesheet.css", of: .economist)
         #expect(css.contains("--body-font: \"Econ Sans Cnd\", \(FontStack.sans);"))
-        #expect(css.contains("--title-font: \"Econ Sans Cnd\", \(FontStack.sans);"))
-        #expect(css.contains("--heading-font: \"Econ Sans Cnd\", \(FontStack.sans);"))
+        // Economist's title and headings are its UI headline face, Econ Sans, with the condensed face behind it
+        let headline = "\"Econ Sans\", \"Econ Sans Cnd\", \(FontStack.sans)"
+        #expect(css.contains("--title-font: \(headline);"))
+        #expect(css.contains("--heading-font: \(headline);"))
         #expect(css.contains("--code-font: \(FontStack.mono);"))
         let system7 = try file("stylesheet.css", of: .system7)
         #expect(system7.contains("--body-font: \"Chicago\", \"Geneva\", \(FontStack.sans);"))

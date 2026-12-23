@@ -23,6 +23,11 @@ public extension Theme {
     /// system sans behind it, as the nine chart roles are. Until 1.1.0 only the chart roles had it, so a page or a control (`components.css`,
     /// the SwiftUI controls read the UI roles) showed the system sans even where the face was installed. The face is named, not shipped.
     ///
+    /// **UI headlines are Econ Sans (2026-12-23).** `heading`, `uiTitle` and `display` are the full-width `Econ Sans`, with the condensed
+    /// face and then the system sans behind it. The condensed face is for the tight spaces of a chart, its headline included: set as
+    /// a page's bold headings it read thick, and on the owner's Mac it is installed in Regular only, so every bold was synthesized.
+    /// Econ Sans is installed there in Light, Regular, Medium and Bold.
+    ///
     /// `link`, `warning` and `onAccent` are authored. `warning` is the yellow series (#EBB434) in light only: in dark it is #F0C04A, while the dark yellow series is #865D00, so the two differ there.
     static var economist: Theme {
         typealias B = ThemeBuilders
@@ -32,8 +37,12 @@ public extension Theme {
             axisTitle: B.text(face, 11, B.medium), axisLabel: B.text(face, 11, B.regular),
             seriesLabel: B.text(face, 12, B.semibold), annotation: B.text(face, 11, B.regular),
             source: B.text(face, 10, B.regular), note: B.text(face, 10, B.regular), tag: B.text(face, 11, B.bold))
-        for keyPath in [\TypeRoles.label, \.caption, \.body, \.heading, \.uiTitle, \.display] as [WritableKeyPath<TypeRoles, TextSpec>] {
+        for keyPath in [\TypeRoles.label, \.caption, \.body] as [WritableKeyPath<TypeRoles, TextSpec>] {
             type[keyPath: keyPath].family = face
+        }
+        let headline = FontFamilyRef.named("Econ Sans", fallback: face)
+        for keyPath in [\TypeRoles.heading, \.uiTitle, \.display] as [WritableKeyPath<TypeRoles, TextSpec>] {
+            type[keyPath: keyPath].family = headline
         }
         let structure = Structure(
             rules: B.rules(title: TitleRule(weight: 1, position: .aboveTitle, colour: .negative, inset: 0),
