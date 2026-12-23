@@ -79,6 +79,28 @@ struct NetNewsWireFontsTests {
         #expect(!css.contains("Not installed there"))
     }
 
+    @Test("each stack embeds its first installed face only; a face no stack reaches is neither embedded nor missing")
+    func firstInstalledPerStack() throws {
+        let installed: Set<String> = ["Econ Sans Cnd", "Equity A", "Equity B"]
+        let lookup: (String) throws -> [EmbeddedFont] = { family in
+            installed.contains(family) ? [EmbeddedFont(family: family, weight: 400, italic: false, format: .truetype, data: Data([1]))] : []
+        }
+        let stacks = [["Econ Sans Cnd"], ["Economist Serif", "Economist Serif VF", "Equity A", "Equity B"], ["Econ Sans Cnd"]]
+        let embedding = try FontEmbedding.firstInstalled(in: stacks, lookup: lookup)
+        #expect(embedding.fonts.map(\.family) == ["Econ Sans Cnd", "Equity A"])
+        #expect(embedding.missing == ["Economist Serif", "Economist Serif VF"])
+        // a stack with nothing installed lists every face as missing
+        let none = try FontEmbedding.firstInstalled(in: [["Metric"]], lookup: lookup)
+        #expect(none.fonts.isEmpty)
+        #expect(none.missing == ["Metric"])
+    }
+
+    @Test("a bundle's stacks: body, title, heading, label, code, each its named faces in order")
+    func faceStacks() {
+        let serif = ["Economist Serif", "Economist Serif VF", "Equity A", "Equity B"]
+        #expect(NetNewsWireEmitter.faceStacks(.economist) == [["Econ Sans Cnd"], serif, serif, ["Econ Sans Cnd"]])
+    }
+
     @Test("--embed-installed-fonts needs --format netnewswire")
     func embedNeedsNetNewsWire() {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("nnw-\(UUID().uuidString)")

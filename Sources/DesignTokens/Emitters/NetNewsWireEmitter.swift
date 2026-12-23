@@ -86,13 +86,19 @@ public enum NetNewsWireEmitter {
     /// The named faces a theme's stylesheet asks for, with their ``alsoInstalledAs`` names, each once, in the order the stacks name
     /// them: body, title, heading, label, code. The system stacks are not included.
     public static func namedFaces(_ theme: Theme) -> [String] {
-        let type = theme.structure.type
-        let refs = [type.body.family, type.uiTitle.family, type.heading.family, type.label.family] + [theme.structure.monospace?.family].compactMap { $0 }
         var faces: [String] = []
-        for ref in refs {
-            for name in names(in: ref) where !faces.contains(name) { faces.append(name) }
+        for stack in faceStacks(theme) {
+            for name in stack where !faces.contains(name) { faces.append(name) }
         }
         return faces
+    }
+
+    /// The named faces of each stack the stylesheet writes (body, title, heading, label, code), in order, with their
+    /// ``alsoInstalledAs`` names; a stack of system faces only is left out.
+    public static func faceStacks(_ theme: Theme) -> [[String]] {
+        let type = theme.structure.type
+        let refs = [type.body.family, type.uiTitle.family, type.heading.family, type.label.family] + [theme.structure.monospace?.family].compactMap { $0 }
+        return refs.map(names(in:)).filter { !$0.isEmpty }
     }
 
     /// The named faces of one reference, outermost first, each followed by its ``alsoInstalledAs`` names.

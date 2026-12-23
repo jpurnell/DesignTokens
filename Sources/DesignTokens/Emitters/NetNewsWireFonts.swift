@@ -80,6 +80,34 @@ public struct FontEmbedding: Sendable, Hashable {
         self.fonts = fonts
         self.missing = missing
     }
+
+    /// The embedding for a set of font stacks: each stack's first face the lookup finds, every file of it, once. The faces before it
+    /// are missing; the faces after it are never reached (the browser stops at the first it has), so they are neither embedded nor
+    /// missing.
+    ///
+    /// - Parameters:
+    ///   - stacks: Each stack's named faces, in order (``NetNewsWireEmitter/faceStacks(_:)``).
+    ///   - lookup: A face's installed files; empty when it is not installed.
+    /// - Throws: What `lookup` throws.
+    public static func firstInstalled(in stacks: [[String]], lookup: (String) throws -> [EmbeddedFont]) rethrows -> FontEmbedding {
+        var fonts: [EmbeddedFont] = []
+        var missing: [String] = []
+        var embedded: Set<String> = []
+        for stack in stacks {
+            for family in stack {
+                if embedded.contains(family) { break }
+                let found = try lookup(family)
+                if found.isEmpty {
+                    if !missing.contains(family) { missing.append(family) }
+                    continue
+                }
+                fonts += found
+                embedded.insert(family)
+                break
+            }
+        }
+        return FontEmbedding(fonts: fonts, missing: missing)
+    }
 }
 
 #if canImport(CoreText)
@@ -145,18 +173,12 @@ public enum InstalledFonts {
         return best.css
     }
 
-    /// The embedding for a theme's NetNewsWire bundle: every installed face of each face it names
-    /// (``NetNewsWireEmitter/namedFaces(_:)``), and the names that are not installed.
+    /// The embedding for a theme's NetNewsWire bundle: the first installed face of each of its stacks
+    /// (``FontEmbedding/firstInstalled(in:lookup:)``), and the names before it that are not installed.
     ///
     /// - Throws: A file error when an installed face's file cannot be read.
     public static func embedding(for theme: Theme) throws -> FontEmbedding {
-        var fonts: [EmbeddedFont] = []
-        var missing: [String] = []
-        for family in NetNewsWireEmitter.namedFaces(theme) {
-            let found = try faces(family: family)
-            if found.isEmpty { missing.append(family) } else { fonts += found }
-        }
-        return FontEmbedding(fonts: fonts, missing: missing)
+        try FontEmbedding.firstInstalled(in: NetNewsWireEmitter.faceStacks(theme), lookup: faces(family:))
     }
 }
 #endif
