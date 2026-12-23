@@ -12,8 +12,8 @@
   --code-surface: #F2E5DA;
   --measure: 42rem;
   --body-font: "Metric", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --title-font: "Financier Display", ui-serif, "New York", "Iowan Old Style", Georgia, serif;
-  --heading-font: "Financier Display", ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  --title-font: "Financier Display", "Financier Display VF", ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  --heading-font: "Financier Display", "Financier Display VF", ui-serif, "New York", "Iowan Old Style", Georgia, serif;
   --label-font: "Metric", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --code-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }

@@ -126,7 +126,17 @@ writes `Generated/tokens.css` and `Generated/tokens.json` (the default look), `G
 folder, or drag it onto NetNewsWire, to install it. The committed set has Swiss, FT as "Pink Sheet", Economist as "Dismal Scientist", and Legacy Accessible, under
 `Generated/themes/<id>.netnewswire/`. The two papers carry reader names (`NetNewsWireEmitter.readerNames`) so a reader's theme list names
 neither; their identifiers are still the ids'. Fonts are named, not embedded: a face shows where it is installed and falls back where it
-is not. `swift run design-tokens emit --theme <id> --format netnewswire <directory>` writes any other theme's.
+is not. A face installed under another name is named both ways (`NetNewsWireEmitter.alsoInstalledAs`): Pink Sheet asks for "Financier
+Display", then "Financier Display VF". `swift run design-tokens emit --theme <id> --format netnewswire <directory>` writes any other theme's.
+
+For your own devices, `--embed-installed-fonts` (with `--format netnewswire`) writes each named face this Mac has installed into the
+stylesheet as an `@font-face` with a base64 `data:` source, since NetNewsWire loads nothing from a theme folder. Then an iPhone or iPad without
+the fonts still shows them. The faces are licensed, so the generator refuses any directory inside the working directory (`Generated` included).
+The stylesheet's header lists what it embedded, says which faces were not installed, and notes that the bundle is not for distribution:
+
+```bash
+swift run design-tokens emit --theme ft --format netnewswire --embed-installed-fonts ~/NetNewsWire-local
+```
 
 - The identifier is `com.jpEnterprises.<id>`, from the id alone, so renaming a theme does not make NetNewsWire see a new one. `Version`
   is the release as one integer (`major * 10000 + minor * 100 + patch`: 1.3.0 is 10300), so it rises with every release.

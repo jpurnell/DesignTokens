@@ -21,7 +21,7 @@ public enum NetNewsWireEmitError: Error, Sendable, Equatable, CustomStringConver
 /// Who a NetNewsWire bundle names as its creator: `CreatorName`, `CreatorHomePage` and `NSHumanReadableCopyright` in `Info.plist`.
 ///
 /// The package names no person: the committed default names the creator by web address (``NetNewsWireCreator/standard``). A bundle
-/// made for distribution under a person's name passes its own value to ``NetNewsWireEmitter/emit(_:creator:)``.
+/// made for distribution under a person's name passes its own value to ``NetNewsWireEmitter/emit(_:creator:embedding:)``.
 public struct NetNewsWireCreator: Sendable, Hashable {
     /// `CreatorName`.
     public let name: String
@@ -67,13 +67,48 @@ public enum NetNewsWireEmitter {
     /// The reverse-DNS prefix of every bundle's `ThemeIdentifier`.
     public static let identifierPrefix = "com.jpEnterprises."
 
-    /// The file names in a bundle, in the order ``emit(_:creator:)`` returns them.
+    /// The file names in a bundle, in the order ``emit(_:creator:embedding:)`` returns them.
     public static let fileNames = ["Info.plist", "stylesheet.css", "template.html", "template7.3.html"]
 
     /// The names a theme takes in NetNewsWire when it is not its own, by theme id. FT is "Pink Sheet" and Economist is
     /// "Dismal Scientist" (the owner's choice, 2026-12-23), so a reader's theme list names neither paper. The identifier is
     /// still the id's, so renaming here never orphans an installed theme.
     public static let readerNames: [String: String] = ["ft": "Pink Sheet", "economist": "Dismal Scientist"]
+
+    /// Other names a named face is installed under, written straight after it in every stack. Financier Display is installed on the
+    /// owner's Mac as "Financier Display VF" (2026-12-23), so Pink Sheet names both before the serif fallback.
+    public static let alsoInstalledAs: [String: [String]] = ["Financier Display": ["Financier Display VF"]]
+
+    /// The named faces a theme's stylesheet asks for, with their ``alsoInstalledAs`` names, each once, in the order the stacks name
+    /// them: body, title, heading, label, code. The system stacks are not included.
+    public static func namedFaces(_ theme: Theme) -> [String] {
+        let type = theme.structure.type
+        let refs = [type.body.family, type.uiTitle.family, type.heading.family, type.label.family] + [theme.structure.monospace?.family].compactMap { $0 }
+        var faces: [String] = []
+        for ref in refs {
+            for name in names(in: ref) where !faces.contains(name) { faces.append(name) }
+        }
+        return faces
+    }
+
+    /// The named faces of one reference, outermost first, each followed by its ``alsoInstalledAs`` names.
+    private static func names(in ref: FontFamilyRef) -> [String] {
+        var out: [String] = []
+        var current = ref
+        while case .named(let name, let fallback) = current {
+            out += [name] + (alsoInstalledAs[name] ?? [])
+            current = fallback
+        }
+        return out
+    }
+
+    /// A reference as a CSS font stack: its named faces (with ``alsoInstalledAs``), quoted, then the system stack it ends in.
+    private static func fontStack(_ ref: FontFamilyRef) -> String {
+        var current = ref
+        while case .named(_, let fallback) = current { current = fallback }
+        let named = names(in: ref).map { "\"\(ThemeIdentity.cssString($0))\"" }
+        return (named + [ThemeCSSEmitter.family(current)]).joined(separator: ", ")
+    }
 
     /// The bundle's name: the theme's reader name (``readerNames``) or its own, with control characters, `/` and `:` (which a file
     /// name cannot hold) replaced, or the id when nothing is left. It is both the folder stem and the plist's `Name`, which NetNewsWire
@@ -102,14 +137,17 @@ public enum NetNewsWireEmitter {
     /// - Parameters:
     ///   - theme: The theme to write.
     ///   - creator: Who the bundle names as its creator; ``NetNewsWireCreator/standard`` by default.
+    ///   - embedding: Fonts to embed as `@font-face` rules, for one machine's own bundle; `nil`, the default and the committed form,
+    ///     embeds nothing.
     /// - Throws: ``ThemeEmitError/invalidID(_:)`` for an id that is not a slug, ``NetNewsWireEmitError/unversionedRelease(_:)`` if
     ///   ``DesignTokens/version`` has no bundle version, or an encoding error from the content hash.
-    public static func emit(_ theme: Theme, creator: NetNewsWireCreator = .standard) throws -> [GeneratedFile] {
+    public static func emit(_ theme: Theme, creator: NetNewsWireCreator = .standard,
+                            embedding: FontEmbedding? = nil) throws -> [GeneratedFile] {
         try ThemeIdentity.requireValidID(of: theme)
         let folder = bundleName(theme) + ".nnwtheme/"
         return [
             GeneratedFile(path: folder + "Info.plist", contents: try infoPlist(theme, creator: creator)),
-            GeneratedFile(path: folder + "stylesheet.css", contents: try stylesheet(theme)),
+            GeneratedFile(path: folder + "stylesheet.css", contents: try stylesheet(theme, embedding: embedding)),
             GeneratedFile(path: folder + "template.html", contents: try template(theme, media: false)),
             GeneratedFile(path: folder + "template7.3.html", contents: try template(theme, media: true)),
         ]
@@ -220,7 +258,30 @@ public enum NetNewsWireEmitter {
         ]
     }
 
-    private static func stylesheet(_ theme: Theme) throws -> String {
+    /// The note on what was embedded, then one `@font-face` per embedded file.
+    private static func fontFaces(_ embedding: FontEmbedding) -> [String] {
+        let found = embedding.fonts.map { "\($0.family) \($0.weight) \($0.italic ? "italic" : "normal")" }
+        var note = "Embedded from the machine that built it: \(found.isEmpty ? "nothing" : found.joined(separator: ", "))."
+        if !embedding.missing.isEmpty { note += " Not installed there: \(embedding.missing.joined(separator: ", "))." }
+        note += " The faces are licensed to that machine's owner: this bundle is not for distribution."
+        // NetNewsWire substitutes [[macro]] inside comments too, so no bracket from a family name reaches the comment
+        let text = ThemeIdentity.cssCommentText(note).replacingAll("[", with: "(").replacingAll("]", with: ")")
+        var lines = ["/* \(text) */"]
+        for font in embedding.fonts {
+            lines += [
+                "",
+                "@font-face {",
+                "  font-family: \"\(ThemeIdentity.cssString(font.family))\";",
+                "  font-style: \(font.italic ? "italic" : "normal");",
+                "  font-weight: \(font.weight);",
+                "  src: url(\"data:\(font.format.mediaType);base64,\(font.data.base64EncodedString())\") format(\"\(font.format.rawValue)\");",
+                "}",
+            ]
+        }
+        return lines
+    }
+
+    private static func stylesheet(_ theme: Theme, embedding: FontEmbedding?) throws -> String {
         let hash = try ThemeCodec.fingerprint(of: theme)
         let name = ThemeIdentity.cssCommentText(theme.name).replacingAll("[", with: "(").replacingAll("]", with: ")")
         let structure = theme.structure
@@ -233,6 +294,9 @@ public enum NetNewsWireEmitter {
         var lines = [
             "/* Generated by design-tokens. Do not edit. NetNewsWire theme: \(theme.id) (\(name)) | DesignTokens \(DesignTokens.version) | hash fnv1a64:\(hash) */",
             "/* An article reader has type, colour and rules: surfaces, patterns, window chrome and icons are not written. Fonts are the theme's own faces, then fallbacks; none is bundled. */",
+        ]
+        if let embedding { lines += fontFaces(embedding) }
+        lines += [
             "",
             ":root {",
             "  color-scheme: \(colourScheme(theme.appearances));",
@@ -241,11 +305,11 @@ public enum NetNewsWireEmitter {
         lines += firstColours.map { "  \($0.0): \($0.1);" }
         lines += [
             "  --measure: 42rem;",
-            "  --body-font: \(ThemeCSSEmitter.family(type.body.family));",
-            "  --title-font: \(ThemeCSSEmitter.family(type.uiTitle.family));",
-            "  --heading-font: \(ThemeCSSEmitter.family(type.heading.family));",
-            "  --label-font: \(ThemeCSSEmitter.family(type.label.family));",
-            "  --code-font: \(structure.monospace.map { ThemeCSSEmitter.family($0.family) } ?? FontStack.mono);",
+            "  --body-font: \(fontStack(type.body.family));",
+            "  --title-font: \(fontStack(type.uiTitle.family));",
+            "  --heading-font: \(fontStack(type.heading.family));",
+            "  --label-font: \(fontStack(type.label.family));",
+            "  --code-font: \(structure.monospace.map { fontStack($0.family) } ?? FontStack.mono);",
             "}",
         ]
 

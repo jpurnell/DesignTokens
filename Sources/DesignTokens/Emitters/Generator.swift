@@ -57,6 +57,13 @@ public enum GeneratorError: Error, Sendable, Equatable {
     case missingValue(String)
     /// `--scope` without `--theme`: it would rewrite every theme's CSS, which is never what is wanted.
     case scopeNeedsTheme
+    /// `--embed-installed-fonts` without `--format netnewswire`: only a NetNewsWire bundle embeds fonts.
+    case embedNeedsNetNewsWire
+    /// `--embed-installed-fonts` with an output directory inside the working directory (carried, absolute). Embedded faces are
+    /// licensed to the machine's owner, so they are written outside the repository, never into `Generated`.
+    case embedInsideWorkingDirectory(String)
+    /// `--embed-installed-fonts` where installed fonts cannot be read (no CoreText).
+    case embedUnavailable
 }
 
 /// The generator behind `design-tokens`: plans the files, writes them, and answers `list`.
@@ -86,9 +93,11 @@ public enum Generator {
     ///   - formats: The kinds of file to keep, or `nil` for all of them.
     ///   - scope: The selector the themes' CSS custom properties are written under, or `nil` for each theme's `[data-theme-name]` attribute.
     ///   - netNewsWire: The ids of the themes that get a NetNewsWire bundle, or `nil` for ``netNewsWireThemeIDs``.
+    ///   - embedding: The fonts each NetNewsWire bundle embeds, by theme, or `nil` (the committed form) to embed nothing.
     public static func files(for themes: [Theme] = Theme.all, includeDefaults: Bool = true,
                              formats: Set<GeneratedFormat>? = nil, scope: String? = nil,
-                             netNewsWire: Set<String>? = nil) throws -> [GeneratedFile] {
+                             netNewsWire: Set<String>? = nil,
+                             embedding: (@Sendable (Theme) throws -> FontEmbedding)? = nil) throws -> [GeneratedFile] {
         var files: [(GeneratedFormat, GeneratedFile)] = []
         if includeDefaults {
             files.append((.css, GeneratedFile(path: "tokens.css", contents: CSSEmitter.emit())))
@@ -126,7 +135,7 @@ public enum Generator {
                 files.append((.icons, GeneratedFile(path: "themes/\(theme.id).icons/\(icon.name).svg", contents: IconEmitter.emit(icon))))
             }
             if (netNewsWire ?? netNewsWireThemeIDs).contains(theme.id) {
-                for file in try NetNewsWireEmitter.emit(theme) {
+                for file in try NetNewsWireEmitter.emit(theme, embedding: try embedding?(theme)) {
                     files.append((.netnewswire, GeneratedFile(path: "themes/\(theme.id).netnewswire/\(file.path)", contents: file.contents)))
                 }
             }
@@ -143,6 +152,10 @@ public enum Generator {
     ///
     /// `--theme <id> --format netnewswire` writes that theme's NetNewsWire bundle even when it is not in ``netNewsWireThemeIDs``; without
     /// `--format netnewswire` a theme gets a bundle only if it is in that set.
+    ///
+    /// `--embed-installed-fonts` (with `--format netnewswire`) embeds this machine's installed copies of the faces each bundle names
+    /// (``InstalledFonts/embedding(for:)``), for the owner's own devices. The directory must be outside the working directory, so
+    /// licensed faces never reach the repository.
     ///
     /// `--components` keeps `components.css` (alone, or with the kinds `--format` names); `--all`, the default, includes it.
     ///
@@ -162,6 +175,7 @@ public enum Generator {
         var directory: String?
         var formats: Set<GeneratedFormat>?
         var scope: String?
+        var embed = false
         var index = 0
         while index < arguments.count {
             let argument = arguments[index]
@@ -176,6 +190,8 @@ public enum Generator {
                 guard index + 1 < arguments.count else { throw GeneratorError.missingValue("--scope") }
                 index += 1
                 scope = arguments[index]
+            case "--embed-installed-fonts":
+                embed = true
             case "--components":
                 formats = (formats ?? []).union([.components])
             case "--format":
@@ -195,20 +211,37 @@ public enum Generator {
             index += 1
         }
         if scope != nil, themeID == nil { throw GeneratorError.scopeNeedsTheme }
+        let base = URL(fileURLWithPath: directory ?? defaultDirectory, isDirectory: true)
+        let embedding = embed ? try embeddingReader(formats: formats, base: base) : nil
         let files: [GeneratedFile]
         if let themeID {
             guard let theme = Theme.named(themeID) else { throw GeneratorError.unknownTheme(themeID) }
             let bundles = formats?.contains(.netnewswire) == true ? [themeID] : netNewsWireThemeIDs
-            files = try Self.files(for: [theme], includeDefaults: false, formats: formats, scope: scope, netNewsWire: bundles)
+            files = try Self.files(for: [theme], includeDefaults: false, formats: formats, scope: scope, netNewsWire: bundles,
+                                   embedding: embedding)
         } else {
-            files = try Self.files(formats: formats)
+            files = try Self.files(formats: formats, embedding: embedding)
         }
-        let base = URL(fileURLWithPath: directory ?? defaultDirectory, isDirectory: true)
         for file in files {
             let url = base.appendingPathComponent(file.path)
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             try file.contents.write(to: url, atomically: true, encoding: .utf8)
         }
         return files.map(\.path)
+    }
+
+    /// What `--embed-installed-fonts` reads fonts with, once the request is allowed: NetNewsWire only, and outside the working directory.
+    private static func embeddingReader(formats: Set<GeneratedFormat>?, base: URL) throws -> @Sendable (Theme) throws -> FontEmbedding {
+        guard formats?.contains(.netnewswire) == true else { throw GeneratorError.embedNeedsNetNewsWire }
+        let output = base.standardizedFileURL.path
+        let working = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true).standardizedFileURL.path
+        guard output != working, !output.hasPrefix(working.hasSuffix("/") ? working : working + "/") else {
+            throw GeneratorError.embedInsideWorkingDirectory(output)
+        }
+        #if canImport(CoreText)
+        return { try InstalledFonts.embedding(for: $0) }
+        #else
+        throw GeneratorError.embedUnavailable
+        #endif
     }
 }
