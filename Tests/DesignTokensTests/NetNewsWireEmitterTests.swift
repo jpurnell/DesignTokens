@@ -60,14 +60,14 @@ struct NetNewsWireEmitterTests {
         let dict = try plist(.swiss)
         #expect(Set(dict.keys) == ["ThemeIdentifier", "Name", "CreatorHomePage", "CreatorName", "Version",
                                    "CFBundleShortVersionString", "NSHumanReadableCopyright"])
-        #expect(dict["ThemeIdentifier"] as? String == "com.justinpurnell.swiss")
+        #expect(dict["ThemeIdentifier"] as? String == "com.jpEnterprises.swiss")
         #expect(dict["Name"] as? String == "Swiss")
         #expect(dict["CreatorHomePage"] as? String == "https://justinpurnell.com")
         #expect(dict["CreatorName"] as? String == "justinpurnell.com")
         #expect(dict["Version"] as? Int == (try Self.expectedVersion(DesignTokens.version)))
         #expect(dict["CFBundleShortVersionString"] as? String == DesignTokens.version)
         #expect(dict["NSHumanReadableCopyright"] as? String == "Copyright © 2026 justinpurnell.com")
-        #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.justinpurnell.economist")
+        #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.jpEnterprises.economist")
     }
 
     @Test("the bundle version is the closed form of the release: 1.3.0 is 10300, 2.10.4 is 21004; a non-release string has none")
@@ -129,7 +129,7 @@ struct NetNewsWireEmitterTests {
         #expect(dict["CreatorName"] as? String == "A & B")
         #expect(dict["CreatorHomePage"] as? String == "https://example.org/a?b=1&c=2")
         #expect(dict["NSHumanReadableCopyright"] as? String == "© <2026> A & B")
-        #expect(dict["ThemeIdentifier"] as? String == "com.justinpurnell.swiss")
+        #expect(dict["ThemeIdentifier"] as? String == "com.jpEnterprises.swiss")
     }
 
     @Test("a theme whose id is not a slug is refused, not escaped")

@@ -61,11 +61,11 @@ public struct NetNewsWireCreator: Sendable, Hashable {
 ///   between the header, the body and the footer.
 /// - Corners: the control radius on code and preformatted blocks.
 ///
-/// The `ThemeIdentifier` is `com.justinpurnell.<id>`, from the id alone, so it never changes when the name does. `Version` is the
+/// The `ThemeIdentifier` is `com.jpEnterprises.<id>`, from the id alone, so it never changes when the name does. `Version` is the
 /// package release as one integer (``bundleVersion(for:)``), so it rises with every release.
 public enum NetNewsWireEmitter {
     /// The reverse-DNS prefix of every bundle's `ThemeIdentifier`.
-    public static let identifierPrefix = "com.justinpurnell."
+    public static let identifierPrefix = "com.jpEnterprises."
 
     /// The file names in a bundle, in the order ``emit(_:creator:)`` returns them.
     public static let fileNames = ["Info.plist", "stylesheet.css", "template.html", "template7.3.html"]

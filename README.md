@@ -126,7 +126,7 @@ writes `Generated/tokens.css` and `Generated/tokens.json` (the default look), `G
 folder, or drag it onto NetNewsWire, to install it. The committed set has Swiss's (`Generated/themes/swiss.netnewswire/Swiss.nnwtheme/`);
 `swift run design-tokens emit --theme <id> --format netnewswire <directory>` writes any other theme's.
 
-- The identifier is `com.justinpurnell.<id>`, from the id alone, so renaming a theme does not make NetNewsWire see a new one. `Version`
+- The identifier is `com.jpEnterprises.<id>`, from the id alone, so renaming a theme does not make NetNewsWire see a new one. `Version`
   is the release as one integer (`major * 10000 + minor * 100 + patch`: 1.3.0 is 10300), so it rises with every release.
 - Colour: background, ink, secondary ink, link, accent (the blockquote bar), rule and surface (code), from the theme's first appearance,
   with its dark appearance under `prefers-color-scheme: dark` where it has one (a light-only theme gets no invented dark colours) and its
