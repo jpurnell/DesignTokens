@@ -22,21 +22,21 @@ struct NetNewsWireFontsTests {
         #expect(NetNewsWireEmitter.alsoInstalledAs == ["Financier Display": ["Financier Display VF"], "Economist Serif": ["Economist Serif VF"]])
     }
 
-    @Test("Dismal Scientist's title and headings are Economist Serif (and its VF name), Equity A, Equity B, then the serif; body and labels stay Econ Sans Cnd")
+    @Test("Dismal Scientist's title and headings are Economist Serif (and its VF name), Equity A, Equity B, then the serif, and so is body text; labels stay Econ Sans Cnd")
     func economistHeadlines() throws {
         let css = try stylesheet(.economist)
         let headline = "\"Economist Serif\", \"Economist Serif VF\", \"Equity A\", \"Equity B\", \(FontStack.serifNewYork)"
         let condensed = "\"Econ Sans Cnd\", \(FontStack.sans)"
         #expect(css.contains("  --title-font: \(headline);"))
         #expect(css.contains("  --heading-font: \(headline);"))
-        #expect(css.contains("  --body-font: \(condensed);"))
+        #expect(css.contains("  --body-font: \(headline);"))
         #expect(css.contains("  --label-font: \(condensed);"))
     }
 
     @Test("the faces a bundle names, each once, in the order the stacks name them")
     func namedFaces() {
         #expect(NetNewsWireEmitter.namedFaces(.ft) == ["Metric", "Financier Display", "Financier Display VF"])
-        #expect(NetNewsWireEmitter.namedFaces(.economist) == ["Econ Sans Cnd", "Economist Serif", "Economist Serif VF", "Equity A", "Equity B"])
+        #expect(NetNewsWireEmitter.namedFaces(.economist) == ["Economist Serif", "Economist Serif VF", "Equity A", "Equity B", "Econ Sans Cnd"])
     }
 
     @Test("with no embedding the stylesheet is the committed one, and declares no @font-face")
@@ -98,7 +98,7 @@ struct NetNewsWireFontsTests {
     @Test("a bundle's stacks: body, title, heading, label, code, each its named faces in order")
     func faceStacks() {
         let serif = ["Economist Serif", "Economist Serif VF", "Equity A", "Equity B"]
-        #expect(NetNewsWireEmitter.faceStacks(.economist) == [["Econ Sans Cnd"], serif, serif, ["Econ Sans Cnd"]])
+        #expect(NetNewsWireEmitter.faceStacks(.economist) == [serif, serif, serif, ["Econ Sans Cnd"]])
     }
 
     @Test("--embed-installed-fonts needs --format netnewswire")

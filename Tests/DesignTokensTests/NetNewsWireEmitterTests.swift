@@ -300,7 +300,7 @@ struct NetNewsWireEmitterTests {
     @Test("fonts: body text from the body role, the title from the title role, headings from the heading role, code from the monospace role")
     func fonts() throws {
         let css = try file("stylesheet.css", of: .economist)
-        #expect(css.contains("--body-font: \"Econ Sans Cnd\", \(FontStack.sans);"))
+        #expect(css.contains("--body-font: \"Economist Serif\", \"Economist Serif VF\", \"Equity A\", \"Equity B\", \(FontStack.serifNewYork);"))
         // Economist's title and headings are its UI headline face, Economist Serif, with Equity and the system serif behind it
         let headline = "\"Economist Serif\", \"Economist Serif VF\", \"Equity A\", \"Equity B\", \(FontStack.serifNewYork)"
         #expect(css.contains("--title-font: \(headline);"))

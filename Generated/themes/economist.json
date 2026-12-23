@@ -471,10 +471,18 @@
       "body" : {
         "family" : {
           "fallback" : {
-            "kind" : "sans"
+            "fallback" : {
+              "fallback" : {
+                "kind" : "serifNewYork"
+              },
+              "kind" : "named",
+              "name" : "Equity B"
+            },
+            "kind" : "named",
+            "name" : "Equity A"
           },
           "kind" : "named",
-          "name" : "Econ Sans Cnd"
+          "name" : "Economist Serif"
         },
         "italic" : false,
         "lineHeight" : 1.5,

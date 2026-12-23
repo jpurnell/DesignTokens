@@ -31,7 +31,7 @@ struct UITypefaceTests {
         }
     }
 
-    @Test("Economist's UI headlines are Economist Serif, then Equity A, Equity B and the system serif; its text, labels and charts are condensed")
+    @Test("Economist's UI headlines and body text are Economist Serif, then Equity A, Equity B and the system serif; its labels, captions and charts are condensed")
     func economist() {
         let type = Theme.economist.structure.type
         let condensed = FontFamilyRef.named("Econ Sans Cnd", fallback: .sans)
@@ -39,7 +39,7 @@ struct UITypefaceTests {
         #expect(type.uiTitle.family == headline)
         #expect(type.heading.family == headline)
         #expect(type.display.family == headline)
-        #expect(type.body.family == condensed)
+        #expect(type.body.family == headline, "article text is the serif, as economist.com sets it")
         #expect(type.label.family == condensed)
         #expect(type.caption.family == condensed)
         #expect(type.title.family == condensed, "the chart headline stays condensed")
@@ -64,13 +64,13 @@ struct UITypefaceTests {
         let ft = Theme.ft.structure.type
         #expect(ft.display.family == .named("Financier Display", fallback: ft.title.family), "headings fall back to the chart title's family")
         let economist = Theme.economist.structure.type
-        #expect(economist.body.family == economist.axisLabel.family)
+        #expect(economist.label.family == economist.axisLabel.family)
     }
 
     @Test("the emitted stylesheet carries the faces, so the page can use them")
     func emittedCSS() throws {
         let economist = try ThemeCSSEmitter.emit(.economist)
-        #expect(economist.contains(#"--type-body-family: "Econ Sans Cnd", "#))
+        #expect(economist.contains(#"--type-body-family: "Economist Serif", "Equity A", "#))
         #expect(economist.contains(#"--type-display-family: "Economist Serif", "Equity A", "Equity B", ui-serif, "New York""#))
         let ft = try ThemeCSSEmitter.emit(.ft)
         #expect(ft.contains(#"--type-display-family: "Financier Display", ui-serif, "New York""#))
