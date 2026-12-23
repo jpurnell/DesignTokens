@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ThemeIdentifier</key>
+	<string>com.justinpurnell.swiss</string>
+	<key>Name</key>
+	<string>Swiss</string>
+	<key>CreatorHomePage</key>
+	<string>https://justinpurnell.com</string>
+	<key>CreatorName</key>
+	<string>justinpurnell.com</string>
+	<key>Version</key>
+	<integer>10300</integer>
+	<key>CFBundleShortVersionString</key>
+	<string>1.3.0</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 justinpurnell.com</string>
+</dict>
+</plist>

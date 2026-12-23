@@ -30,6 +30,10 @@ themes/<id>.icons/preferences.svg
 themes/<id>.icons/recycler.svg
 themes/<id>.icons/trash.svg
 themes/<id>.json
+themes/<id>.netnewswire/Swiss.nnwtheme/Info.plist
+themes/<id>.netnewswire/Swiss.nnwtheme/stylesheet.css
+themes/<id>.netnewswire/Swiss.nnwtheme/template.html
+themes/<id>.netnewswire/Swiss.nnwtheme/template7.3.html
 themes/<id>.slides.colors.dark.xml
 themes/<id>.slides.colors.light.xml
 themes/<id>.slides.fonts.xml

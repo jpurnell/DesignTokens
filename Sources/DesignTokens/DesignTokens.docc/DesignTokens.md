@@ -23,6 +23,10 @@ The CSS the package emits needs Chrome 111, Edge 111, Safari 16.2 or Firefox 113
 
 ``Theme`` keeps its fields in one immutable shared box, so copying one is a retain and holding one in a view's frame costs 8 bytes, not 3.5 KB. It behaves as a value: copies are independent, and equality and hashing compare every field.
 
+## NetNewsWire themes
+
+``NetNewsWireEmitter`` writes a theme as a NetNewsWire article theme bundle (`<Name>.nnwtheme/`: `Info.plist`, `stylesheet.css`, `template.html`, `template7.3.html`). The committed set holds Swiss's (``Generator/netNewsWireThemeIDs``); ``GeneratedFormat/netnewswire`` with `--theme <id>` writes any other.
+
 ## Print (1.2.0)
 
 Paper is a design target on equal footing with the screen: ``PrintTokens`` derives a theme's values for print, in points, with contrast guarantees in colour and in grayscale. See <doc:PrintTokensGuide>.
@@ -88,8 +92,12 @@ Paper is a design target on equal footing with the screen: ``PrintTokens`` deriv
 - ``ComponentsCSSEmitter``
 - ``BrowserSupport``
 - ``CardChrome``
+- ``NetNewsWireEmitter``
+- ``NetNewsWireCreator``
+- ``NetNewsWireEmitError``
 - ``Generator``
 - ``GeneratedFile``
+- ``GeneratedFormat``
 - ``Snapshot``
 
 ### Print

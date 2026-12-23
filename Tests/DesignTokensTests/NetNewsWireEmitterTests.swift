@@ -63,10 +63,10 @@ struct NetNewsWireEmitterTests {
         #expect(dict["ThemeIdentifier"] as? String == "com.justinpurnell.swiss")
         #expect(dict["Name"] as? String == "Swiss")
         #expect(dict["CreatorHomePage"] as? String == "https://justinpurnell.com")
-        #expect(dict["CreatorName"] as? String == "Justin Purnell")
+        #expect(dict["CreatorName"] as? String == "justinpurnell.com")
         #expect(dict["Version"] as? Int == (try Self.expectedVersion(DesignTokens.version)))
         #expect(dict["CFBundleShortVersionString"] as? String == DesignTokens.version)
-        #expect(dict["NSHumanReadableCopyright"] as? String == "Copyright © 2026 Justin Purnell")
+        #expect(dict["NSHumanReadableCopyright"] as? String == "Copyright © 2026 justinpurnell.com")
         #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.justinpurnell.economist")
     }
 
@@ -117,6 +117,19 @@ struct NetNewsWireEmitterTests {
         var theme = Theme.swiss
         theme.name = "Swiss & <Co> \"Quoted\""
         #expect(try plist(theme)["Name"] as? String == "Swiss & <Co> \"Quoted\"")
+    }
+
+    @Test("a creator passed in is written to CreatorName, CreatorHomePage and the copyright, escaped; the identifier does not change")
+    func customCreator() throws {
+        let creator = NetNewsWireCreator(name: "A & B", homePage: "https://example.org/a?b=1&c=2", copyright: "© <2026> A & B")
+        let files = try NetNewsWireEmitter.emit(.swiss, creator: creator)
+        let text = try #require(files.first { $0.path == "Swiss.nnwtheme/Info.plist" }).contents
+        let object = try PropertyListSerialization.propertyList(from: Data(text.utf8), format: nil)
+        let dict = try #require(object as? [String: Any])
+        #expect(dict["CreatorName"] as? String == "A & B")
+        #expect(dict["CreatorHomePage"] as? String == "https://example.org/a?b=1&c=2")
+        #expect(dict["NSHumanReadableCopyright"] as? String == "© <2026> A & B")
+        #expect(dict["ThemeIdentifier"] as? String == "com.justinpurnell.swiss")
     }
 
     @Test("a theme whose id is not a slug is refused, not escaped")
@@ -286,7 +299,7 @@ struct NetNewsWireEmitterTests {
         let type = Theme.swiss.structure.type
         let h1 = try #require(block(css, opening: "\nh1 {\n"))
         // Swiss: title 34 over body 16 is 2.125em; weight 800; tracking -0.03em
-        #expect(type.uiTitle.size / type.body.size == 2.125)
+        #expect(abs(type.uiTitle.size / type.body.size - 2.125) < 1e-12)
         #expect(h1.contains("  font-size: 2.125em;"))
         #expect(h1.contains("  font-weight: \(type.uiTitle.weight);"))
         #expect(h1.contains("  letter-spacing: -0.03em;"))
@@ -341,7 +354,7 @@ struct NetNewsWireEmitterTests {
         #expect(try NetNewsWireEmitter.emit(.swiss) == (try NetNewsWireEmitter.emit(.swiss)))
         for name in ["stylesheet.css", "template.html", "template7.3.html"] {
             let text = try file(name, of: .swiss)
-            let header = try #require(text.split(separator: "\n").first)
+            let header = try #require(text.split(whereSeparator: \.isNewline).first)
             #expect(header.contains("swiss (Swiss)"), "\(name)")
             #expect(header.contains("DesignTokens \(DesignTokens.version)"), "\(name)")
             #expect(header.contains("fnv1a64:\(hash)"), "\(name)")

@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+- **NetNewsWire themes: `NetNewsWireEmitter`.** A `Theme` becomes a NetNewsWire article theme bundle, `<Name>.nnwtheme/` with `Info.plist`, `stylesheet.css`, `template.html` and `template7.3.html`. `ThemeIdentifier` is `com.justinpurnell.<id>`; `Version` is `major * 10000 + minor * 100 + patch` of the release (`NetNewsWireEmitter.bundleVersion(for:)`), so it rises every release; `Name` is the folder stem. Colours come from the palette per slot (dark block only for a theme with a dark appearance, increased contrast under `prefers-contrast: more`), type from the body, title, heading, label and monospace roles, and the title rule from `RuleSpec.title`. Surfaces, patterns and window chrome are not written. Templates follow the format's checker rules: no bracketed macro inside a comment, nothing loaded from the bundle, media macros only in `template7.3.html`.
+- `GeneratedFormat.netnewswire` and `Generator.netNewsWireThemeIDs` (`["swiss"]`): the committed set gains `Generated/themes/swiss.netnewswire/Swiss.nnwtheme/` (four files); `design-tokens emit --theme <id> --format netnewswire` writes any theme's bundle. `Generator.files` takes an optional `netNewsWire:` set of ids.
+- `NetNewsWireCreator` (`CreatorName`, `CreatorHomePage`, copyright), passed to `NetNewsWireEmitter.emit(_:creator:)`. The committed default, `.standard`, names the creator by web address (`justinpurnell.com`), not by a person's name: the disclosure check refuses the owner's name in tracked files, so a bundle under a personal name is made by passing a creator, uncommitted.
+- `NetNewsWireEmitError.unversionedRelease` for a release string that has no bundle version.
+- `Contract/Golden/file-kinds.txt` lists the four new file kinds.
+
 ## [1.3.0] - 2026-12-20
 
 ### Changed

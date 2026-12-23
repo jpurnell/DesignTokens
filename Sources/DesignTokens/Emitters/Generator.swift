@@ -40,6 +40,9 @@ public enum GeneratedFormat: String, Sendable, Hashable, CaseIterable {
     case gallery
     /// `themes/<id>.glass.swift`, SwiftUI source for a theme that has glass (``GlassEmitter``).
     case swiftui
+    /// `themes/<id>.netnewswire/<name>.nnwtheme/`, a NetNewsWire article theme: `Info.plist`, `stylesheet.css`, `template.html` and
+    /// `template7.3.html` (``NetNewsWireEmitter``). Swiss only in the committed set; `--theme <id> --format netnewswire` writes any theme's.
+    case netnewswire
 }
 
 /// Why the generator refused its arguments.
@@ -48,7 +51,7 @@ public enum GeneratorError: Error, Sendable, Equatable {
     case unknownTheme(String)
     /// An argument the generator does not know.
     case unknownArgument(String)
-    /// `--format` names no format (the known ones are css, json, tumblr, ansi, slides, components, gtk, icons, gallery and swiftui).
+    /// `--format` names no format (the known ones are css, json, tumblr, ansi, slides, components, gtk, icons, gallery, swiftui and netnewswire).
     case unknownFormat(String)
     /// A flag that needs a value has none.
     case missingValue(String)
@@ -64,10 +67,15 @@ public enum GeneratorError: Error, Sendable, Equatable {
 /// `themes/swiss.tumblr.html` is the complete Tumblr theme document, with placeholders for the blog's own values.
 /// Each theme also has the terminal table `themes/<id>.ansi.txt` (``ANSIEmitter``) and the slide files
 /// (``SlidesEmitter``): `themes/<id>.slides.txt`, `themes/<id>.slides.fonts.xml` and one
-/// `themes/<id>.slides.colors.<appearance>.xml` per appearance (`light`, `dark`; the increased-contrast slots are in the list only). Every file is committed and golden-tested.
+/// `themes/<id>.slides.colors.<appearance>.xml` per appearance (`light`, `dark`; the increased-contrast slots are in the list only).
+/// Swiss also has a NetNewsWire theme bundle, `themes/swiss.netnewswire/Swiss.nnwtheme/` (``NetNewsWireEmitter``); `--theme <id> --format
+/// netnewswire` writes any other theme's, uncommitted. Every committed file is golden-tested.
 public enum Generator {
     /// The theme whose Tumblr paste-in block is part of the committed file set.
     public static let tumblrThemeID = "swiss"
+
+    /// The themes whose NetNewsWire bundle is part of the committed file set.
+    public static let netNewsWireThemeIDs: Set<String> = ["swiss"]
 
     /// Every generated file, in a stable order: the two default files, then each theme's files (CSS, JSON, Tumblr block and full theme for
     /// Swiss, terminal, slides).
@@ -77,8 +85,10 @@ public enum Generator {
     ///   - includeDefaults: Whether to include `tokens.css` and `tokens.json`.
     ///   - formats: The kinds of file to keep, or `nil` for all of them.
     ///   - scope: The selector the themes' CSS custom properties are written under, or `nil` for each theme's `[data-theme-name]` attribute.
+    ///   - netNewsWire: The ids of the themes that get a NetNewsWire bundle, or `nil` for ``netNewsWireThemeIDs``.
     public static func files(for themes: [Theme] = Theme.all, includeDefaults: Bool = true,
-                             formats: Set<GeneratedFormat>? = nil, scope: String? = nil) throws -> [GeneratedFile] {
+                             formats: Set<GeneratedFormat>? = nil, scope: String? = nil,
+                             netNewsWire: Set<String>? = nil) throws -> [GeneratedFile] {
         var files: [(GeneratedFormat, GeneratedFile)] = []
         if includeDefaults {
             files.append((.css, GeneratedFile(path: "tokens.css", contents: CSSEmitter.emit())))
@@ -115,6 +125,11 @@ public enum Generator {
             for icon in theme.icons?.icons ?? [] {
                 files.append((.icons, GeneratedFile(path: "themes/\(theme.id).icons/\(icon.name).svg", contents: IconEmitter.emit(icon))))
             }
+            if (netNewsWire ?? netNewsWireThemeIDs).contains(theme.id) {
+                for file in try NetNewsWireEmitter.emit(theme) {
+                    files.append((.netnewswire, GeneratedFile(path: "themes/\(theme.id).netnewswire/\(file.path)", contents: file.contents)))
+                }
+            }
         }
         if includeDefaults {
             for file in try GalleryEmitter.emit(themes: themes) { files.append((.gallery, file)) }
@@ -126,11 +141,14 @@ public enum Generator {
     ///
     /// `--scope <selector>` (with `--theme`) writes that theme's CSS under the selector instead of its `[data-theme-name]` attribute, e.g. `--scope :root`.
     ///
+    /// `--theme <id> --format netnewswire` writes that theme's NetNewsWire bundle even when it is not in ``netNewsWireThemeIDs``; without
+    /// `--format netnewswire` a theme gets a bundle only if it is in that set.
+    ///
     /// `--components` keeps `components.css` (alone, or with the kinds `--format` names); `--all`, the default, includes it.
     ///
     /// With no arguments, or only a directory (the form `design-tokens Generated` has always had), every file is
     /// written. `--theme <id>` writes that theme's files only. `--format` (repeatable, or comma-separated) keeps only those kinds of file
-/// (css, json, tumblr, ansi, slides, components, gtk, icons, gallery, swiftui); with no `--theme` the two default files count as css and json. `list` returns the theme ids and writes nothing.
+/// (css, json, tumblr, ansi, slides, components, gtk, icons, gallery, swiftui, netnewswire); with no `--theme` the two default files count as css and json. `list` returns the theme ids and writes nothing.
     /// Arguments are checked before anything is written, so a refusal leaves the directory alone.
     ///
     /// - Returns: The paths written (relative to the directory), or the theme ids for `list`.
@@ -180,7 +198,8 @@ public enum Generator {
         let files: [GeneratedFile]
         if let themeID {
             guard let theme = Theme.named(themeID) else { throw GeneratorError.unknownTheme(themeID) }
-            files = try Self.files(for: [theme], includeDefaults: false, formats: formats, scope: scope)
+            let bundles = formats?.contains(.netnewswire) == true ? [themeID] : netNewsWireThemeIDs
+            files = try Self.files(for: [theme], includeDefaults: false, formats: formats, scope: scope, netNewsWire: bundles)
         } else {
             files = try Self.files(formats: formats)
         }
