@@ -2,9 +2,11 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-23
+
 ### Added
 - **NetNewsWire themes: `NetNewsWireEmitter`.** A `Theme` becomes a NetNewsWire article theme bundle, `<Name>.nnwtheme/` with `Info.plist`, `stylesheet.css`, `template.html` and `template7.3.html`. `ThemeIdentifier` is `com.jpEnterprises.<id>`; `Version` is `major * 10000 + minor * 100 + patch` of the release (`NetNewsWireEmitter.bundleVersion(for:)`), so it rises every release; `Name` is the folder stem. Colours come from the palette per slot (dark block only for a theme with a dark appearance, increased contrast under `prefers-contrast: more`), type from the body, title, heading, label and monospace roles, and the title rule from `RuleSpec.title`. Surfaces, patterns and window chrome are not written. Templates follow the format's checker rules: no bracketed macro inside a comment, nothing loaded from the bundle, media macros only in `template7.3.html`.
-- `GeneratedFormat.netnewswire` and `Generator.netNewsWireThemeIDs` (`["swiss"]`): the committed set gains `Generated/themes/swiss.netnewswire/Swiss.nnwtheme/` (four files); `design-tokens emit --theme <id> --format netnewswire` writes any theme's bundle. `Generator.files` takes an optional `netNewsWire:` set of ids.
+- `GeneratedFormat.netnewswire` and `Generator.netNewsWireThemeIDs` (`["swiss"]` at first; see below): the committed set gains `Generated/themes/swiss.netnewswire/Swiss.nnwtheme/` (four files); `design-tokens emit --theme <id> --format netnewswire` writes any theme's bundle. `Generator.files` takes an optional `netNewsWire:` set of ids.
 - NetNewsWire: the committed set adds FT, Economist and Legacy Accessible (`Generator.netNewsWireThemeIDs`). `NetNewsWireEmitter.readerNames` gives FT the reader name "Pink Sheet" and Economist "Dismal Scientist" (the owner's choice, 2026-12-23). The folder and `Name` follow it, and the identifier stays `com.jpEnterprises.<id>`.
 - NetNewsWire stylesheet: embeds fill the column. NetNewsWire wraps an iframe with no pixel height in `.iframeWrap` and leaves its size to the theme. That includes the YouTube player NetNewsWire 7.3 builds from a feed's video attachment. Without a rule the frame showed at the browser's 300 × 150. The wrapper is now a full-width 16:9 box, YouTube and Vimeo embeds take the full width, and `iframe.nnw-constrained` is capped at `50vw`. The values are those of NetNewsWire's Default theme.
 - `NetNewsWireCreator` (`CreatorName`, `CreatorHomePage`, copyright), passed to `NetNewsWireEmitter.emit(_:creator:)`. The committed default, `.standard`, names the owner as creator, with a 2026 copyright. The owner approved that disclosure on 2026-12-23, so `.quality-gate.yml` carries three reviewed `disclosure.allow` entries: the emitter, its tests, and the generated Info.plist. Those are the only files that hold the name.
@@ -12,6 +14,7 @@
 - `design-tokens emit --format netnewswire --embed-installed-fonts <directory>`: embeds this machine's installed copies of those faces as `@font-face` rules with base64 `data:` sources (`EmbeddedFont`, `FontEmbedding`, `NetNewsWireEmitter.emit(_:creator:embedding:)`), for the owner's own iPhone and iPad. On macOS, `InstalledFonts` reads them through CoreText. A face's weight comes from its `OS/2` weight class, or from CoreText's weight trait when the class is not a CSS weight (the Financier file says 1). Font collections are skipped. Each stack embeds only its first installed face (`FontEmbedding.firstInstalled(in:lookup:)`, `NetNewsWireEmitter.faceStacks(_:)`): a browser never reaches the faces after it. That keeps Dismal Scientist at 0.8 MB, not 1.56 MB with Equity B too. The generator refuses an output directory inside the working directory (`GeneratorError.embedInsideWorkingDirectory`), so licensed faces never reach `Generated`. It also refuses a run without `--format netnewswire` (`.embedNeedsNetNewsWire`), and anywhere CoreText is missing (`.embedUnavailable`). The committed bundles embed nothing.
 - `NetNewsWireEmitError.unversionedRelease` for a release string that has no bundle version.
 - `Contract/Golden/file-kinds.txt` lists the four new file kinds.
+- NetNewsWire reader ids: `NetNewsWireEmitter.readerIDs` gives Pink Sheet and Dismal Scientist the identifiers `com.jpEnterprises.pink-sheet` and `com.jpEnterprises.dismal-scientist`. These are set before their first public release, so no comment, attribute or identifier in those bundles names a paper. The font stacks still name the faces they ask for.
 - **Drop caps: `Structure.dropCap` (`DropCap`, `lines` 2 to 6).** An optional part of a theme's structure: an article's first letter sunk that many lines, in the body face, weight and ink. A theme without one encodes as it always did. `Theme.consistencyProblems` refuses a depth outside 2 to 6. Economist has a two-line drop cap, as economist.com does. The NetNewsWire stylesheet draws it with `initial-letter` on the first paragraph, directly in the body or inside one wrapper. `Contract/Golden/json-keys.txt` gains `structure.dropCap` (a reviewed addition).
 
 ### Changed
@@ -926,7 +929,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.3.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.4.0...HEAD
+[1.4.0]: https://github.com/jpurnell/DesignTokens/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/jpurnell/DesignTokens/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/jpurnell/DesignTokens/compare/1.1.0...1.2.0
 [1.1.0]: https://github.com/jpurnell/DesignTokens/compare/1.0.0...1.1.0

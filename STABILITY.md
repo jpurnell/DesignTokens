@@ -28,7 +28,7 @@ SwiftPM lets a consumer depend on products, so the products decide who can see w
 |---|---|---|
 | `DesignTokens` | **Stable** | The core every consumer imports. Foundation-only (`FoundationEssentials` where it exists) and no package dependencies. |
 | `DesignTokensSwiftUI` | **Stable** | Apple platforms; an empty target elsewhere. |
-| `design-tokens` (executable) | **Stable: flags and exit codes only** | `emit`, `list`, `--all`, `--theme <id>`, `--scope <selector>`, `--components`, `--format <name>[,<name>]`, a trailing output directory. What it prints to the terminal is not part of the contract. |
+| `design-tokens` (executable) | **Stable: flags and exit codes only** | `emit`, `list`, `--all`, `--theme <id>`, `--scope <selector>`, `--components`, `--format <name>[,<name>]`, `--embed-installed-fonts` (1.4.0), a trailing output directory. What it prints to the terminal is not part of the contract. |
 | `DesignTokensChrome`, `SwissGalleryScenes`, `SkinsGalleryKit`, `swiss-gallery`, `skins-gallery` | **Internal** | Not products, or tools rather than API. |
 
 ### Emitters for surfaces other than the web

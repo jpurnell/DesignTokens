@@ -56,18 +56,38 @@ struct NetNewsWireEmitterTests {
     }
 
     // The owner's names for the reader (2026-12-23): FT is "Pink Sheet", Economist is "Dismal Scientist"; every other
-    // theme keeps its own name. The identifier stays the id's, so a rename never orphans an installed theme.
-    @Test("FT is Pink Sheet and Economist is Dismal Scientist in NetNewsWire; their identifiers stay com.jpEnterprises.<id>")
+    // theme keeps its own name. Before the first public release the two took reader ids too (the owner's call, 2026-12-23), so
+    // nothing in their bundles names a paper; the identifier is the reader id's, fixed from then on.
+    @Test("FT is Pink Sheet and Economist is Dismal Scientist in NetNewsWire, identified as com.jpEnterprises.pink-sheet and .dismal-scientist")
     func readerNames() throws {
         #expect(NetNewsWireEmitter.bundleName(.ft) == "Pink Sheet")
         #expect(NetNewsWireEmitter.bundleName(.economist) == "Dismal Scientist")
         #expect(NetNewsWireEmitter.bundleName(.legacyAccessible) == "Legacy Accessible")
         #expect(NetNewsWireEmitter.bundleName(.swiss) == "Swiss")
         #expect(try plist(.ft)["Name"] as? String == "Pink Sheet")
-        #expect(try plist(.ft)["ThemeIdentifier"] as? String == "com.jpEnterprises.ft")
+        #expect(try plist(.ft)["ThemeIdentifier"] as? String == "com.jpEnterprises.pink-sheet")
         #expect(try plist(.economist)["Name"] as? String == "Dismal Scientist")
-        #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.jpEnterprises.economist")
+        #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.jpEnterprises.dismal-scientist")
         #expect(try plist(.legacyAccessible)["ThemeIdentifier"] as? String == "com.jpEnterprises.legacy-accessible")
+        #expect(NetNewsWireEmitter.readerIDs == ["ft": "pink-sheet", "economist": "dismal-scientist"])
+    }
+
+    @Test("a reader-named bundle's comments and markup name it by its reader id and name, never the theme's own name")
+    func readerNamedHeaders() throws {
+        for (theme, readerID, readerName, ownName) in [(Theme.ft, "pink-sheet", "Pink Sheet", "Financial Times"),
+                                                       (Theme.economist, "dismal-scientist", "Dismal Scientist", "Economist")] {
+            for name in ["stylesheet.css", "template.html", "template7.3.html"] {
+                let text = try file(name, of: theme)
+                let header = try #require(text.split(whereSeparator: \.isNewline).first)
+                #expect(header.contains("NetNewsWire theme: \(readerID) (\(readerName))"), "\(theme.id) \(name)")
+                // comments only: a font stack names the faces it asks for, which may carry a paper's name
+                for comment in text.matches(of: /\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/) {
+                    #expect(!comment.output.contains(ownName), "\(theme.id) \(name)")
+                }
+                #expect(!text.contains("theme: \(theme.id) "), "\(theme.id) \(name)")
+            }
+            #expect(try file("template.html", of: theme).contains("data-nnw-theme=\"\(readerID)\""))
+        }
     }
 
     @Test("Info.plist parses and carries each key with its exact value; Version is major*10000 + minor*100 + patch")
@@ -82,7 +102,7 @@ struct NetNewsWireEmitterTests {
         #expect(dict["Version"] as? Int == (try Self.expectedVersion(DesignTokens.version)))
         #expect(dict["CFBundleShortVersionString"] as? String == DesignTokens.version)
         #expect(dict["NSHumanReadableCopyright"] as? String == "Copyright © 2026 Justin Purnell")
-        #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.jpEnterprises.economist")
+        #expect(try plist(.economist)["ThemeIdentifier"] as? String == "com.jpEnterprises.dismal-scientist")
     }
 
     @Test("the bundle version is the closed form of the release: 1.3.0 is 10300, 2.10.4 is 21004; a non-release string has none")
