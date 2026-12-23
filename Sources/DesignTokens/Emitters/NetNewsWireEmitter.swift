@@ -76,8 +76,12 @@ public enum NetNewsWireEmitter {
     public static let readerNames: [String: String] = ["ft": "Pink Sheet", "economist": "Dismal Scientist"]
 
     /// Other names a named face is installed under, written straight after it in every stack. Financier Display is installed on the
-    /// owner's Mac as "Financier Display VF" (2026-12-23), so Pink Sheet names both before the serif fallback.
-    public static let alsoInstalledAs: [String: [String]] = ["Financier Display": ["Financier Display VF"]]
+    /// owner's Mac as "Financier Display VF" (2026-12-23), so Pink Sheet names both before the serif fallback; economist.com names its
+    /// headline face "Economist Serif VF".
+    public static let alsoInstalledAs: [String: [String]] = [
+        "Financier Display": ["Financier Display VF"],
+        "Economist Serif": ["Economist Serif VF"],
+    ]
 
     /// The named faces a theme's stylesheet asks for, with their ``alsoInstalledAs`` names, each once, in the order the stacks name
     /// them: body, title, heading, label, code. The system stacks are not included.

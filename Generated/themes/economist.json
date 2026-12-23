@@ -502,13 +502,17 @@
         "family" : {
           "fallback" : {
             "fallback" : {
-              "kind" : "sans"
+              "fallback" : {
+                "kind" : "serifNewYork"
+              },
+              "kind" : "named",
+              "name" : "Equity B"
             },
             "kind" : "named",
-            "name" : "Econ Sans Cnd"
+            "name" : "Equity A"
           },
           "kind" : "named",
-          "name" : "Econ Sans"
+          "name" : "Economist Serif"
         },
         "italic" : false,
         "lineHeight" : 0.86,
@@ -521,13 +525,17 @@
         "family" : {
           "fallback" : {
             "fallback" : {
-              "kind" : "sans"
+              "fallback" : {
+                "kind" : "serifNewYork"
+              },
+              "kind" : "named",
+              "name" : "Equity B"
             },
             "kind" : "named",
-            "name" : "Econ Sans Cnd"
+            "name" : "Equity A"
           },
           "kind" : "named",
-          "name" : "Econ Sans"
+          "name" : "Economist Serif"
         },
         "italic" : false,
         "lineHeight" : 1.2,
@@ -645,13 +653,17 @@
         "family" : {
           "fallback" : {
             "fallback" : {
-              "kind" : "sans"
+              "fallback" : {
+                "kind" : "serifNewYork"
+              },
+              "kind" : "named",
+              "name" : "Equity B"
             },
             "kind" : "named",
-            "name" : "Econ Sans Cnd"
+            "name" : "Equity A"
           },
           "kind" : "named",
-          "name" : "Econ Sans"
+          "name" : "Economist Serif"
         },
         "italic" : false,
         "lineHeight" : 1.12,

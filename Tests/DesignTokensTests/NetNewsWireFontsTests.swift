@@ -19,13 +19,13 @@ struct NetNewsWireFontsTests {
         #expect(css.contains("  --title-font: \(serif);"))
         #expect(css.contains("  --heading-font: \(serif);"))
         #expect(css.contains("  --body-font: \"Metric\", \(FontStack.sans);"))
-        #expect(NetNewsWireEmitter.alsoInstalledAs == ["Financier Display": ["Financier Display VF"]])
+        #expect(NetNewsWireEmitter.alsoInstalledAs == ["Financier Display": ["Financier Display VF"], "Economist Serif": ["Economist Serif VF"]])
     }
 
-    @Test("Dismal Scientist's title and headings are the theme's Econ Sans, then Econ Sans Cnd; body and labels stay Econ Sans Cnd")
+    @Test("Dismal Scientist's title and headings are Economist Serif (and its VF name), Equity A, Equity B, then the serif; body and labels stay Econ Sans Cnd")
     func economistHeadlines() throws {
         let css = try stylesheet(.economist)
-        let headline = "\"Econ Sans\", \"Econ Sans Cnd\", \(FontStack.sans)"
+        let headline = "\"Economist Serif\", \"Economist Serif VF\", \"Equity A\", \"Equity B\", \(FontStack.serifNewYork)"
         let condensed = "\"Econ Sans Cnd\", \(FontStack.sans)"
         #expect(css.contains("  --title-font: \(headline);"))
         #expect(css.contains("  --heading-font: \(headline);"))
@@ -36,7 +36,7 @@ struct NetNewsWireFontsTests {
     @Test("the faces a bundle names, each once, in the order the stacks name them")
     func namedFaces() {
         #expect(NetNewsWireEmitter.namedFaces(.ft) == ["Metric", "Financier Display", "Financier Display VF"])
-        #expect(NetNewsWireEmitter.namedFaces(.economist) == ["Econ Sans Cnd", "Econ Sans"])
+        #expect(NetNewsWireEmitter.namedFaces(.economist) == ["Econ Sans Cnd", "Economist Serif", "Economist Serif VF", "Equity A", "Equity B"])
     }
 
     @Test("with no embedding the stylesheet is the committed one, and declares no @font-face")

@@ -23,10 +23,11 @@ public extension Theme {
     /// system sans behind it, as the nine chart roles are. Until 1.1.0 only the chart roles had it, so a page or a control (`components.css`,
     /// the SwiftUI controls read the UI roles) showed the system sans even where the face was installed. The face is named, not shipped.
     ///
-    /// **UI headlines are Econ Sans (2026-12-23).** `heading`, `uiTitle` and `display` are the full-width `Econ Sans`, with the condensed
-    /// face and then the system sans behind it. The condensed face is for the tight spaces of a chart, its headline included: set as
-    /// a page's bold headings it read thick, and on the owner's Mac it is installed in Regular only, so every bold was synthesized.
-    /// Econ Sans is installed there in Light, Regular, Medium and Bold.
+    /// **UI headlines are Economist Serif (2026-12-23).** `heading`, `uiTitle` and `display` are `Economist Serif`, the face economist.com
+    /// sets its article headlines in (read from the site's inspector as "Economist Serif VF", 2026-12-23), then Equity A and Equity B
+    /// (the owner's stand-ins, installed on their Mac in Regular, Italic, Bold and Bold Italic), then the system serif. The condensed
+    /// face stays for charts, the chart headline included, and for text, labels and captions: set as a page's bold headings it read
+    /// thick, and on the owner's Mac it is installed in Regular only, so every bold was synthesized.
     ///
     /// `link`, `warning` and `onAccent` are authored. `warning` is the yellow series (#EBB434) in light only: in dark it is #F0C04A, while the dark yellow series is #865D00, so the two differ there.
     static var economist: Theme {
@@ -40,7 +41,7 @@ public extension Theme {
         for keyPath in [\TypeRoles.label, \.caption, \.body] as [WritableKeyPath<TypeRoles, TextSpec>] {
             type[keyPath: keyPath].family = face
         }
-        let headline = FontFamilyRef.named("Econ Sans", fallback: face)
+        let headline = FontFamilyRef.named("Economist Serif", fallback: .named("Equity A", fallback: .named("Equity B", fallback: .serifNewYork)))
         for keyPath in [\TypeRoles.heading, \.uiTitle, \.display] as [WritableKeyPath<TypeRoles, TextSpec>] {
             type[keyPath: keyPath].family = headline
         }

@@ -14,7 +14,7 @@
 - `Contract/Golden/file-kinds.txt` lists the four new file kinds.
 
 ### Changed
-- **Economist's UI headlines are Econ Sans.** `heading`, `uiTitle` and `display` are now the full-width `Econ Sans`, with `Econ Sans Cnd` and then the system sans behind it. Body, label, caption and all nine chart roles (the chart headline included) keep the condensed face. Set as a page's bold headings, the condensed face read thick, and on the owner's Mac it is installed in Regular only, so every bold was synthesized. Econ Sans is installed there in Light, Regular, Medium and Bold. Every Economist output follows: CSS, JSON, GTK, slides (the major font is Econ Sans), the terminal table and the NetNewsWire bundle. The theme's hash changes.
+- **Economist's UI headlines are a serif.** `heading`, `uiTitle` and `display` are now `Economist Serif`, the face economist.com sets its headlines in, then Equity A and Equity B (stand-ins installed on the owner's Mac with a real Bold), then the system serif. Body, label, caption and all nine chart roles (the chart headline included) keep `Econ Sans Cnd`. Set as a page's bold headings, the condensed face read thick, and on the owner's Mac it is installed in Regular only, so every bold was synthesized. Every Economist output follows: CSS, JSON, GTK, slides (the major font is Economist Serif), the terminal table and the NetNewsWire bundle. The theme's hash changes. `NetNewsWireEmitter.alsoInstalledAs` adds "Economist Serif VF", the name the site uses.
 
 ## [1.3.0] - 2026-12-20
 
