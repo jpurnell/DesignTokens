@@ -85,7 +85,7 @@ struct ContractNamesTests {
 
     private static func isWebFile(_ path: String) -> Bool {
         path == "tokens.css" || path == "components.css" || (path.hasPrefix("themes/") && path.hasSuffix(".css")
-            && !path.hasSuffix(".tumblr.css") && !path.contains(".gtk"))
+            && !path.hasSuffix(".tumblr.css") && !path.contains(".gtk") && !path.contains(".netnewswire/"))
     }
 
     private static func kindOf(_ path: String) -> String {
