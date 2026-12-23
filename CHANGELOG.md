@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-23
+
+### Fixed
+- NetNewsWire stylesheet: iframes have no border. WebKit draws a 2px inset border outside an iframe's content box, so a YouTube or Vimeo player at `width: 100%` ended 4px past the column's right edge with a light frame round it (seen on the owner's iPhone). A separate `iframe { border: 0; }` rule follows the media rule. Every committed NetNewsWire bundle changes, and their `Version` is 10401.
+
 ## [1.4.0] - 2026-12-23
 
 ### Added
@@ -929,7 +934,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.4.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.4.1...HEAD
+[1.4.1]: https://github.com/jpurnell/DesignTokens/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/jpurnell/DesignTokens/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/jpurnell/DesignTokens/compare/1.2.0...1.3.0
 [1.2.0]: https://github.com/jpurnell/DesignTokens/compare/1.1.0...1.2.0

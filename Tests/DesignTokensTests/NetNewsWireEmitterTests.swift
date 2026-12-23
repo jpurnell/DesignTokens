@@ -396,6 +396,17 @@ struct NetNewsWireEmitterTests {
         #expect(try #require(block(css, opening: "\niframe.nnw-constrained {\n")).contains("  max-height: 50vw;"))
     }
 
+    // WebKit gives an iframe a 2px inset border outside its content box, so one at width: 100% ends 4px past the
+    // column's right edge, with a light frame round the player (seen on an iPhone in a 512 Pixels article).
+    @Test("iframes have no border, so a full-width player ends at the column's edge")
+    func iframesHaveNoBorder() throws {
+        for theme in [Theme.swiss, .ft, .economist, .legacyAccessible] {
+            let css = try file("stylesheet.css", of: theme)
+            let rule = try #require(block(css, opening: "\n\niframe {\n"), "\(theme.id)")
+            #expect(rule.contains("  border: 0;"), "\(theme.id)")
+        }
+    }
+
     @Test("footnote popovers take the canvas, rule and text")
     func footnotes() throws {
         let css = try file("stylesheet.css", of: .swiss)

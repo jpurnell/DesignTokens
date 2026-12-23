@@ -537,6 +537,11 @@ public enum NetNewsWireEmitter {
             "  max-width: 100%;",
             "}",
             "",
+            // WebKit draws a 2px inset border outside an iframe's content box: at width: 100% it ends 4px past the column.
+            "iframe {",
+            "  border: 0;",
+            "}",
+            "",
             // NetNewsWire's main.js wraps an iframe with no pixel height in .iframeWrap and leaves its size to the theme;
             // without these rules it shows at the browser's 300 x 150. Values are NetNewsWire's Default theme's.
             ".iframeWrap {",
