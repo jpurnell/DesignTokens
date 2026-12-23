@@ -237,6 +237,28 @@ iframe {
   max-width: 100%;
 }
 
+.iframeWrap {
+  position: relative;
+  display: block;
+  padding-top: 56.25%;
+}
+
+.iframeWrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+iframe:is([src*="youtube.com/embed/"], [src*="youtube-nocookie.com/embed/"], [src*="player.vimeo.com/video/"]) {
+  width: 100%;
+}
+
+iframe.nnw-constrained {
+  max-height: 50vw;
+}
+
 figure {
   margin-inline: 0;
 }

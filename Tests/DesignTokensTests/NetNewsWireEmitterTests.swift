@@ -339,6 +339,25 @@ struct NetNewsWireEmitterTests {
         #expect(try #require(block(css, opening: "\ntable {\n")).contains("  overflow-x: auto;"))
     }
 
+    // NetNewsWire's main.js wraps an iframe with no pixel height in <div class="iframeWrap"> and leaves its size to the
+    // theme; a theme without these rules shows it at the browser's default 300 x 150. That is how a YouTube attachment
+    // in [[primary_media]] arrives. Expected values are NetNewsWire's own Default theme (stylesheet.css at ba812ad).
+    @Test("a size-less iframe fills the column at 16:9, video embeds fill it too, and body-relative heights are capped")
+    func embeds() throws {
+        let css = try file("stylesheet.css", of: .swiss)
+        let wrap = try #require(block(css, opening: "\n.iframeWrap {\n"))
+        #expect(wrap.contains("  position: relative;"))
+        #expect(wrap.contains("  display: block;"))
+        #expect(wrap.contains("  padding-top: 56.25%;"))
+        let wrapped = try #require(block(css, opening: "\n.iframeWrap iframe {\n"))
+        for line in ["  position: absolute;", "  top: 0;", "  left: 0;", "  height: 100% !important;", "  width: 100% !important;"] {
+            #expect(wrapped.contains(line), "\(line)")
+        }
+        let video = try #require(block(css, opening: "\niframe:is([src*=\"youtube.com/embed/\"], [src*=\"youtube-nocookie.com/embed/\"], [src*=\"player.vimeo.com/video/\"]) {\n"))
+        #expect(video.contains("  width: 100%;"))
+        #expect(try #require(block(css, opening: "\niframe.nnw-constrained {\n")).contains("  max-height: 50vw;"))
+    }
+
     @Test("footnote popovers take the canvas, rule and text")
     func footnotes() throws {
         let css = try file("stylesheet.css", of: .swiss)
