@@ -878,6 +878,20 @@ public extension NumberFormats {
 
 // MARK: - Structure
 
+/// An article's drop cap: the first letter of its first paragraph set large, sunk into the lines beside it.
+///
+/// The letter is the body face at the body weight, in body ink; only its depth is the theme's. A reader that renders articles (the
+/// NetNewsWire bundle) draws it; a chart has no article, so nothing else reads it.
+public struct DropCap: Sendable, Hashable, Codable {
+    /// How many lines of text the letter sinks: 2 to 6. A theme with anything else is refused when it is encoded or decoded.
+    public var lines: Int
+
+    /// Creates a drop cap.
+    public init(lines: Int) {
+        self.lines = lines
+    }
+}
+
 /// The half of a theme that is not colour: rules, type, labels, layout, marks and number formats.
 public struct Structure: Sendable, Hashable, Codable {
     /// Rule weights.
@@ -895,11 +909,14 @@ public struct Structure: Sendable, Hashable, Codable {
     /// The monospace role (terminals, code, fixed-pitch text) when the theme sets its own face, size and line. `nil` otherwise, and then the
     /// system monospace stack stands (``FontStack/mono``); nothing is written for it, so a theme without one encodes as it always did.
     public var monospace: TextSpec?
+    /// The article drop cap, or `nil` for none; nothing is written for `nil`, so a theme without one encodes as it always did.
+    public var dropCap: DropCap?
 
     /// Creates a structure.
     public init(rules: RuleSpec, type: TypeRoles, labels: LabelSpec, layout: LayoutSpec, marks: MarkSpec,
-                numbers: NumberFormats, monospace: TextSpec? = nil) {
+                numbers: NumberFormats, monospace: TextSpec? = nil, dropCap: DropCap? = nil) {
         self.monospace = monospace
+        self.dropCap = dropCap
         self.rules = rules
         self.type = type
         self.labels = labels

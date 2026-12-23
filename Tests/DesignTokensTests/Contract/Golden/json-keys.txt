@@ -53,6 +53,7 @@ theme scrollBar.gap
 theme scrollBar.inset
 theme scrollBar.thickness
 theme structure
+theme structure.dropCap
 theme structure.labels
 theme structure.layout
 theme structure.marks

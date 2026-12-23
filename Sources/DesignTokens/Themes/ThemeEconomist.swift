@@ -23,6 +23,9 @@ public extension Theme {
     /// system sans behind it, as the nine chart roles are. Until 1.1.0 only the chart roles had it, so a page or a control (`components.css`,
     /// the SwiftUI controls read the UI roles) showed the system sans even where the face was installed. The face is named, not shipped.
     ///
+    /// **A two-line drop cap (2026-12-23).** economist.com opens an article with its first letter sunk two lines (read from an
+    /// article); `structure.dropCap` carries it, for readers that render articles.
+    ///
     /// **UI headlines and text are Economist Serif (2026-12-23).** `body`, `heading`, `uiTitle` and `display` are `Economist Serif`, the face economist.com
     /// sets its article headlines in (read from the site's inspector as "Economist Serif VF", 2026-12-23), then Equity A and Equity B
     /// (the owner's stand-ins, installed on their Mac in Regular, Italic, Bold and Bold Italic), then the system serif. The condensed
@@ -56,7 +59,7 @@ public extension Theme {
             marks: MarkSpec(lineWidth: 2.5, pointSize: 26, bandOpacity: 0.16, selectedLineWidth: 3.5, barFill: .flat,
                             barWidthRatio: 0.45, barCornerRadius: 0, lineEnd: .none,
                             tagMark: TagMark(width: 28, height: 6, colour: .negative)),
-            numbers: B.standardNumbers)
+            numbers: B.standardNumbers, dropCap: DropCap(lines: 2))
         let palette = ThemePalette(
             ink: B.adaptive(0x121212, dark: 0xF3F2F0), secondaryInk: B.adaptive(0x758D99, dark: 0x9FB0B8),
             background: B.adaptive(0xFFFFFF, dark: 0x14181B), surface: B.adaptive(0xF3F2F0, dark: 0x1B2125),

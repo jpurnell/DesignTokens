@@ -286,6 +286,9 @@
     }
   },
   "structure" : {
+    "dropCap" : {
+      "lines" : 2
+    },
     "labels" : {
       "axisLabelPlacement" : "aboveGridline",
       "axisSide" : "trailing",

@@ -603,6 +603,20 @@ public enum NetNewsWireEmitter {
             "  }",
             "}",
         ]
+        if let dropCap = structure.dropCap {
+            lines += [
+                "",
+                "/* The theme's drop cap: the first paragraph's first letter, directly in the body or inside one wrapper, sinks \(dropCap.lines) lines. */",
+                ".articleBody > p:first-of-type::first-letter,",
+                ".articleBody > div:first-child > p:first-of-type::first-letter {",
+                "  -webkit-initial-letter: \(dropCap.lines);",
+                "  initial-letter: \(dropCap.lines);",
+                "  color: var(--text);",
+                "  font-weight: \(type.body.weight);",
+                "  margin-right: 0.08em;",
+                "}",
+            ]
+        }
         return lines.joined(separator: "\n") + "\n"
     }
 }

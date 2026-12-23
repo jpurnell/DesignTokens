@@ -73,6 +73,7 @@ extension Theme {
     /// - A rule weight, card border or padding, label gap, value halo or rule-to-title gap is negative or not a
     ///   number, or a decimals cap is negative.
     /// - A ramp has a dark version with a different number of steps from its light one.
+    /// - A drop cap sinks fewer than 2 or more than 6 lines.
     /// - The conformance is ``Conformance/strict`` and still carries ledger entries.
     var consistencyProblems: [String] {
         var problems: [String] = []
@@ -142,6 +143,9 @@ extension Theme {
         ]
         for (subject, length) in lengths where !(length.isFinite && length >= 0) {
             problems.append("\(subject) is negative or not a number (\(length))")
+        }
+        if let dropCap = structure.dropCap, !(2...6).contains(dropCap.lines) {
+            problems.append("structure.dropCap.lines is \(dropCap.lines), outside 2 to 6")
         }
         for kind in NumberKind.allCases {
             if let cap = structure.numbers[kind].maxDecimals, cap < 0 {
