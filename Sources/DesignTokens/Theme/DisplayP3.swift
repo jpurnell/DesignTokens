@@ -3,6 +3,9 @@ import FoundationEssentials
 #else
 import Foundation
 #endif
+#if canImport(Glibc)
+import Glibc
+#endif
 
 /// A colour in Display P3, the wide gamut of Apple's displays: what a renderer that can draw P3 draws in place of a
 /// colour's sRGB value. Added in 1.5.0.
@@ -67,7 +70,7 @@ public struct DisplayP3: Sendable, Hashable, Codable {
 
     private static func byte(_ linear: Double) -> UInt8 {
         let clamped = min(max(linear, 0), 1)
-        let encoded = clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * pow(clamped, 1 / 2.4) - 0.055
+        let encoded = clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * pow(clamped, 1.0 / 2.4) - 0.055
         let scaled = min(max((encoded * 255).rounded(), 0), 255)
         // Components are finite by construction, so the clamp holds; a NaN (which no clamp catches) would read as black.
         guard scaled.isFinite, let value = UInt8(exactly: scaled) else { return 0 }

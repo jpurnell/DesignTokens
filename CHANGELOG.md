@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- `DisplayP3`'s sRGB↔P3 gamma conversion failed to build on Linux: `pow` was ambiguous, because `FoundationEssentials` there exposes only `Decimal`'s `pow(Decimal, Int)`, not libm's `pow(Double, Double)`, and the file never imported `Glibc`. Fixed by importing `Glibc` when available, and by writing the exponent as `1.0 / 2.4` instead of `1 / 2.4` so the literal cannot itself be inferred as anything but `Double`. Verified building on Starscream (Linux x86_64, Swift 6.4.3), not just macOS.
+
 ## [1.5.0] - 2026-12-24
 
 ### Added
