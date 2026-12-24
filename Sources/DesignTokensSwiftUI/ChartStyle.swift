@@ -51,7 +51,7 @@ public struct ChartStyle: Sendable {
         if defersToSystemColors, theme.appearances == .both, let system = adaptive.system {
             return system.color
         }
-        return adaptive.value(in: appearance, increasedContrast: increasedContrast).color
+        return adaptive.drawn(in: appearance, increasedContrast: increasedContrast).color
     }
 
     /// The stored value (hex, alpha) for an adaptive colour in this style, for renderers that write strings

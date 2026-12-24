@@ -125,6 +125,9 @@ public struct Adaptive: Sendable, Hashable, Codable {
     public var darkIncreased: ColorValue?
     /// The Apple system colour this slot stands for, when it is one.
     public var system: SystemColorName?
+    /// What a wide-gamut renderer draws at standard contrast, when the colour has a Display P3 value. Set only through
+    /// ``withDisplayP3(light:dark:)``, which holds it to the sRGB values. Added in 1.5.0.
+    public internal(set) var displayP3: WideGamut?
 
     /// Creates an adaptive colour.
     public init(light: ColorValue, dark: ColorValue? = nil, lightIncreased: ColorValue? = nil,
@@ -175,9 +178,46 @@ public struct Adaptive: Sendable, Hashable, Codable {
         }
     }
 
-    /// The same colour with no dark values, for a light-only theme.
+    /// The same colour with no dark values, for a light-only theme. A light P3 value is kept; a dark one goes with
+    /// the dark value.
     public func strippingDark() -> Adaptive {
-        Adaptive(light: light, dark: nil, lightIncreased: lightIncreased, darkIncreased: nil, system: system)
+        var copy = Adaptive(light: light, dark: nil, lightIncreased: lightIncreased, darkIncreased: nil, system: system)
+        if let light = displayP3?.light { copy.displayP3 = WideGamut(light: light, dark: nil) }
+        return copy
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case light, dark, lightIncreased, darkIncreased, system, displayP3
+    }
+
+    /// Decodes a colour. A file whose P3 values do not convert to its sRGB values is refused, so a theme cannot draw
+    /// one colour and be measured as another.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(light: try c.decode(ColorValue.self, forKey: .light),
+                  dark: try c.decodeIfPresent(ColorValue.self, forKey: .dark),
+                  lightIncreased: try c.decodeIfPresent(ColorValue.self, forKey: .lightIncreased),
+                  darkIncreased: try c.decodeIfPresent(ColorValue.self, forKey: .darkIncreased),
+                  system: try c.decodeIfPresent(SystemColorName.self, forKey: .system))
+        if let wide = try c.decodeIfPresent(WideGamut.self, forKey: .displayP3) {
+            do {
+                self = try withDisplayP3(light: wide.light, dark: wide.dark)
+            } catch {
+                throw DecodingError.dataCorruptedError(forKey: .displayP3, in: c,
+                                                       debugDescription: "the Display P3 values do not match the sRGB values: \(error)")
+            }
+        }
+    }
+
+    /// Encodes the colour. A colour without P3 values writes exactly the keys it wrote before 1.5.0.
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(light, forKey: .light)
+        try c.encodeIfPresent(dark, forKey: .dark)
+        try c.encodeIfPresent(lightIncreased, forKey: .lightIncreased)
+        try c.encodeIfPresent(darkIncreased, forKey: .darkIncreased)
+        try c.encodeIfPresent(system, forKey: .system)
+        try c.encodeIfPresent(displayP3, forKey: .displayP3)
     }
 }
 

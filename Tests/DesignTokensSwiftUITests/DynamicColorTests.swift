@@ -104,6 +104,60 @@ struct DynamicColorTests {
         #expect(resolved(PlatformColorBox(native: clear.platformColor), dark: true, increased: false)[3] == 0)
     }
 
+    /// The colour as the system resolves it, in Display P3, to the asset catalog's three decimals.
+    private func resolvedP3(_ color: PlatformColorBox, dark: Bool) -> [Double] {
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        #if canImport(AppKit)
+        let appearance = NSAppearance(named: dark ? .darkAqua : .aqua) ?? NSAppearance.currentDrawing()
+        appearance.performAsCurrentDrawingAppearance {
+            color.native.usingColorSpace(.displayP3)?.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        }
+        #else
+        let resolved = color.native.resolvedColor(with: UITraitCollection(userInterfaceStyle: dark ? .dark : .light))
+        if let space = CGColorSpace(name: CGColorSpace.displayP3),
+           let c = resolved.cgColor.converted(to: space, intent: .defaultIntent, options: nil)?.components, c.count >= 3 {
+            red = c[0]; green = c[1]; blue = c[2]
+        }
+        #endif
+        return [red, green, blue].map { (Double($0) * 1000).rounded() / 1000 }
+    }
+
+    /// Whether two resolved P3 colours agree to the asset catalog's three decimals. Both sides are rounded to 1/1000 first,
+    /// so the tolerance only absorbs the representation of the decimal.
+    private func sameP3(_ a: [Double], _ b: [Double]) -> Bool {
+        a.count == b.count && zip(a, b).allSatisfy { abs($0 - $1) < 1e-9 }
+    }
+
+    @Test("a colour with Display P3 values draws them at standard contrast: the red wine's light value is outside sRGB")
+    func displayP3() throws {
+        let light = try #require(DisplayP3(red: 0.498, green: 0, blue: 0.090))
+        let dark = try #require(DisplayP3(red: 0.732, green: 0.097, blue: 0.218))
+        let wide = try Adaptive(light: 0x8B0010, dark: 0xCC0032, lightIncreased: 0x6E000C, darkIncreased: 0xFF8A94)
+            .withDisplayP3(light: light, dark: dark)
+        let color = PlatformColorBox(native: wide.platformColor)
+        #expect(sameP3(resolvedP3(color, dark: false), [0.498, 0, 0.090]))
+        #expect(sameP3(resolvedP3(color, dark: true), [0.732, 0.097, 0.218]))
+        #if canImport(UIKit)
+        // Increase Contrast draws the stored, measured value
+        #expect(resolved(color, dark: false, increased: true) == bytes(ColorValue(RGB(rgb: 0x6E000C))))
+        #endif
+        // the same colour without P3 does not draw the P3 red: the sRGB clamp is a different colour
+        let plain = PlatformColorBox(native: Adaptive(light: 0x8B0010, dark: 0xCC0032).platformColor)
+        #expect(!sameP3(resolvedP3(plain, dark: false), [0.498, 0, 0.090]))
+    }
+
+    #if canImport(AppKit)
+    @Test("on a Mac, Increase Contrast draws the stored value, not the P3 one")
+    func displayP3IncreasedOnMac() throws {
+        let redWine = try #require(DisplayP3(red: 0.498, green: 0, blue: 0.090))
+        let wide = try Adaptive(light: 0x8B0010, dark: 0xCC0032, lightIncreased: 0x6E000C, darkIncreased: 0xFF8A94)
+            .withDisplayP3(light: redWine, dark: nil)
+        let appearance = try #require(NSAppearance(named: .aqua))
+        #expect(wide.drawn(for: appearance, systemIncreasesContrast: true) == .srgb(ColorValue(RGB(rgb: 0x6E000C))))
+        #expect(wide.drawn(for: appearance, systemIncreasesContrast: false) == .displayP3(redWine, alpha: 1))
+    }
+    #endif
+
     @Test("every Swiss role resolves to the model's value in every appearance")
     func swissRoles() {
         for role in ColorRole.allCases {

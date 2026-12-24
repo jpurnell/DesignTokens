@@ -37,7 +37,7 @@ extension Adaptive {
     var platformColor: NSColor {
         let adaptive = self
         return NSColor(name: nil) { appearance in
-            NSColor(adaptive.value(for: appearance, systemIncreasesContrast: NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast).color)
+            adaptive.drawn(for: appearance, systemIncreasesContrast: NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast).nsColor
         }
     }
 
@@ -50,6 +50,14 @@ extension Adaptive {
         let increased = match == .accessibilityHighContrastDarkAqua || match == .accessibilityHighContrastAqua || systemIncreasesContrast
         return value(in: dark ? .dark : .light, increasedContrast: increased)
     }
+
+    /// What an appearance draws: the P3 value where the colour has one for it, else the stored value (``value(for:systemIncreasesContrast:)``).
+    func drawn(for appearance: NSAppearance, systemIncreasesContrast: Bool) -> DrawnColour {
+        let match = appearance.bestMatch(from: [.darkAqua, .aqua, .accessibilityHighContrastDarkAqua, .accessibilityHighContrastAqua])
+        let dark = match == .darkAqua || match == .accessibilityHighContrastDarkAqua
+        let increased = match == .accessibilityHighContrastDarkAqua || match == .accessibilityHighContrastAqua || systemIncreasesContrast
+        return drawn(in: dark ? .dark : .light, increasedContrast: increased)
+    }
 }
 #elseif canImport(UIKit) && !os(watchOS)
 @available(iOS 17.0, visionOS 1.0, tvOS 17.0, *)
@@ -58,8 +66,8 @@ extension Adaptive {
     var platformColor: UIColor {
         let adaptive = self
         return UIColor { traits in
-            UIColor(adaptive.value(in: traits.userInterfaceStyle == .dark ? .dark : .light,
-                                   increasedContrast: traits.accessibilityContrast == .high).color)
+            adaptive.drawn(in: traits.userInterfaceStyle == .dark ? .dark : .light,
+                           increasedContrast: traits.accessibilityContrast == .high).uiColor
         }
     }
 }

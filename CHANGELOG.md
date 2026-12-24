@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+- **Display P3 colours.** `Adaptive.withDisplayP3(light:dark:)` attaches a `DisplayP3` value to a colour's standard light and dark appearances, for colours outside sRGB (a host application's wine reds). Every check still measures the sRGB value, and the method refuses a P3 value whose sRGB conversion, clamped and rounded, is not the stored value (`WideGamutError.mismatch`), or a dark P3 value on a colour with no dark value (`.darkWithoutDark`). A theme file is held to the same rule when it is decoded. `Adaptive.displayP3(in:increasedContrast:)` gives the value to draw; with Increase Contrast on it is always `nil`, because those values are authored to be measured. A colour without P3 encodes exactly as before, so no existing theme file changes.
+- DesignTokensSwiftUI draws the P3 value where a colour has one, through `ChartStyle`, `Adaptive.dynamicColor`, and the AppKit and UIKit dynamic colours. Theme CSS keeps the sRGB value for now.
+
 ## [1.4.1] - 2026-12-23
 
 ### Fixed
