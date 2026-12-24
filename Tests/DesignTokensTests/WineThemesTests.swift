@@ -111,6 +111,12 @@ struct WineThemesTests {
         // attention: the warning red, also "not significant"
         #expect(Self.slots(palette.warning) == ["#8B0010", "#F54458", "#6E000C", "#FF8A94"])
         #expect(Self.slots(palette.negative) == ["#8B0010", "#F54458", "#6E000C", "#FF8A94"])
+        // The application drew the warning red from its AccentColor asset: Display P3 (0.498, 0, 0.090) in light, a plain
+        // sRGB #F54458 in dark (AccentColor.colorset's Contents.json). Since 1.5.1 the theme carries the same.
+        for role in [palette.warning, palette.negative] {
+            #expect(Self.close(Self.components(role.displayP3?.light), [0.498, 0.000, 0.090]))
+            #expect(role.displayP3?.dark == nil)
+        }
         // significant: the darkened and lightened viridian
         #expect(Self.slots(palette.positive) == ["#007A64", "#26B595", "#005C4B", "#5EE0C0"])
         #expect(Self.slots(palette.background) == ["#FFFFFF", "#000000", "#FFFFFF", "#000000"])

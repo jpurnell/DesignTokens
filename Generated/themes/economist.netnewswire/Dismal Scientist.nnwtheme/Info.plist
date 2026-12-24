@@ -11,9 +11,9 @@
 	<key>CreatorName</key>
 	<string>Justin Purnell</string>
 	<key>Version</key>
-	<integer>10500</integer>
+	<integer>10501</integer>
 	<key>CFBundleShortVersionString</key>
-	<string>1.5.0</string>
+	<string>1.5.1</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2026 Justin Purnell</string>
 </dict>

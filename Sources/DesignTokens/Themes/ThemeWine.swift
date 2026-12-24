@@ -124,8 +124,10 @@ public enum WineThemes {
     static let ink = Adaptive(light: 0x000000, dark: 0xFFFFFF, lightIncreased: 0x000000, darkIncreased: 0xFFFFFF)
     /// Secondary text the application draws itself, in place of `secondaryLabel` (under 4.5:1 on the grouped surface).
     static let secondaryInk = Adaptive(light: 0x5C5C61, dark: 0xAEAEB2, lightIncreased: 0x000000, darkIncreased: 0xFFFFFF)
-    /// The warning red, the same in every theme.
-    static let attention = Adaptive(light: 0x8B0010, dark: 0xF54458, lightIncreased: 0x6E000C, darkIncreased: 0xFF8A94)
+    /// The warning red, the same in every theme. Its light value is the AccentColor asset's Display P3 red, which the
+    /// application drew it from (1.5.1); dark is the asset's plain sRGB value.
+    static let attention = wide(Adaptive(light: 0x8B0010, dark: 0xF54458, lightIncreased: 0x6E000C, darkIncreased: 0xFF8A94),
+                                light: p3(0.498, 0.000, 0.090), dark: nil)
     /// A significant correlation: viridian, darkened in light and lightened in dark to pass as text.
     static let significant = Adaptive(light: 0x007A64, dark: 0x26B595, lightIncreased: 0x005C4B, darkIncreased: 0x5EE0C0)
     /// White on the light appearances' dark accents, black on the dark appearances' bright ones.

@@ -423,6 +423,13 @@
     "negative" : {
       "dark" : "#F54458",
       "darkIncreased" : "#FF8A94",
+      "displayP3" : {
+        "light" : {
+          "blue" : 0.09,
+          "green" : 0,
+          "red" : 0.498
+        }
+      },
       "light" : "#8B0010",
       "lightIncreased" : "#6E000C"
     },
@@ -644,6 +651,13 @@
     "warning" : {
       "dark" : "#F54458",
       "darkIncreased" : "#FF8A94",
+      "displayP3" : {
+        "light" : {
+          "blue" : 0.09,
+          "green" : 0,
+          "red" : 0.498
+        }
+      },
       "light" : "#8B0010",
       "lightIncreased" : "#6E000C"
     }

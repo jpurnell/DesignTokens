@@ -2,7 +2,10 @@
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-24
+
 ### Fixed
+- The wine themes' warning red (`warning` and `negative`, the same in all six) carries the Display P3 light value the host application drew it in, its AccentColor asset's (0.498, 0, 0.090), so an application drawing it from the theme draws what it drew before. 1.5.0 carried it as sRGB only, the asset's value clamped. Dark keeps no P3 value: the asset's dark is a plain sRGB #F54458. The six `wine-*.json` files gain the value; every other generated file changes only its version stamp. `WineThemesTests` checks it against the asset's components.
 - `DisplayP3`'s sRGB↔P3 gamma conversion failed to build on Linux: `pow` was ambiguous, because `FoundationEssentials` there exposes only `Decimal`'s `pow(Decimal, Int)`, not libm's `pow(Double, Double)`, and the file never imported `Glibc`. Fixed by importing `Glibc` when available, and by writing the exponent as `1.0 / 2.4` instead of `1 / 2.4` so the literal cannot itself be inferred as anything but `Double`. Verified building on Starscream (Linux x86_64, Swift 6.4.3), not just macOS.
 
 ## [1.5.0] - 2026-12-24
@@ -949,7 +952,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.5.0...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.5.1...HEAD
+[1.5.1]: https://github.com/jpurnell/DesignTokens/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/jpurnell/DesignTokens/compare/1.4.1...1.5.0
 [1.4.1]: https://github.com/jpurnell/DesignTokens/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/jpurnell/DesignTokens/compare/1.3.0...1.4.0
