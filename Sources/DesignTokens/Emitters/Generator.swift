@@ -230,14 +230,31 @@ public enum Generator {
         return files.map(\.path)
     }
 
+    /// Whether `output` is `working` or inside it, compared as real locations: each is resolved through symbolic links first,
+    /// so a path reached through a link (on macOS `/tmp` is one to `/private/tmp`) is judged by where it leads. An output that
+    /// does not exist yet is resolved from its nearest existing parent.
+    static func isWithin(_ output: URL, working: URL) -> Bool {
+        let inner = realComponents(output), outer = realComponents(working)
+        return inner.count >= outer.count && Array(inner.prefix(outer.count)) == outer
+    }
+
+    /// A path's components with every symbolic link in its existing part resolved, and the part that does not exist yet
+    /// appended as written. Iterative, bounded by the path's depth.
+    private static func realComponents(_ url: URL) -> [String] {
+        var existing = url.standardizedFileURL
+        var missing: [String] = []
+        while !FileManager.default.fileExists(atPath: existing.path), existing.pathComponents.count > 1 {
+            missing.insert(existing.lastPathComponent, at: 0)
+            existing = existing.deletingLastPathComponent()
+        }
+        return existing.resolvingSymlinksInPath().pathComponents + missing
+    }
+
     /// What `--embed-installed-fonts` reads fonts with, once the request is allowed: NetNewsWire only, and outside the working directory.
     private static func embeddingReader(formats: Set<GeneratedFormat>?, base: URL) throws -> @Sendable (Theme) throws -> FontEmbedding {
         guard formats?.contains(.netnewswire) == true else { throw GeneratorError.embedNeedsNetNewsWire }
-        let output = base.standardizedFileURL.path
-        let working = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true).standardizedFileURL.path
-        guard output != working, !output.hasPrefix(working.hasSuffix("/") ? working : working + "/") else {
-            throw GeneratorError.embedInsideWorkingDirectory(output)
-        }
+        let working = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+        guard !isWithin(base, working: working) else { throw GeneratorError.embedInsideWorkingDirectory(base.path) }
         #if canImport(CoreText)
         return { try InstalledFonts.embedding(for: $0) }
         #else

@@ -122,6 +122,29 @@ struct NetNewsWireFontsTests {
         }
     }
 
+    /// The guard compares real locations. A directory reached through a symbolic link to the working directory is inside it
+    /// (on macOS `/tmp` is a link to `/private/tmp`, and a checkout there wrote its probe through the link before 1.5.1).
+    @Test("--embed-installed-fonts: a path through a symbolic link into the working directory counts as inside it")
+    func embedGuardResolvesLinks() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("embed-guard-\(UUID().uuidString)", isDirectory: true)
+        let working = root.appendingPathComponent("repo", isDirectory: true)
+        let outside = root.appendingPathComponent("elsewhere", isDirectory: true)
+        let link = root.appendingPathComponent("link", isDirectory: true)
+        try FileManager.default.createDirectory(at: working, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: working)
+        defer { try? FileManager.default.removeItem(at: root) }
+        // Not yet existing, reached through the link: inside.
+        #expect(Generator.isWithin(link.appendingPathComponent("Generated"), working: working))
+        // The link itself names the working directory.
+        #expect(Generator.isWithin(link, working: working))
+        // The working directory named through the link, the output named directly: inside.
+        #expect(Generator.isWithin(working.appendingPathComponent("probe"), working: link))
+        // A sibling whose name starts with the working directory's is not inside it.
+        #expect(!Generator.isWithin(root.appendingPathComponent("repo-other"), working: working))
+        #expect(!Generator.isWithin(outside.appendingPathComponent("Generated"), working: working))
+    }
+
     #if canImport(CoreText)
     @Test("an installed family is read as its files: Courier New in four faces, TrueType")
     func installedCourierNew() throws {
