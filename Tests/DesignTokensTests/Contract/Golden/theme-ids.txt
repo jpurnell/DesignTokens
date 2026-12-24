@@ -14,3 +14,9 @@ princeton2000
 swiss
 system7
 water
+wine-champagne
+wine-monochrome
+wine-red
+wine-rose
+wine-sauterne
+wine-system

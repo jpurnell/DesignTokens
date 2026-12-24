@@ -34,7 +34,9 @@ theme palette.diverging
 theme palette.extraRamps
 theme palette.extras
 theme palette.ink
+theme palette.labelTogether
 theme palette.link
+theme palette.maxSeriesPerChart
 theme palette.muted
 theme palette.negative
 theme palette.onAccent
@@ -44,6 +46,7 @@ theme palette.rule
 theme palette.secondaryInk
 theme palette.sequential
 theme palette.series
+theme palette.seriesOrder
 theme palette.surface
 theme palette.warning
 theme scrollBar

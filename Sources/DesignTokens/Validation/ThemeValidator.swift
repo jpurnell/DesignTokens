@@ -167,14 +167,47 @@ public enum ThemeValidator {
     /// increased-contrast value for a series. Checks: series band, chroma, colour-vision and normal
     /// separation, mark contrast on the background and surface; ramps; text, accent, status and
     /// on-accent contrast; structure.
+    ///
+    /// A theme in ``SeriesOrder/Mode/entityOrder`` (1.5.0) has its separation checked on every pair, not only neighbours, and
+    /// each pair that needs a secondary encoding must be in its ``SeriesOrder/labelRequired``, as for an app palette.
     public static func validate(_ theme: Theme) -> [Finding] {
         var findings = structureFindings(theme)
+        let order = theme.palette.seriesOrder
+        let pairs: PairSelection = order?.mode == .entityOrder ? .all : .adjacent
         let appearances = validatedAppearances(theme)
         for (position, appearance) in appearances.enumerated() {
-            findings += seriesFindings(theme, series: theme.palette.series, appearance: appearance, pairs: .adjacent,
+            findings += seriesFindings(theme, series: theme.palette.series, appearance: appearance, pairs: pairs,
                                        includeCount: position == 0)
             findings += roleFindings(theme, appearance: appearance)
             findings += rampFindings(theme, appearance: appearance)
+        }
+        if let order, order.mode == .entityOrder {
+            findings += labelFindings(theme, listed: order.labelRequired, pairs: pairs)
+        }
+        return findings
+    }
+
+    /// The label-requirement findings of an entity-ordered series: an unlisted pair that needs labels fails, a listed pair naming
+    /// an unknown series fails, and a listed pair that does not need labels is stale.
+    static func labelFindings(_ theme: Theme, listed: [SeriesPair], pairs: PairSelection) -> [Finding] {
+        var findings: [Finding] = []
+        let required = requiredPairs(theme, pairs: pairs)
+        let names = Set(theme.palette.series.map(\.name))
+        func key(_ a: String, _ b: String) -> Set<String> { [a, b] }
+        let requiredKeys = Set(required.map { key($0.first, $0.second) })
+        for pair in required where !listed.contains(where: { key($0.first, $0.second) == key(pair.first, pair.second) }) {
+            findings.append(Finding(severity: .fail, check: .labelRequired, appearance: .light,
+                                    subject: "\(pair.first) / \(pair.second)", measured: 0, threshold: 1))
+        }
+        for entry in listed {
+            if !names.contains(entry.first) || !names.contains(entry.second) {
+                findings.append(Finding(severity: .fail, check: .labelRequired, appearance: .light,
+                                        subject: "\(entry.first) / \(entry.second) (unknown series)", measured: 0, threshold: 1))
+            } else if !requiredKeys.contains(key(entry.first, entry.second)) {
+                findings.append(Finding(severity: .warn, check: .labelRequired, appearance: .light,
+                                        subject: "\(entry.first) / \(entry.second) (stale: the pair does not need labels)",
+                                        measured: 0, threshold: 1))
+            }
         }
         return findings
     }
@@ -218,6 +251,11 @@ public enum ThemeValidator {
         for (subject, weight) in weights where !(weight >= 0) { add(subject, weight, 0) }
         if rules.title.weight > 0, rules.title.position == .none { add("rules.title.position", rules.title.weight, 0) }
         if rules.title.weight == 0, rules.title.position != .none { add("rules.title.weight", 0, 0) }
+        if let maximum = theme.palette.maxSeriesPerChart, maximum < 1 { add("palette.maxSeriesPerChart", Double(maximum), 1) }
+        let names = Set(theme.palette.series.map(\.name))
+        for pair in theme.palette.labelTogether ?? [] where !names.contains(pair.first) || !names.contains(pair.second) {
+            add("palette.labelTogether \(pair.first) / \(pair.second) (unknown series)", 0, 1)
+        }
         return out
     }
 

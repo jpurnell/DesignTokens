@@ -288,7 +288,8 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
     /// The theme with an app's own accent and series on top. Structure and surfaces are kept.
     ///
     /// The result's id is `"<theme id>+<app id>"` and its name `"<name> (<app id>)"`. Whatever the app
-    /// palette leaves `nil` stays as the theme has it. The result's ``conformance`` is ``Conformance/strict``:
+    /// palette leaves `nil` stays as the theme has it. Since 1.5.0 its series rules carry over too: an entity order, a
+    /// per-chart limit and pairs labelled together (a validated order, no limit and no pairs add nothing). The result's ``conformance`` is ``Conformance/strict``:
     /// the receiver's ledger describes its own colours, not these. This is a copy; the receiver is unchanged.
     ///
     /// **The result is always a valid theme** (``appearanceIssues`` is empty), and the rule that makes it so is
@@ -315,6 +316,9 @@ public struct Theme: Sendable, Hashable, Codable, Identifiable {
         if let surface = app.surface { copy.palette.surface = surface }
         if let sequential = app.sequential { copy.palette.sequential = sequential }
         if let diverging = app.diverging { copy.palette.diverging = diverging }
+        if app.seriesOrder.mode == .entityOrder { copy.palette.seriesOrder = app.seriesOrder }
+        if let maximum = app.maxSeriesPerChart { copy.palette.maxSeriesPerChart = maximum }
+        if !app.labelTogether.isEmpty { copy.palette.labelTogether = app.labelTogether }
         for text in app.textRoles {
             if let role = ColorRole(rawValue: text.name), AppPalette.overridableTextRoles.contains(role) {
                 copy.palette[role] = text.color

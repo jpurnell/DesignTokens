@@ -30,6 +30,23 @@ struct ChartStyleColourTests {
             && abs(Double(resolved.opacity) - value.alpha) <= half
     }
 
+    /// Whether a resolved colour is what an adaptive colour draws in a mode: its Display P3 value where it has one (1.5.0),
+    /// converted to extended sRGB by Core Graphics, not by the package; otherwise its stored value.
+    private func matches(_ resolved: Color.Resolved, _ adaptive: Adaptive, dark: Bool, increased: Bool) -> Bool {
+        let value = adaptive.value(in: dark ? .dark : .light, increasedContrast: increased)
+        guard let p3 = adaptive.displayP3(in: dark ? .dark : .light, increasedContrast: increased) else {
+            return matches(resolved, value)
+        }
+        guard let space = CGColorSpace(name: CGColorSpace.displayP3), let extended = CGColorSpace(name: CGColorSpace.extendedSRGB),
+              let source = CGColor(colorSpace: space, components: [p3.red, p3.green, p3.blue, value.alpha]),
+              let c = source.converted(to: extended, intent: .defaultIntent, options: nil)?.components, c.count == 4 else {
+            return false
+        }
+        let half = 0.5 / 255.0
+        return abs(Double(resolved.red) - Double(c[0])) <= half && abs(Double(resolved.green) - Double(c[1])) <= half
+            && abs(Double(resolved.blue) - Double(c[2])) <= half && abs(Double(resolved.opacity) - Double(c[3])) <= half
+    }
+
     @Test("a stored colour resolves to its own channels: #FF8D28 is 1.0, 141/255, 40/255")
     func channelsAreSRGBEncoded() {
         let resolved = resolve(ColorValue(hex: "#FF8D28")?.color ?? .black, dark: false, increased: false)
@@ -46,23 +63,26 @@ struct ChartStyleColourTests {
                 let style = ChartStyle(theme: theme, appearance: mode.dark ? .dark : .light,
                                        increasedContrast: mode.increased, defersToSystemColors: false)
                 for role in ColorRole.allCases {
-                    let expected = theme.palette[role].value(in: mode.dark ? .dark : .light, increasedContrast: mode.increased)
+                    let adaptive = theme.palette[role]
                     // Resolved in the matching environment, and in the opposite one: a stored colour must not move.
-                    #expect(matches(resolve(style.color(role), dark: mode.dark, increased: mode.increased), expected),
+                    #expect(matches(resolve(style.color(role), dark: mode.dark, increased: mode.increased), adaptive,
+                                    dark: mode.dark, increased: mode.increased),
                             "\(theme.id) \(role.rawValue) dark=\(mode.dark) hc=\(mode.increased)")
-                    #expect(matches(resolve(style.color(role), dark: !mode.dark, increased: !mode.increased), expected),
+                    #expect(matches(resolve(style.color(role), dark: !mode.dark, increased: !mode.increased), adaptive,
+                                    dark: mode.dark, increased: mode.increased),
                             "\(theme.id) \(role.rawValue) is fixed, not dynamic")
                 }
                 for (index, entry) in theme.palette.series.enumerated() {
                     let expected = entry.color.value(in: mode.dark ? .dark : .light, increasedContrast: mode.increased)
-                    #expect(matches(resolve(style.series(index), dark: mode.dark, increased: mode.increased), expected),
+                    #expect(matches(resolve(style.series(index), dark: mode.dark, increased: mode.increased), entry.color,
+                                    dark: mode.dark, increased: mode.increased),
                             "\(theme.id) series \(entry.name) dark=\(mode.dark) hc=\(mode.increased)")
                     #expect(style.seriesValue(index) == expected)
                 }
                 for (name, adaptive) in theme.palette.extras {
-                    let expected = adaptive.value(in: mode.dark ? .dark : .light, increasedContrast: mode.increased)
                     let color = try #require(style.extra(name), "\(theme.id) extra \(name)")
-                    #expect(matches(resolve(color, dark: mode.dark, increased: mode.increased), expected), "\(theme.id) extra \(name)")
+                    #expect(matches(resolve(color, dark: mode.dark, increased: mode.increased), adaptive, dark: mode.dark,
+                                    increased: mode.increased), "\(theme.id) extra \(name)")
                 }
             }
         }

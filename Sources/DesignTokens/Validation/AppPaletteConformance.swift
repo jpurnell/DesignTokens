@@ -213,15 +213,24 @@ public extension AppPalette {
     ///   - names: The series the chart plots.
     ///   - labelled: The series the chart labels directly.
     func chartViolations(plotting names: [String], labelled: Set<String> = []) -> [ChartRuleViolation] {
+        ChartRules.violations(plotting: names, labelled: labelled, limit: maxSeriesPerChart ?? ValidationThresholds.maxSeries,
+                              known: Set((series ?? []).map(\.name)), pairs: labelTogether + seriesOrder.labelRequired)
+    }
+}
+
+/// The chart rules shared by ``AppPalette`` and ``ThemePalette``.
+enum ChartRules {
+    /// Too many series, unknown series (once each, in plotting order), then pairs plotted together and not both labelled.
+    /// A repeated name is one series. Pure: it measures nothing.
+    static func violations(plotting names: [String], labelled: Set<String>, limit: Int, known: Set<String>,
+                           pairs: [SeriesPair]) -> [ChartRuleViolation] {
         var out: [ChartRuleViolation] = []
         var distinct: [String] = []
         for name in names where !distinct.contains(name) { distinct.append(name) }
-        let limit = maxSeriesPerChart ?? ValidationThresholds.maxSeries
         if distinct.count > limit { out.append(.tooManySeries(plotted: distinct.count, max: limit)) }
-        let known = Set((series ?? []).map(\.name))
         for name in distinct where !known.contains(name) { out.append(.unknownSeries(name)) }
         var seen = Set<Set<String>>()
-        for pair in labelTogether + seriesOrder.labelRequired {
+        for pair in pairs {
             guard distinct.contains(pair.first), distinct.contains(pair.second) else { continue }
             guard seen.insert([pair.first, pair.second]).inserted else { continue }
             if !labelled.contains(pair.first) || !labelled.contains(pair.second) { out.append(.unlabelledPair(pair)) }

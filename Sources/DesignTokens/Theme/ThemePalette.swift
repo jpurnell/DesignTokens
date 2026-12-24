@@ -120,8 +120,19 @@ public struct ThemePalette: Sendable, Hashable, Codable {
     /// Per-chart gradient overrides, keyed by chart gradient key (`"efficientfrontier"`): the name of the
     /// ramp (`"sharpe"`) in ``extraRamps``, ``sequential`` or ``diverging``. Added in 0.5.0.
     public var rampOverrides: [String: String]
+    /// How the series are ordered, or `nil` for an order chosen so neighbours separate (``SeriesOrder/validatedOrder``, every
+    /// theme before 1.5.0). With ``SeriesOrder/Mode/entityOrder`` the validator compares every pair and requires each failing one in
+    /// ``SeriesOrder/labelRequired``. Added in 1.5.0; absent writes no key.
+    public var seriesOrder: SeriesOrder?
+    /// The most series one chart may plot, or `nil` for the method's eight (``ValidationThresholds/maxSeries``). A limit per
+    /// chart, not a palette size. Added in 1.5.0; absent writes no key.
+    public var maxSeriesPerChart: Int?
+    /// Pairs that must be labelled directly wherever a chart plots both, by the theme's own rule, or `nil` for none. Added in
+    /// 1.5.0; absent writes no key.
+    public var labelTogether: [SeriesPair]?
 
-    /// Creates a palette.
+    /// Creates a palette. The series rules added in 1.5.0 (``seriesOrder``, ``maxSeriesPerChart``, ``labelTogether``) start
+    /// `nil` and are set as properties: adding them here would have removed this initialiser's 1.x signature.
     public init(ink: Adaptive, secondaryInk: Adaptive, background: Adaptive, surface: Adaptive, rule: Adaptive,
                 accent: Adaptive, onAccent: Adaptive, link: Adaptive, positive: Adaptive, negative: Adaptive,
                 warning: Adaptive, muted: Adaptive, series: [NamedAdaptive], sequential: Ramp, diverging: Ramp,
@@ -151,10 +162,12 @@ public struct ThemePalette: Sendable, Hashable, Codable {
     private enum CodingKeys: String, CodingKey {
         case ink, secondaryInk, background, surface, rule, accent, onAccent, link, positive, negative, warning, muted
         case series, sequential, diverging, extraRamps, extras, colourOverrides, rampOverrides
+        case seriesOrder, maxSeriesPerChart, labelTogether
     }
 
     /// Decodes a palette. Every field is required, including `extras`, `colourOverrides` and `rampOverrides`
-    /// (added in 0.5.0, so JSON written by 0.4.0 no longer decodes: nothing wrote theme JSON before 0.6.0's emitters).
+    /// (added in 0.5.0, so JSON written by 0.4.0 no longer decodes: nothing wrote theme JSON before 0.6.0's emitters). The series
+    /// rules added in 1.5.0 are optional.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         ink = try c.decode(Adaptive.self, forKey: .ink)
@@ -176,6 +189,22 @@ public struct ThemePalette: Sendable, Hashable, Codable {
         extras = try c.decode([String: Adaptive].self, forKey: .extras)
         colourOverrides = try c.decode([String: ColourReference].self, forKey: .colourOverrides)
         rampOverrides = try c.decode([String: String].self, forKey: .rampOverrides)
+        seriesOrder = try c.decodeIfPresent(SeriesOrder.self, forKey: .seriesOrder)
+        maxSeriesPerChart = try c.decodeIfPresent(Int.self, forKey: .maxSeriesPerChart)
+        labelTogether = try c.decodeIfPresent([SeriesPair].self, forKey: .labelTogether)
+    }
+
+    /// The rules a chart plotting `names` breaks: too many series, unknown series, then pairs that must be labelled
+    /// (``labelTogether`` and the entity order's ``SeriesOrder/labelRequired``). The same rule as
+    /// ``AppPalette/chartViolations(plotting:labelled:)``, for a theme that carries its own. Added in 1.5.0.
+    ///
+    /// - Parameters:
+    ///   - names: The series the chart plots.
+    ///   - labelled: The series the chart labels directly.
+    public func chartViolations(plotting names: [String], labelled: Set<String> = []) -> [ChartRuleViolation] {
+        ChartRules.violations(plotting: names, labelled: labelled, limit: maxSeriesPerChart ?? ValidationThresholds.maxSeries,
+                              known: Set(series.map(\.name)),
+                              pairs: (labelTogether ?? []) + (seriesOrder?.labelRequired ?? []))
     }
 
     /// The colour for a role.

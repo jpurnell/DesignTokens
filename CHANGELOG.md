@@ -2,9 +2,17 @@
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
 ### Added
+- **The six wine themes:** `Theme.wineRed`, `.wineChampagne`, `.wineSauterne`, `.wineRose`, `.wineMonochrome` and `.wineSystem`, ids `wine-red` … `wine-system`, names "Red Wine", "Champagne", "Sauterne", "Rosé", "Monochrome" and "System", registered after Liquid Glass (22 themes). They are a host application's six looks, brought in unchanged: every colour is the one the application declared, every wide-gamut value is its asset catalog's, and each theme's ledger is the application's 41 accepted findings for the seven wine types, exactly, with nothing added. `WineThemes` documents the mapping (attention is `warning` and `negative`, significant is `positive`, the gauge's ends are `extras["scale"]` and `extras["gaugeStart"]`, the heat map is `sequential`) and names the extras' keys. Chosen here and not the application's: `rule` (iOS's separator), `muted` (iOS's system grey) and `diverging` (Swiss's). Every emitter writes them; `Generated/themes/` gains 54 files. `WineThemesTests` checks every value against the application's, copied from its source at a pinned commit.
+- **`Structure.system`: the platform's own look.** Every text role defers to a Dynamic Type style (titles `headline`, axis and series labels `caption` and `caption2`, UI text `body`, `headline` and `title`), with the iOS Large sizes as the fallback numbers; platform-automatic gridlines, flat square bars, no title rule, a legend, the value axis trailing. Its mark sizes are Swift Charts' defaults as assumed, not measured: the pixel probe belongs to the release that first draws a chart from it.
+- **A theme's own series rules:** `ThemePalette.seriesOrder`, `maxSeriesPerChart` and `labelTogether`, optional and written only when set, so no existing theme file changes. In entity order, `ThemeValidator.validate(_:)` measures every pair and requires each failing one in `labelRequired` (an unlisted pair fails, a stale one warns), as it already did for an app palette; a limit under one or a labelled pair naming an unknown series is a structure failure. `ThemePalette.chartViolations(plotting:labelled:)` applies them, as `AppPalette`'s does. `Theme.composed(with:)` carries an app palette's entity order, limit and pairs onto the theme. `Contract/Golden/json-keys.txt` gains the three keys and `theme-ids.txt` the six ids (reviewed additions).
 - **Display P3 colours.** `Adaptive.withDisplayP3(light:dark:)` attaches a `DisplayP3` value to a colour's standard light and dark appearances, for colours outside sRGB (a host application's wine reds). Every check still measures the sRGB value, and the method refuses a P3 value whose sRGB conversion, clamped and rounded, is not the stored value (`WideGamutError.mismatch`), or a dark P3 value on a colour with no dark value (`.darkWithoutDark`). A theme file is held to the same rule when it is decoded. `Adaptive.displayP3(in:increasedContrast:)` gives the value to draw; with Increase Contrast on it is always `nil`, because those values are authored to be measured. A colour without P3 encodes exactly as before, so no existing theme file changes.
 - DesignTokensSwiftUI draws the P3 value where a colour has one, through `ChartStyle`, `Adaptive.dynamicColor`, and the AppKit and UIKit dynamic colours. Theme CSS keeps the sRGB value for now.
+
+### Fixed
+- `STABILITY.md` classifies the four public enums 1.4.0 added (`Format` and `NetNewsWireEmitError` open, `InstalledFonts` and `NetNewsWireEmitter` namespaces), and this release's `WideGamutError` (open) and `WineThemes` (a namespace). The API-stability workflow had failed on 1.4.0 and 1.4.1 for want of them.
 
 ## [1.4.1] - 2026-12-23
 
@@ -938,7 +946,8 @@ Additive. `Generated/tokens.css` and `tokens.json` are byte-identical to 0.3.0 (
   selectors honour Bootstrap's `data-bs-theme` as well as `data-theme`.
 - Palette tests: fixed order (validated for adjacency and colour-vision separation; fails the lightness band for the slots listed under 0.4.0), adjacent OKLab distance of at least 15, contrast of label on background.
 
-[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.4.1...HEAD
+[Unreleased]: https://github.com/jpurnell/DesignTokens/compare/1.5.0...HEAD
+[1.5.0]: https://github.com/jpurnell/DesignTokens/compare/1.4.1...1.5.0
 [1.4.1]: https://github.com/jpurnell/DesignTokens/compare/1.4.0...1.4.1
 [1.4.0]: https://github.com/jpurnell/DesignTokens/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/jpurnell/DesignTokens/compare/1.2.0...1.3.0

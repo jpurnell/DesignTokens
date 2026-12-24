@@ -49,23 +49,23 @@ Adding a case to a public enum breaks a consumer's exhaustive `switch`. So every
 
 **Open** (every other public enum with cases): `AppearanceSupport`, `BarFill`, `BlogStatus`, `CVDKindName`, `CVDState`,
 `CardChrome`, `ChartRuleViolation`, `Check`, `ChipShape`, `ChipTone`, `ColorRole`, `ColorToken`, `ComponentState`,
-`ContrastKind`, `CornerRadius`, `EmphasisDefault`, `Fidelity`, `FontFamilyRef`, `FontPlan`, `GeneratedFormat`,
+`ContrastKind`, `CornerRadius`, `EmphasisDefault`, `Fidelity`, `FontFamilyRef`, `FontPlan`, `Format`, `GeneratedFormat`,
 `GeneratorError`, `GlassEmitError`, `GridlineStyle`, `IconError`, `ImageBleedMode`, `ImageDPIStatus`, `ImageFitDecision`,
-`ImageHeightBasis`, `Kind`, `LineEnd`, `MarkFill`, `MinimumDPIAction`, `Mode`, `NumberKind`, `PairSelection`,
+`ImageHeightBasis`, `Kind`, `LineEnd`, `MarkFill`, `MinimumDPIAction`, `Mode`, `NetNewsWireEmitError`, `NumberKind`, `PairSelection`,
 `PaperClassName`, `PlatformTextStyle`, `PrintInkMode`, `PrintTokenError`, `Reason`, `Resolved`, `Rule`, `ScalePolicy`,
 `Scope`, `SeriesLabeling`, `StatusKind`, `StatusTreatment`, `Style`, `SurfaceError`, `SurfaceLayer`, `SurfaceLayerPaint`,
 `SurfaceRole`, `SwissCardChrome`, `SwissSegmentedPresentation`, `SwissTableNarrow`, `SystemColorName`, `SystemFontDesign`,
-`ThemeEmitError`, `ThemeError`, `ThemedButtonRole`, `TitleRulePosition`, `Tone`, `TumblrThemeError`, `TypeRole`, `TypeStyle`,
+`ThemeEmitError`, `ThemeError`, `WideGamutError`, `ThemedButtonRole`, `TitleRulePosition`, `Tone`, `TumblrThemeError`, `TypeRole`, `TypeStyle`,
 `UIInk`, `UIRole`, `ValidationAppearance`, `ValidationInputError`, `ValueLabels`, `Weight`, `WindowControl`.
 
 **Namespaces** (an `enum` with no cases, used to group functions; there is nothing to switch on): `ANSIEmitter`,
 `BlogChecker`, `Breakpoints`, `BrowserSupport`, `CSSEmitter`, `ComponentsCSSEmitter`, `DesignTokens`, `DesignTokensSwiftUI`,
 `Fingerprint`, `FontStack`, `GTKEmitter`, `GalleryBackdrop`, `GalleryEmitter`, `Generator`, `GlassEmitter`, `Grid`,
-`IconEmitter`, `JSONEmitter`, `KeyValueGeometry`, `NoTextRoles`, `Palette`, `PrintTokenValidator`, `PrintTokensEmitter`,
+`IconEmitter`, `InstalledFonts`, `JSONEmitter`, `KeyValueGeometry`, `NetNewsWireEmitter`, `NoTextRoles`, `Palette`, `PrintTokenValidator`, `PrintTokensEmitter`,
 `PrintUnits`, `Radius`, `SlidesEmitter`, `Snapshot`, `SurfaceCSS`, `SwissEqualGridArrangement`, `SwissFlowArrangement`,
 `SwissLedger`, `SwissTableCopy`, `SwissTableGeometry`, `SwissTableSelectionRule`, `SwissTableSorting`, `SwissTableTree`,
 `TerminalColour`, `ThemeCSSEmitter`, `ThemeCodec`, `ThemeFont`, `ThemeIdentity`, `ThemeJSONEmitter`, `ThemeValidator`,
-`TumblrCommand`, `TumblrEmitter`, `TumblrThemeEmitter`, `ValidationThresholds`.
+`TumblrCommand`, `TumblrEmitter`, `TumblrThemeEmitter`, `ValidationThresholds`, `WineThemes`.
 
 `scripts/check-api.sh` fails if a public enum is in none of these three lists, so a new enum cannot arrive without a
 decision.

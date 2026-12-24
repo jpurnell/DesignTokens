@@ -2,7 +2,7 @@
 
 The design system's values, held once as typed Swift and generated for every surface that cannot import Swift.
 
-**Status:** 1.4.1 (2026-12-23; 1.4.0 was earlier the same day, 1.3.0 was 2026-12-20, 1.0.0 was 2026-12-11). The public API, the names and structure of the emitted CSS and JSON, and the `design-tokens` flags follow Semantic Versioning; colour, length and font values do not, and [`STABILITY.md`](STABILITY.md) says exactly what is promised. What each release did is in [`CHANGELOG.md`](CHANGELOG.md).
+**Status:** 1.5.0 (2026-12-24; 1.4.1 and 1.4.0 were 2026-12-23, 1.3.0 was 2026-12-20, 1.0.0 was 2026-12-11). The public API, the names and structure of the emitted CSS and JSON, and the `design-tokens` flags follow Semantic Versioning; colour, length and font values do not, and [`STABILITY.md`](STABILITY.md) says exactly what is promised. What each release did is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What it holds
 
@@ -186,6 +186,12 @@ An app keeps its accent and series on Swiss's structure by declaring them in one
 with `#expect(WinePalette.validate().isConformant)`. The palette carries its own ledger of exact findings, exactly as the built-in themes do;
 nothing is suppressed. `maxSeriesPerChart`, `labelTogether` and `chartViolations(plotting:labelled:)` state the app's chart rules as code, and
 `palette.theme()` feeds the CSS, JSON and ANSI emitters.
+
+**An app's whole look as a theme (1.5.0).** When the palette is the app's whole look rather than colours on Swiss, it can be a `Theme` of its
+own: a theme now carries the same series rules (`ThemePalette.seriesOrder`, `maxSeriesPerChart`, `labelTogether`, `chartViolations`), colours
+may carry Display P3 values beside their measured sRGB, and `Structure.system` is the platform's own look (Dynamic Type styles, Swift Charts'
+defaults). The six wine themes (`wine-red` … `wine-system`, `WineThemes`) are a host application's looks carried
+in this way, unchanged and with its ledger.
 
 
 0.9.0 adds text: `textRoles` (status and secondary text, measured as text at 4.5:1 and never as chart marks), `textSurfaces` (the backgrounds your

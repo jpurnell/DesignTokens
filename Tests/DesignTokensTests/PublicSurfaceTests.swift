@@ -7,8 +7,9 @@ import DesignTokens
 struct PublicSurfaceTests {
     @Test("every registered theme is a public static property, and the registry returns the same values")
     func themesArePublic() {
-        let direct = [Theme.swiss, .house, .princeton, .princeton2000, .ft, .economist, .legacyDefault, .legacyDark, .legacyFinancial, .legacyAccessible, .console, .system7, .platinum, .openstep, .water, .liquidGlass]
-        #expect(direct.map(\.id) == ["swiss", "house", "princeton", "princeton2000", "ft", "economist", "legacy-default", "legacy-dark", "legacy-financial", "legacy-accessible", "console", "system7", "platinum", "openstep", "water", "liquid-glass"])
+        let direct = [Theme.swiss, .house, .princeton, .princeton2000, .ft, .economist, .legacyDefault, .legacyDark, .legacyFinancial, .legacyAccessible, .console, .system7, .platinum, .openstep, .water, .liquidGlass,
+                      .wineRed, .wineChampagne, .wineSauterne, .wineRose, .wineMonochrome, .wineSystem]
+        #expect(direct.map(\.id) == ["swiss", "house", "princeton", "princeton2000", "ft", "economist", "legacy-default", "legacy-dark", "legacy-financial", "legacy-accessible", "console", "system7", "platinum", "openstep", "water", "liquid-glass", "wine-red", "wine-champagne", "wine-sauterne", "wine-rose", "wine-monochrome", "wine-system"])
         #expect(Theme.all == direct)
         for theme in direct { #expect(Theme.named(theme.id) == theme) }
     }

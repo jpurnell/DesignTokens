@@ -32,25 +32,7 @@ public extension ThemeValidator {
             findings += seriesChecks(composed, palette: palette, appearance: appearance, pairs: pairs, includeCount: position == 0)
         }
         guard palette.seriesOrder.mode == .entityOrder, palette.series != nil else { return findings }
-        let required = requiredPairs(composed, pairs: pairs)
-        let names = Set(composed.palette.series.map(\.name))
-        let listed = palette.seriesOrder.labelRequired
-        func key(_ a: String, _ b: String) -> Set<String> { [a, b] }
-        let requiredKeys = Set(required.map { key($0.first, $0.second) })
-        for pair in required where !listed.contains(where: { key($0.first, $0.second) == key(pair.first, pair.second) }) {
-            findings.append(Finding(severity: .fail, check: .labelRequired, appearance: .light,
-                                    subject: "\(pair.first) / \(pair.second)", measured: 0, threshold: 1))
-        }
-        for entry in listed {
-            if !names.contains(entry.first) || !names.contains(entry.second) {
-                findings.append(Finding(severity: .fail, check: .labelRequired, appearance: .light,
-                                        subject: "\(entry.first) / \(entry.second) (unknown series)", measured: 0, threshold: 1))
-            } else if !requiredKeys.contains(key(entry.first, entry.second)) {
-                findings.append(Finding(severity: .warn, check: .labelRequired, appearance: .light,
-                                        subject: "\(entry.first) / \(entry.second) (stale: the pair does not need labels)",
-                                        measured: 0, threshold: 1))
-            }
-        }
+        findings += labelFindings(composed, listed: palette.seriesOrder.labelRequired, pairs: pairs)
         return findings
     }
 
@@ -90,7 +72,7 @@ public extension ThemeValidator {
         return out
     }
 
-    private static func requiredPairs(_ theme: Theme, pairs: PairSelection) -> [SeriesPair] {
+    static func requiredPairs(_ theme: Theme, pairs: PairSelection) -> [SeriesPair] {
         var seen = Set<Set<String>>()
         var out: [SeriesPair] = []
         for appearance in validatedAppearances(theme) {

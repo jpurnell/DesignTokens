@@ -1,0 +1,951 @@
+{
+  "appearances" : "both",
+  "conformance" : {
+    "entries" : [
+      {
+        "appearance" : "light",
+        "check" : "lightnessBand",
+        "measured" : 0.401,
+        "severity" : "fail",
+        "subject" : "redWine",
+        "threshold" : 0.43
+      },
+      {
+        "appearance" : "light",
+        "check" : "lightnessBand",
+        "measured" : 0.8,
+        "severity" : "fail",
+        "subject" : "Sparkling",
+        "threshold" : 0.77
+      },
+      {
+        "appearance" : "light",
+        "check" : "lightnessBand",
+        "measured" : 0.902,
+        "severity" : "fail",
+        "subject" : "Light White",
+        "threshold" : 0.77
+      },
+      {
+        "appearance" : "light",
+        "check" : "lightnessBand",
+        "measured" : 0.879,
+        "severity" : "fail",
+        "subject" : "Full White",
+        "threshold" : 0.77
+      },
+      {
+        "appearance" : "light",
+        "check" : "lightnessBand",
+        "measured" : 0.785,
+        "severity" : "fail",
+        "subject" : "Aromatic White",
+        "threshold" : 0.77
+      },
+      {
+        "appearance" : "light",
+        "check" : "cvdSeparation",
+        "measured" : 7.9,
+        "severity" : "warn",
+        "subject" : "Rosé / Sparkling",
+        "threshold" : 8
+      },
+      {
+        "appearance" : "light",
+        "check" : "cvdSeparation",
+        "measured" : 6.5,
+        "severity" : "warn",
+        "subject" : "Rosé / Dessert",
+        "threshold" : 8
+      },
+      {
+        "appearance" : "light",
+        "check" : "cvdSeparation",
+        "measured" : 7.3,
+        "severity" : "warn",
+        "subject" : "Sparkling / Aromatic White",
+        "threshold" : 8
+      },
+      {
+        "appearance" : "light",
+        "check" : "cvdSeparation",
+        "measured" : 2.2,
+        "severity" : "fail",
+        "subject" : "Light White / Full White",
+        "threshold" : 6
+      },
+      {
+        "appearance" : "light",
+        "check" : "normalSeparation",
+        "measured" : 11.8,
+        "severity" : "fail",
+        "subject" : "Rosé / Aromatic White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "light",
+        "check" : "normalSeparation",
+        "measured" : 10,
+        "severity" : "fail",
+        "subject" : "Rosé / Dessert",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "light",
+        "check" : "normalSeparation",
+        "measured" : 15,
+        "severity" : "fail",
+        "subject" : "Sparkling / Light White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "light",
+        "check" : "normalSeparation",
+        "measured" : 14.6,
+        "severity" : "fail",
+        "subject" : "Sparkling / Full White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "light",
+        "check" : "normalSeparation",
+        "measured" : 5.6,
+        "severity" : "fail",
+        "subject" : "Light White / Full White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "light",
+        "check" : "normalSeparation",
+        "measured" : 12.1,
+        "severity" : "fail",
+        "subject" : "Full White / Aromatic White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 2.71,
+        "severity" : "warn",
+        "subject" : "Rosé on background",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 1.8,
+        "severity" : "warn",
+        "subject" : "Sparkling on background",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 1.31,
+        "severity" : "warn",
+        "subject" : "Light White on background",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 1.44,
+        "severity" : "warn",
+        "subject" : "Full White on background",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 2.02,
+        "severity" : "warn",
+        "subject" : "Aromatic White on background",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 2.42,
+        "severity" : "warn",
+        "subject" : "Rosé on surface",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 1.62,
+        "severity" : "warn",
+        "subject" : "Sparkling on surface",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 1.18,
+        "severity" : "warn",
+        "subject" : "Light White on surface",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 1.29,
+        "severity" : "warn",
+        "subject" : "Full White on surface",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "light",
+        "check" : "markContrast",
+        "measured" : 1.81,
+        "severity" : "warn",
+        "subject" : "Aromatic White on surface",
+        "threshold" : 3
+      },
+      {
+        "appearance" : "dark",
+        "check" : "lightnessBand",
+        "measured" : 0.714,
+        "severity" : "fail",
+        "subject" : "Rosé",
+        "threshold" : 0.67
+      },
+      {
+        "appearance" : "dark",
+        "check" : "lightnessBand",
+        "measured" : 0.8,
+        "severity" : "fail",
+        "subject" : "Sparkling",
+        "threshold" : 0.67
+      },
+      {
+        "appearance" : "dark",
+        "check" : "lightnessBand",
+        "measured" : 0.902,
+        "severity" : "fail",
+        "subject" : "Light White",
+        "threshold" : 0.67
+      },
+      {
+        "appearance" : "dark",
+        "check" : "lightnessBand",
+        "measured" : 0.879,
+        "severity" : "fail",
+        "subject" : "Full White",
+        "threshold" : 0.67
+      },
+      {
+        "appearance" : "dark",
+        "check" : "lightnessBand",
+        "measured" : 0.785,
+        "severity" : "fail",
+        "subject" : "Aromatic White",
+        "threshold" : 0.67
+      },
+      {
+        "appearance" : "dark",
+        "check" : "cvdSeparation",
+        "measured" : 7.9,
+        "severity" : "warn",
+        "subject" : "Rosé / Sparkling",
+        "threshold" : 8
+      },
+      {
+        "appearance" : "dark",
+        "check" : "cvdSeparation",
+        "measured" : 6.5,
+        "severity" : "warn",
+        "subject" : "Rosé / Dessert",
+        "threshold" : 8
+      },
+      {
+        "appearance" : "dark",
+        "check" : "cvdSeparation",
+        "measured" : 7.3,
+        "severity" : "warn",
+        "subject" : "Sparkling / Aromatic White",
+        "threshold" : 8
+      },
+      {
+        "appearance" : "dark",
+        "check" : "cvdSeparation",
+        "measured" : 2.2,
+        "severity" : "fail",
+        "subject" : "Light White / Full White",
+        "threshold" : 6
+      },
+      {
+        "appearance" : "dark",
+        "check" : "normalSeparation",
+        "measured" : 11.8,
+        "severity" : "fail",
+        "subject" : "Rosé / Aromatic White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "dark",
+        "check" : "normalSeparation",
+        "measured" : 10,
+        "severity" : "fail",
+        "subject" : "Rosé / Dessert",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "dark",
+        "check" : "normalSeparation",
+        "measured" : 15,
+        "severity" : "fail",
+        "subject" : "Sparkling / Light White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "dark",
+        "check" : "normalSeparation",
+        "measured" : 14.6,
+        "severity" : "fail",
+        "subject" : "Sparkling / Full White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "dark",
+        "check" : "normalSeparation",
+        "measured" : 5.6,
+        "severity" : "fail",
+        "subject" : "Light White / Full White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "dark",
+        "check" : "normalSeparation",
+        "measured" : 12.1,
+        "severity" : "fail",
+        "subject" : "Full White / Aromatic White",
+        "threshold" : 15
+      },
+      {
+        "appearance" : "dark",
+        "check" : "markContrast",
+        "measured" : 2.93,
+        "severity" : "warn",
+        "subject" : "redWine on surface",
+        "threshold" : 3
+      }
+    ],
+    "kind" : "ledger"
+  },
+  "id" : "wine-sauterne",
+  "name" : "Sauterne",
+  "palette" : {
+    "accent" : {
+      "dark" : "#E0A060",
+      "darkIncreased" : "#F5C08A",
+      "light" : "#8A4A14",
+      "lightIncreased" : "#6B3608"
+    },
+    "background" : {
+      "dark" : "#000000",
+      "darkIncreased" : "#000000",
+      "light" : "#FFFFFF",
+      "lightIncreased" : "#FFFFFF"
+    },
+    "colourOverrides" : {
+
+    },
+    "diverging" : {
+      "dark" : [
+        "#4E5053",
+        "#66686A",
+        "#7E8082",
+        "#C78859",
+        "#FF9230"
+      ],
+      "light" : [
+        "#6A6D72",
+        "#A6A8AA",
+        "#E8E8E8",
+        "#F7BD95",
+        "#FF8D28"
+      ]
+    },
+    "extraRamps" : {
+
+    },
+    "extras" : {
+      "gaugeStart" : {
+        "dark" : "#F8A44280",
+        "light" : "#F8A44280"
+      },
+      "scale" : {
+        "dark" : "#D08A3E",
+        "darkIncreased" : "#F0B070",
+        "light" : "#8F4E10",
+        "lightIncreased" : "#683606"
+      }
+    },
+    "ink" : {
+      "dark" : "#FFFFFF",
+      "darkIncreased" : "#FFFFFF",
+      "light" : "#000000",
+      "lightIncreased" : "#000000"
+    },
+    "labelTogether" : [
+      {
+        "first" : "Light White",
+        "second" : "Full White"
+      }
+    ],
+    "link" : {
+      "dark" : "#E0A060",
+      "darkIncreased" : "#F5C08A",
+      "light" : "#8A4A14",
+      "lightIncreased" : "#6B3608"
+    },
+    "maxSeriesPerChart" : 5,
+    "muted" : {
+      "dark" : "#8E8E93",
+      "light" : "#8E8E93",
+      "system" : "gray"
+    },
+    "negative" : {
+      "dark" : "#F54458",
+      "darkIncreased" : "#FF8A94",
+      "light" : "#8B0010",
+      "lightIncreased" : "#6E000C"
+    },
+    "onAccent" : {
+      "dark" : "#000000",
+      "darkIncreased" : "#000000",
+      "light" : "#FFFFFF",
+      "lightIncreased" : "#FFFFFF"
+    },
+    "positive" : {
+      "dark" : "#26B595",
+      "darkIncreased" : "#5EE0C0",
+      "light" : "#007A64",
+      "lightIncreased" : "#005C4B"
+    },
+    "rampOverrides" : {
+
+    },
+    "rule" : {
+      "dark" : "#54545899",
+      "light" : "#3C3C434A"
+    },
+    "secondaryInk" : {
+      "dark" : "#AEAEB2",
+      "darkIncreased" : "#FFFFFF",
+      "light" : "#5C5C61",
+      "lightIncreased" : "#000000"
+    },
+    "sequential" : {
+      "dark" : [
+        "#774C32",
+        "#B37238",
+        "#F2B772"
+      ],
+      "light" : [
+        "#D8A266",
+        "#C17938",
+        "#8D4917"
+      ]
+    },
+    "series" : [
+      {
+        "color" : {
+          "dark" : "#CC0032",
+          "displayP3" : {
+            "dark" : {
+              "blue" : 0.218,
+              "green" : 0.097,
+              "red" : 0.732
+            },
+            "light" : {
+              "blue" : 0.09,
+              "green" : 0,
+              "red" : 0.498
+            }
+          },
+          "light" : "#8B0010"
+        },
+        "name" : "redWine"
+      },
+      {
+        "color" : {
+          "dark" : "#F27A69",
+          "displayP3" : {
+            "dark" : {
+              "blue" : 0.435,
+              "green" : 0.503,
+              "red" : 0.89
+            },
+            "light" : {
+              "blue" : 0.435,
+              "green" : 0.503,
+              "red" : 0.89
+            }
+          },
+          "light" : "#F27A69"
+        },
+        "name" : "Rosé"
+      },
+      {
+        "color" : {
+          "dark" : "#99CF89",
+          "displayP3" : {
+            "dark" : {
+              "blue" : 0.565,
+              "green" : 0.804,
+              "red" : 0.645
+            },
+            "light" : {
+              "blue" : 0.565,
+              "green" : 0.804,
+              "red" : 0.645
+            }
+          },
+          "light" : "#99CF89"
+        },
+        "name" : "Sparkling"
+      },
+      {
+        "color" : {
+          "dark" : "#EBE722",
+          "displayP3" : {
+            "dark" : {
+              "blue" : 0.325,
+              "green" : 0.906,
+              "red" : 0.92
+            },
+            "light" : {
+              "blue" : 0.325,
+              "green" : 0.906,
+              "red" : 0.92
+            }
+          },
+          "light" : "#EBE722"
+        },
+        "name" : "Light White"
+      },
+      {
+        "color" : {
+          "dark" : "#FED32B",
+          "displayP3" : {
+            "dark" : {
+              "blue" : 0.325,
+              "green" : 0.835,
+              "red" : 0.97
+            },
+            "light" : {
+              "blue" : 0.325,
+              "green" : 0.835,
+              "red" : 0.97
+            }
+          },
+          "light" : "#FED32B"
+        },
+        "name" : "Full White"
+      },
+      {
+        "color" : {
+          "dark" : "#F8A442",
+          "displayP3" : {
+            "dark" : {
+              "blue" : 0.337,
+              "green" : 0.656,
+              "red" : 0.925
+            },
+            "light" : {
+              "blue" : 0.337,
+              "green" : 0.656,
+              "red" : 0.925
+            }
+          },
+          "light" : "#F8A442"
+        },
+        "name" : "Aromatic White"
+      },
+      {
+        "color" : {
+          "dark" : "#C3763D",
+          "displayP3" : {
+            "dark" : {
+              "blue" : 0.282,
+              "green" : 0.478,
+              "red" : 0.723
+            },
+            "light" : {
+              "blue" : 0.282,
+              "green" : 0.478,
+              "red" : 0.723
+            }
+          },
+          "light" : "#C3763D"
+        },
+        "name" : "Dessert"
+      }
+    ],
+    "seriesOrder" : {
+      "labelRequired" : [
+        {
+          "first" : "Rosé",
+          "second" : "Sparkling"
+        },
+        {
+          "first" : "Rosé",
+          "second" : "Aromatic White"
+        },
+        {
+          "first" : "Rosé",
+          "second" : "Dessert"
+        },
+        {
+          "first" : "Sparkling",
+          "second" : "Light White"
+        },
+        {
+          "first" : "Sparkling",
+          "second" : "Full White"
+        },
+        {
+          "first" : "Sparkling",
+          "second" : "Aromatic White"
+        },
+        {
+          "first" : "Light White",
+          "second" : "Full White"
+        },
+        {
+          "first" : "Full White",
+          "second" : "Aromatic White"
+        }
+      ],
+      "mode" : "entityOrder"
+    },
+    "surface" : {
+      "dark" : "#1C1C1E",
+      "darkIncreased" : "#242426",
+      "light" : "#F2F2F7",
+      "lightIncreased" : "#EBEBF0"
+    },
+    "warning" : {
+      "dark" : "#F54458",
+      "darkIncreased" : "#FF8A94",
+      "light" : "#8B0010",
+      "lightIncreased" : "#6E000C"
+    }
+  },
+  "structure" : {
+    "labels" : {
+      "axisLabelPlacement" : "besideAxis",
+      "axisSide" : "trailing",
+      "series" : "legend",
+      "sourceLine" : false,
+      "valueHalo" : 0,
+      "values" : "off"
+    },
+    "layout" : {
+      "annotationRadius" : 0,
+      "baseUnit" : 4,
+      "cardBorder" : 0,
+      "cardChrome" : "ruled",
+      "cardPadding" : 0,
+      "columns" : 12,
+      "containerRadius" : 0,
+      "controlRadius" : 4,
+      "gaps" : {
+        "plot" : 8,
+        "referenceLabel" : 3,
+        "source" : 10,
+        "subtitle" : 12,
+        "title" : 4
+      },
+      "gridlines" : "platformAutomatic",
+      "gutter" : 16,
+      "margins" : {
+        "bottom" : 14,
+        "leading" : 16,
+        "top" : 16,
+        "trailing" : 16
+      }
+    },
+    "marks" : {
+      "annotationBackingOpacity" : 0.75,
+      "areaOpacity" : 0.22,
+      "bandOpacity" : 0.18,
+      "barCornerRadius" : 0,
+      "barFill" : "flat",
+      "barWidthRatio" : 0.6,
+      "defaultEmphasis" : "none",
+      "defaultFill" : "series",
+      "detailLineWidth" : 1.5,
+      "emphasisFill" : "accent",
+      "fillOpacity" : 0.35,
+      "lineEnd" : "none",
+      "lineWidth" : 2,
+      "pointSize" : 30,
+      "selectedLineWidth" : 3
+    },
+    "numbers" : {
+      "count" : {
+        "abbreviate" : true,
+        "decimals" : 0,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : ""
+      },
+      "currency" : {
+        "abbreviate" : true,
+        "percentScales" : true,
+        "prefix" : "$",
+        "style" : "currency",
+        "suffix" : ""
+      },
+      "index" : {
+        "abbreviate" : false,
+        "decimals" : 1,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : ""
+      },
+      "percent" : {
+        "abbreviate" : false,
+        "decimals" : 1,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "percent",
+        "suffix" : ""
+      },
+      "plain" : {
+        "abbreviate" : false,
+        "decimals" : 2,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : ""
+      },
+      "ratio" : {
+        "abbreviate" : false,
+        "decimals" : 2,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : "×"
+      },
+      "temperature" : {
+        "abbreviate" : false,
+        "decimals" : 1,
+        "percentScales" : true,
+        "prefix" : "",
+        "style" : "decimal",
+        "suffix" : "°"
+      }
+    },
+    "rules" : {
+      "baseline" : 1,
+      "baselineColour" : "rule",
+      "gridline" : 1,
+      "hairline" : 1,
+      "page" : 8,
+      "plotBorder" : 0,
+      "reference" : {
+        "dash" : [
+
+        ],
+        "weight" : 1
+      },
+      "referenceColour" : "secondaryInk",
+      "referenceLabelColour" : "secondaryInk",
+      "section" : 3,
+      "title" : {
+        "colour" : "ink",
+        "inset" : 0,
+        "position" : "none",
+        "weight" : 0
+      }
+    },
+    "type" : {
+      "annotation" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "caption",
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "axisLabel" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "caption2",
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "axisTitle" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "caption",
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "body" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.5,
+        "platformStyle" : "body",
+        "size" : 17,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "caption" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.4,
+        "platformStyle" : "caption",
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "display" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 0.86,
+        "platformStyle" : "title",
+        "size" : 28,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "heading" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.2,
+        "platformStyle" : "headline",
+        "size" : 17,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 600
+      },
+      "label" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "subheadline",
+        "size" : 15,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "note" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "caption2",
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "seriesLabel" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "caption",
+        "size" : 12,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "source" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "caption2",
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "subtitle" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "subheadline",
+        "size" : 15,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "tag" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "caption2",
+        "size" : 11,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      },
+      "title" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.3,
+        "platformStyle" : "headline",
+        "size" : 17,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 600
+      },
+      "uiTitle" : {
+        "family" : {
+          "kind" : "sans"
+        },
+        "italic" : false,
+        "lineHeight" : 1.12,
+        "platformStyle" : "title",
+        "size" : 28,
+        "tracking" : 0,
+        "uppercase" : false,
+        "weight" : 400
+      }
+    }
+  }
+}

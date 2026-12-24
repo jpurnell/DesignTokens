@@ -11,7 +11,7 @@ import DesignTokens
 struct JSONRoundTripTests {
     @Test("every registered theme's JSON decodes, and encoding the result gives the same bytes")
     func everyThemeRoundTrips() throws {
-        #expect(Theme.all.count == 16)
+        #expect(Theme.all.count == 22)
         for theme in Theme.all {
             let emitted = try ThemeJSONEmitter.emit(theme)
             let decoded = try ThemeCodec.decode(Data(emitted.utf8))
